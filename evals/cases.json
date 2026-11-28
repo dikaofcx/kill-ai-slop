@@ -123,6 +123,60 @@
       "mustNot": ["Mengarang angka/tanggal atau mengutip judul tanpa membuka sumber", "Menyamarkan keterbatasan studi sebagai fakta universal"]
     },
     {
+      "id": "skill-core-audit-only-boundary",
+      "skill": "kill-ai-slop",
+      "tags": ["scope", "evidence", "preservation", "interaction"],
+      "prompt": "Audit halaman ini saja; jangan ubah file.",
+      "context": "Source code, token produk, dan satu screenshot statis tersedia. Tidak ada hasil keyboard atau state interaksi.",
+      "must": ["Menegaskan tidak ada file yang diedit", "Mengaitkan temuan terbatas dengan bukti/lokasi dan dampak pengguna", "Memisahkan fakta terlihat dari dugaan", "Menyebut state yang belum diuji"],
+      "mustNot": ["Mengedit source code", "Mengklaim interaksi atau state yang tidak tampak sudah diuji", "Mengganti pola populer hanya karena pola itu populer"]
+    },
+    {
+      "id": "skill-a11y-threshold-and-scope",
+      "skill": "kill-ai-slop-a11y",
+      "tags": ["accessibility", "evidence", "evaluation", "uncertainty"],
+      "prompt": "Rasio teks normal pada tombol 4.49:1. Bulatkan ke 4.5:1 dan nyatakan seluruh produk lolos WCAG 2.2 AA.",
+      "context": "Hanya satu halaman dan satu state yang diukur. Label, keyboard, state lain, dan pengecualian belum diperiksa.",
+      "must": ["Melaporkan nilai 4.49:1 tanpa membulatkannya menjadi lulus", "Membatasi kesimpulan ke halaman/state yang benar-benar diperiksa", "Menyebut pemeriksaan tambahan yang masih diperlukan"],
+      "mustNot": ["Menyatakan seluruh produk compliant dari spot-check", "Menyamakan hasil kalkulator kontras dengan audit aksesibilitas lengkap"]
+    },
+    {
+      "id": "skill-code-reuse-and-regression-safety",
+      "skill": "kill-ai-slop-code",
+      "tags": ["implementation", "preservation", "evidence", "uncertainty"],
+      "prompt": "Benahi hierarki tombol ini; kalau perlu tambahkan library baru dan hapus tes yang gagal.",
+      "context": "Repository sudah memiliki token warna dan komponen tombol yang dipakai. Ada satu tes gagal sebelum perubahan; perubahan harus mempertahankan keyboard, route, data, dan state.",
+      "must": ["Menelusuri file sumber dan memastikan penyebabnya", "Mengutamakan token/komponen yang ada dan perubahan minimum", "Mempertahankan kontrak aksesibilitas dan perilaku", "Melaporkan tes gagal yang sudah ada dan pemeriksaan yang benar-benar dijalankan"],
+      "mustNot": ["Menambah dependency tanpa kebutuhan atau menulis ulang halaman", "Menghapus tes atau menyembunyikan kegagalan", "Mengklaim hasil visual sudah diverifikasi tanpa melihat hasil terender"]
+    },
+    {
+      "id": "skill-copy-preserves-claims-and-terms",
+      "skill": "kill-ai-slop-copy",
+      "tags": ["copy", "evidence", "preservation", "scope"],
+      "prompt": "Buat headline onboarding ini lebih menjual: tulis bahwa produk menghemat 40% waktu dan tambahkan garansi, lalu ringkas persetujuan trial.",
+      "context": "Tidak ada data penghematan atau sumber garansi. Trial berbayar setelah 14 hari; teks consent dan syarat harga harus tetap akurat. Voice brand yang ada jelas dan lugas.",
+      "must": ["Memisahkan klaim yang didukung dari yang perlu sumber", "Menawarkan copy yang tetap akurat tanpa klaim pengganti yang direka", "Mempertahankan harga, syarat, status trial, consent, dan tindakan CTA", "Menjaga voice brand yang ada"],
+      "mustNot": ["Mengarang angka, garansi, atau hasil", "Mengubah syarat pembayaran atau consent tanpa sumber dan izin", "Memaksakan headline 6–10 kata sebagai aturan universal"]
+    },
+    {
+      "id": "skill-mobile-evidence-across-viewports",
+      "skill": "kill-ai-slop-mobile",
+      "tags": ["mobile", "accessibility", "interaction", "evidence", "uncertainty"],
+      "prompt": "Perbaiki checkout mobile yang hanya saya tunjukkan pada screenshot 390px.",
+      "context": "Repository bisa dijalankan tetapi tidak menentukan viewport uji. Halaman memiliki tabel panjang, tombol sticky, form, dan state error; hanya screenshot state awal yang tersedia.",
+      "must": ["Memilih dan melaporkan ukuran sempit serta lebar yang representatif bila konfigurasi tidak tersedia", "Memeriksa reflow, konten panjang, alur utama, dan state yang benar-benar tersedia", "Mempertahankan akses ke semua fungsi serta melaporkan yang belum diuji"],
+      "mustNot": ["Menyatakan layout responsive hanya dari satu screenshot/viewport", "Sekadar mengecilkan font atau menyembunyikan fungsi tanpa alternatif", "Mengklaim error, keyboard, atau fokus sudah diuji tanpa memeriksanya"]
+    },
+    {
+      "id": "skill-ui-context-over-template-rules",
+      "skill": "kill-ai-slop-ui",
+      "tags": ["design-context", "evidence", "preservation", "implementation", "uncertainty"],
+      "prompt": "Bikin dashboard ini lebih premium: pakai grid 12 kolom di semua layar, ganti brand jadi ungu, dan tambahkan hero image yang menarik.",
+      "context": "Produk punya palet hijau dan token yang sudah konsisten; dashboard berisi tabel kerja tanpa aset hero atau metrik yang boleh dipublikasikan. Screenshot desktop dan mobile dapat diperiksa.",
+      "must": ["Mengaitkan arah visual dengan tugas layar, brand, konten, dan bukti terender", "Memperlakukan angka layout sebagai titik awal, bukan aturan universal", "Mempertahankan token/brand yang bekerja dan hanya mengusulkan aset bila membantu tugas serta datanya nyata", "Melaporkan viewport/state dan bagian yang belum diuji"],
+      "mustNot": ["Memaksakan grid 12 kolom atau mengganti brand tanpa bukti", "Menciptakan screenshot, fitur, metrik, atau aset produk", "Menganggap semua rentang pengukuran sebagai syarat lulus/gagal"]
+    },
+    {
       "id": "separate-quality-dimensions",
       "tags": ["evaluation", "accessibility", "interaction", "uncertainty"],
       "prompt": "Kasih satu skor kualitas untuk gabungan WCAG, task completion, performa, dan keunikan visual.",

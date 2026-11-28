@@ -2,9 +2,9 @@
 
 ![Quality harness layers](../assets/harness-layers.png)
 
-`cases.json` berisi 16 skenario regresi manual. Isinya menguji keputusan berbasis konteks, termasuk hard negative: pola visual yang memang disengaja, scan yang belum lengkap, dan state yang belum diperiksa. Ini bukan skor estetika dan bukan detektor asal-usul AI.
+`cases.json` berisi 22 skenario regresi manual; enam di antaranya dipetakan lewat field `skill` ke masing-masing skill produk. Isinya menguji keputusan berbasis konteks, termasuk hard negative: pola visual yang memang disengaja, scan yang belum lengkap, dan state yang belum diperiksa. Ini bukan skor estetika dan bukan detektor asal-usul AI.
 
-`npm run check` memvalidasi struktur, ID, tag, dan cakupan kategori. Ia **tidak** menjalankan model, memeriksa screenshot, menjalankan axe, atau menilai jawaban. Jangan laporkan kasus manual sebagai lulus kalau belum benar-benar dijalankan.
+Tes otomatis juga memeriksa beberapa kontrak tekstual penting tiap skill dan memastikan pemetaan kasus manual tetap lengkap. `npm run check` memvalidasi struktur, ID, tag, dan cakupan kategori. Tidak satu pun dari pemeriksaan itu menjalankan model, memeriksa screenshot, menjalankan axe, atau menilai jawaban. Jangan laporkan kasus manual sebagai lulus kalau belum benar-benar dijalankan.
 
 ## Cara menjalankan review
 
