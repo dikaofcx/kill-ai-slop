@@ -50,6 +50,7 @@
     "sync-version": "node scripts/sync-version.mjs",
     "check": "node scripts/check-repo.mjs",
     "test": "node --test",
+    "test:skills": "node --test tests/skill-contracts.test.mjs",
     "test:cli": "npm --prefix cli test",
     "test:browser": "playwright test -c evals/browser/playwright.config.mjs",
     "test:browser:target": "node evals/browser/run.mjs",

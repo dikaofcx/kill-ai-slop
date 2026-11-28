@@ -76,7 +76,7 @@ Installer ngecek konflik, nolak symlink di jalur target, dan nggak diam-diam nim
 - **Core:** [SKILL.md](SKILL.md), prosedur di [agents.md](agents.md), panduan pola di [skills.md](skills.md), dan prinsip visual di [soul.md](soul.md).
 - **Lima skill spesialis:** UI, copy, mobile, aksesibilitas, dan implementasi kode di [`skills/`](skills/).
 - **CLI:** lint, hook Claude Code, installer agent, daftar rule, dan pemeriksa kontras.
-- **Harness:** tes rule/CLI, fixture positif-negatif, repo checks, 16 skenario evaluasi manual, dan suite browser untuk screenshot responsif serta satu state interaksi.
+- **Harness:** tes rule/CLI, fixture positif-negatif, repo checks, 22 skenario evaluasi manual, dan suite browser untuk screenshot responsif serta satu state interaksi.
 - **Adapter:** Agents, Claude Code, Cline, Codex, Cursor, Kimi, Oh My Pi, dan Qoder.
 - **Referensi:** [sumber UI](skills/kill-ai-slop-ui/references/sources.md), [template token CSS](skills/kill-ai-slop-ui/references/tokens-template.css), logo, dan diagram.
 

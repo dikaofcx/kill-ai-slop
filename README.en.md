@@ -75,7 +75,7 @@ The installer checks for conflicts, rejects symlinks in the target path, and wil
 - **Core:** [SKILL.md](SKILL.md), procedures in [agents.md](agents.md), pattern guidance in [skills.md](skills.md), and visual principles in [soul.md](soul.md).
 - **Five specialist skills:** UI, copy, mobile, accessibility, and code implementation under [`skills/`](skills/).
 - **CLI:** linting, a Claude Code hook, agent installation, rule listing, and contrast checking.
-- **Harness:** CLI/rule tests, positive and negative fixtures, repository checks, 16 manual behavior scenarios, and browser checks for responsive screenshots and one interaction state.
+- **Harness:** CLI/rule tests, positive and negative fixtures, repository checks, 22 manual behavior scenarios, and browser checks for responsive screenshots and one interaction state.
 - **Adapters:** Agents, Claude Code, Cline, Codex, Cursor, Kimi, Oh My Pi, and Qoder.
 - **References:** [UI sources](skills/kill-ai-slop-ui/references/sources.md), [CSS token template](skills/kill-ai-slop-ui/references/tokens-template.css), logo, and diagrams.
 
