@@ -15,13 +15,13 @@ const copy = {
     heroEyebrow: 'Toolkit untuk coding agent',
     heroTitle: 'Bantu agent memilih UI dengan alasan.',
     heroLead: 'Skill, CLI, dan pemeriksaan berbasis bukti untuk UI, copy, dan front-end yang lebih spesifik.',
-    heroPrimary: 'Lihat cara memasang',
+    heroPrimary: 'Coba dry-run',
     heroSecondary: 'Buka repository',
     heroNote: 'MIT · Node.js 20.12+ · CLI tanpa dependency runtime',
     heroAlt: 'Banner Kill AI Slop dengan command linter node cli/index.mjs lint .',
-    heroCaption: 'Identitas dan command contoh dari repository.',
+    heroCaption: 'Identitas proyek dari repository; bukan screenshot hasil restyle.',
     factSkills: 'skill tersedia · 1 inti + 5 spesialis',
-    factAdapters: 'adapter client dengan manifest di repo',
+    factAdapters: 'folder manifest adapter di repo',
     factNode: 'Node.js minimum untuk CLI',
     approachEyebrow: 'Prinsip kerja',
     approachTitle: 'Perbaiki yang punya bukti. Biarkan yang sudah bekerja.',
@@ -64,16 +64,16 @@ const copy = {
     installEyebrow: 'Mulai dari dry-run',
     installTitle: 'Periksa tujuan sebelum menulis file.',
     installIntro: 'Clone repository, pilih target CLI, lalu jalankan dry-run. Cek direktori yang akan dipakai sebelum mengulang perintah tanpa flag itu.',
-    installStep1: 'Pastikan Node.js 20.12 atau lebih baru.',
-    installStep2: 'Pilih agent CLI yang ingin dipasangi skill.',
-    installStep3: 'Baca rencana dry-run. Hapus --dry-run hanya setelah targetnya benar.',
+    installStep1: 'Cek versi dengan node --version; butuh Node.js 20.12 atau lebih baru.',
+    installStep2: 'Pilih target agent CLI dan cakupan repo atau global.',
+    installStep3: 'Jalankan dry-run; cek jumlah file dan folder tujuan.',
     installDocs: 'Baca instruksi dan opsi lainnya di README',
     agentLabel: 'Target perintah init',
     agentAll: 'Semua agent',
     copyButton: 'Salin perintah',
     copyIdle: 'Perintah dry-run aman untuk meninjau target.',
     copySuccess: 'Perintah disalin.',
-    copyFailure: 'Clipboard tidak tersedia. Pilih dan salin command secara manual.',
+    copyFailure: 'Clipboard tidak tersedia. Salin teks yang tampil secara manual.',
     commandFootnote: 'Pemasangan skill tidak memerlukan npm ci. CLI memakai Node.js bawaan tanpa dependency runtime.',
     evidenceEyebrow: 'Cara mengevaluasi',
     evidenceTitle: 'Kualitas bukan satu skor ajaib.',
@@ -109,12 +109,201 @@ const copy = {
     footerNavLabel: 'Tautan proyek',
     footerReadme: 'README',
     footerEnglish: 'English README',
-    footerRoadmap: 'Roadmap',
-    footerIssues: 'Issues'
+    footerRoadmap: 'Roadmap (kandidat, bukan janji)',
+    footerIssues: 'Laporkan bug / Issues',
+    navWhy: 'Apa & untuk siapa',
+    navDemo: 'Demo lint',
+    navEvidence: 'Evaluasi',
+    navAdapters: 'Integrasi',
+    navCli: 'CLI',
+    contentsLabel: 'Di halaman ini',
+    bannerCommandLabel: 'Command pada banner, tersedia sebagai teks yang bisa dipilih:',
+    factRules: 'rule lint heuristik, advisory secara default',
+    whyEyebrow: 'Masalah yang ditangani',
+    whyTitle: 'Pola populer belum tentu cocok untuk produkmu.',
+    whyIntro: 'Saat brief hanya berkata “buat lebih premium”, agent bisa meniru pola yang sering dilihat tanpa memeriksa brand, tugas, atau state UI. Yang perlu diperiksa adalah keputusan dan dampaknya—bukan siapa yang menulisnya.',
+    definitionLabel: 'Definisi singkat',
+    slopDefinition: 'Di proyek ini, “AI slop” adalah sebutan untuk keputusan UI, copy, atau front-end yang terasa generik atau tidak didukung konteks dan bukti. Istilah ini bukan klaim bahwa karya tertentu dibuat oleh AI.',
+    fitForEyebrow: 'Cocok untuk',
+    fitForTitle: 'Orang yang mengarahkan coding agent.',
+    fitForBody: 'Frontend developer, desainer, solo founder, atau tim yang ingin memberi agent proses review UI, copy, mobile, aksesibilitas, dan implementasi yang berbasis bukti.',
+    fitNotEyebrow: 'Bukan untuk',
+    fitNotTitle: 'Yang mencari vonis otomatis.',
+    fitNotBody: 'Bukan detektor asal-usul AI, skor estetika, pengganti review manusia, atau tombol untuk merombak semua pola populer. Linter hanya memberi sinyal dari teks sumber.',
+    compareTitle: 'Pilih cara review sesuai pekerjaannya.',
+    compareManualTitle: 'Review manual',
+    compareManualBody: 'Penting untuk menilai hasil render, konteks brand, tugas, dan state yang perlu dilihat manusia.',
+    compareLinterTitle: 'Linter kode biasa',
+    compareLinterBody: 'Cocok untuk aturan teknis yang jelas, seperti format atau pola source tertentu; tidak otomatis menilai konteks visual.',
+    compareToolkitTitle: 'Kill AI Slop',
+    compareToolkitBody: 'Menambahkan panduan untuk agent dan heuristik teks yang advisory; tidak menggantikan linter proyek atau review manusia.',
+    quickEyebrow: '30 detik untuk memahami alur',
+    quickTitle: 'Konteks → sinyal → review → perubahan kecil.',
+    quickStep1: 'Skill membantu agent memeriksa tugas, brand, dan bukti sebelum memilih arah.',
+    quickStep2: 'CLI memasang panduan atau menandai pola teks yang perlu ditinjau.',
+    quickStep3: 'Manusia memeriksa hasil ter-render, lalu memutuskan apakah perlu diubah.',
+    promptTitle: 'Prompt audit siap pakai',
+    promptText: 'Audit halaman ini tanpa mengubah file. Periksa tugas pengguna, konteks brand, UI yang ter-render, source, dan state yang tersedia. Laporkan temuan spesifik beserta lokasi, dampak, dan batas pemeriksaan. Jangan mengubah pola hanya karena populer; usulkan perubahan sekecil yang didukung bukti.',
+    promptCopyButton: 'Salin prompt',
+    promptCopySuccess: 'Prompt disalin.',
+    promptCopyIdle: 'Pilih tombol untuk menyalin prompt.',
+    glossaryTitle: 'Istilah yang dipakai',
+    termSlop: 'AI slop',
+    termSlopDef: 'Label untuk masalah yang tampak; bukan dugaan authorship.',
+    termSkill: 'Skill',
+    termSkillDef: 'Panduan yang memberi agent proses dan kriteria review.',
+    termCli: 'CLI',
+    termCliDef: 'Perintah terminal untuk memasang skill dan menjalankan pemeriksaan.',
+    termAdapter: 'Adapter',
+    termAdapterDef: 'Konfigurasi repo untuk menghubungkan toolkit dengan ekosistem agent.',
+    termManifest: 'Manifest',
+    termManifestDef: 'Berkas yang mendeklarasikan metadata atau jalur integrasi; bukan bukti runtime berhasil.',
+    termDryrun: 'Dry-run',
+    termDryrunDef: 'Pratinjau rencana pemasangan tanpa menulis file.',
+    architectureTitle: 'Skill, CLI, adapter, dan harness punya peran berbeda.',
+    architectureSkillTitle: 'Skill',
+    architectureSkillBody: 'Memberi agent prosedur dan pertanyaan review.',
+    architectureCliTitle: 'CLI',
+    architectureCliBody: 'Memasang skill, menjalankan lint teks, hook, daftar rule, dan cek kontras.',
+    architectureAdapterTitle: 'Adapter',
+    architectureAdapterBody: 'Manifest dan konfigurasi untuk sejumlah client; perilaku perlu dicek pada client itu sendiri.',
+    architectureHarnessTitle: 'Harness',
+    architectureHarnessBody: 'Tes deterministik dan skenario review; tidak mengubah penilaian manusia menjadi skor otomatis.',
+    demoEyebrow: 'Contoh yang bisa diulang',
+    demoTitle: 'Linter menunjukkan lokasi. Keputusan tetap pada manusia.',
+    demoIntro: 'Pilih salah satu temuan dari fixture pengujian sintetis repo. Ini contoh output CLI yang dijalankan pada fixture, bukan studi kasus pelanggan atau audit situs nyata.',
+    demoRuleTitle: 'Satu aturan, lengkap dengan alasan',
+    demoRuleReason: 'Rule gradient-purple-blue menandai kombinasi warna untuk ditinjau: cek peran brand, kontras, dan hierarki. Pesan lint sendiri menyebut bahwa pasangan ini tidak otomatis cacat.',
+    demoRuleLimit: 'Heuristik tidak mengetahui konteks brand dan tidak merender halaman. Gunakan sinyal untuk memandu pemeriksaan, bukan menghapus gradien secara otomatis.',
+    demoFixtureLabel: 'Fixture sumber:',
+    demoGuideLink: 'Lihat semua 13 rule dan batasnya',
+    demoCommandLabel: 'Perintah yang dijalankan',
+    demoSelectLabel: 'Pilih contoh temuan',
+    demoOptGradient: 'Gradien ungu-biru',
+    demoOptCards: 'Grid tiga kolom',
+    demoOptCopy: 'Copy buzzword',
+    demoSourceTitle: 'Potongan source',
+    demoFindingTitle: 'Baris output lint',
+    demoCopyButton: 'Salin contoh output',
+    demoCopySuccess: 'Contoh output disalin.',
+    demoCopyIdle: 'Output contoh terpilih.',
+    demoSummaryNote: 'Ringkasan run fixture ini; semua warning default bersifat advisory.',
+    ruleListTitle: '13 sinyal yang tersedia',
+    ruleListIntro: 'Daftar ini bukan daftar larangan. Pilih rule untuk membaca batas dan false positive yang diketahui di panduan.',
+    ruleFont: 'Inter/Roboto sebagai font utama',
+    ruleGradient: 'Gradien ungu bersama biru/pink',
+    ruleEmoji: 'Emoji yang dipakai sebagai ikon',
+    ruleBuzzword: 'Frasa marketing umum',
+    ruleLorem: 'Teks placeholder lorem ipsum',
+    ruleCards: 'Grid tiga kolom yang setara',
+    ruleShadow: 'Blur shadow besar',
+    ruleRadius: 'Radius besar berulang di satu file',
+    ruleSpacing: 'Spacing di luar skala proyek',
+    ruleCenter: 'Banyak teks rata tengah di satu file',
+    ruleMotion: 'Durasi motion di luar rentang rule',
+    ruleBlack: 'Warna hitam/putih murni pada pola tertentu',
+    ruleIconMix: 'Lebih dari satu keluarga ikon',
+    demoEvidenceCaution: 'Belum ada before/after produk, testimoni, benchmark, atau hasil dampak pengguna yang didokumentasikan di repo. Screenshot diagram yang tersedia menjelaskan proses—bukan galeri hasil restyle.',
+    readCore: 'Buka panduan Core',
+    readUi: 'Buka panduan UI',
+    readCopy: 'Buka panduan Copy',
+    readMobile: 'Buka panduan Mobile',
+    readA11y: 'Buka panduan Aksesibilitas',
+    readCode: 'Buka panduan Kode',
+    skillCoreGuide: 'Gunakan untuk audit atau implementasi apa pun; specialist dipilih bila tugasnya membutuhkannya. Catat bukti, perubahan, dan pemeriksaan.',
+    skillUiGuide: 'Pasangkan dengan Core saat memilih atau menerapkan arah visual; pertahankan komponen dan brand yang bekerja.',
+    skillCopyGuide: 'Gunakan untuk headline, CTA, onboarding, atau pesan; jangan menambah angka atau janji yang tidak punya sumber.',
+    skillMobileGuide: 'Gunakan saat layar kecil, form, atau alur sentuh berubah; catat viewport, state, dan overflow yang diperiksa.',
+    skillA11yGuide: 'Gunakan bersama Mobile bila relevan. Referensi mencakup WCAG 2.2 SC 1.4.3 dan 2.5.8; spot-check bukan sertifikasi.',
+    skillCodeGuide: 'Gunakan setelah diagnosis untuk mengimplementasikan perubahan kecil dan memeriksa ulang perilaku yang terdampak.',
+    ruleCustomization: 'Aturan yang ada dapat dikonfigurasi. Menambah rule baru adalah alur kontribusi kode, tes, dan dokumentasi.',
+    ruleCustomizationLink: 'Lihat cara kontribusi rule',
+    installStep4: 'Hapus --dry-run hanya setelah targetnya benar.',
+    shellLabel: 'Shell',
+    shellPosix: 'macOS / Linux (shell)',
+    shellPowerShell: 'Windows PowerShell',
+    scopeLabel: 'Cakupan',
+    scopeProject: 'Repo ini',
+    scopeGlobal: 'Global',
+    platformNote: 'Shell awal dipilih dari sistem browser; ubah pilihan bila perlu.',
+    dryrunExampleTitle: 'Contoh dry-run dari repo ini',
+    dryrunExampleNote: 'Lokasi root disingkat; hasil path sebenarnya mengikuti repo dan targetmu.',
+    installSafetyTitle: 'Apa yang ditulis?',
+    installSafetyBody: 'Dry-run tidak menulis file. Saat pemasangan nyata, CLI merencanakan file skill pada target agent atau folder custom yang dipilih. Konflik menghentikan preflight; file berbeda tidak diganti tanpa --replace/--force. Penggantian membuat backup unik; pemulihan saat operasi gagal hanya dicoba.',
+    installPlatformTitle: 'Windows, npm, dan update',
+    installPlatformBody: 'Perintah PowerShell disediakan lewat pilihan shell; CI repo juga mencakup Windows. Tidak ada jalur npx yang dipublikasikan karena repo belum diterbitkan ke npm. Belum ada perintah uninstall atau update skill yang terdokumentasi.',
+    installScopeTitle: 'Repo atau global',
+    installScopeBody: 'Default memasang pada repo saat ini. Pilih Global untuk menambahkan --global. Untuk target custom, gunakan install --target <direktori> --dry-run setelah memastikan client menerima format skill tersebut.',
+    cliEyebrow: 'Referensi CLI',
+    cliTitle: 'Perintah dan ambang yang benar-benar tersedia.',
+    cliIntro: 'Paket CLI belum diterbitkan ke npm. Jalankan dari clone repo dengan Node.js 20.12 atau lebih baru.',
+    cliHelpLabel: 'Cuplikan node cli/index.mjs help',
+    cliHelpNote: 'Lihat bantuan lengkap dengan node cli/index.mjs help; panduan menerangkan contoh, aturan, konfigurasi, dan batas heuristik.',
+    cliGuideLink: 'Buka panduan CLI lengkap',
+    cliOutputTitle: 'Output dan exit code',
+    cliFormats: 'teks terminal, data JSON, anotasi GitHub, atau SARIF 2.1.0.',
+    cliExit0: 'threshold tidak terlampaui.',
+    cliExit1: 'rule error, --strict dengan warning, atau --max-warnings terlampaui.',
+    cliExit2: 'argumen, path, atau konfigurasi input tidak valid.',
+    cliConfigTitle: 'Konfigurasi per proyek',
+    cliConfigNote: 'Simpan sebagai .killslop.json atau berikan --config. Severity yang didukung: off, warn, error.',
+    cliFalsePositiveTitle: 'False positive dan --fix',
+    cliFalsePositiveBody: 'Pola yang disengaja dapat ikut terdeteksi karena linter tidak mengetahui konteks brand, konten, atau seluruh state. Periksa rule, ubah severity, atau suppress dengan alasan; tidak ada mode --fix yang didokumentasikan.',
+    cliFileScopeTitle: 'Cakupan file:',
+    cliFileScopeBody: 'CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, dan text; file di atas 1 MB dilewati. Ini cakupan ekstensi/teks, bukan analisis framework yang memahami tampilan.',
+    cliEditorTitle: 'Editor dan privasi:',
+    cliEditorBody: 'Tidak ada extension VS Code khusus yang didokumentasikan. Repo belum memublikasikan kebijakan telemetry/offline; jangan menganggapnya sebagai jaminan no-data.',
+    evalManualTitle: '16 skenario regresi manual',
+    evalManualBody: 'Kasus mencakup konteks, preservasi, mobile, aksesibilitas, klaim, dan ketidakpastian. npm run check memvalidasi struktur/tag—bukan menjalankan atau memberi nilai lulus pada skenario.',
+    evalCasesLink: 'Lihat daftar skenario',
+    evalBrowserTitle: 'Harness browser terbatas',
+    evalBrowserBody: 'Fixture Playwright mengambil screenshot pada 360, 768, dan 1440 px, memeriksa overflow horizontal, dan menguji satu pola menu. Ini bukan visual regression, audit aksesibilitas penuh, atau tes situs live.',
+    evalBrowserLink: 'Baca batas harness browser',
+    evalCiTitle: 'Matriks CI yang dikonfigurasi',
+    evalCiBody: 'Konfigurasi workflow mencakup Ubuntu, Windows, macOS serta Node 20.12 dan 22. Ini bukan pernyataan status run terkini.',
+    evalCiLink: 'Lihat workflow dan status run',
+    ciBadgeAlt: 'Status GitHub Actions CI untuk branch main',
+    evalMethod: 'Untuk review manusia, protokol meminta pencatatan commit, tool/versi, tanggal, reviewer, viewport, state, dan bukti. Tidak ada laporan hasil eval bertanggal yang dipublikasikan di repo saat ini.',
+    evalProtocolLink: 'Baca protokol dan batas klaim',
+    adapterCaption: 'Lokasi artefak integrasi yang tersimpan di repository',
+    adapterColClient: 'Ekosistem',
+    adapterColPath: 'Folder repo',
+    adapterColStatus: 'Batas yang diketahui',
+    adapterStatus: 'Manifest ada; versi client/runtime tidak dicatat.',
+    adapterClaudeStatus: 'Hook PostToolUse advisory; payload simulasi, bukan sesi live.',
+    adapterCursorStatus: 'Manifest dan rule adapter ada; uji runtime per versi tidak dicatat.',
+    cliTargetsTitle: 'Target perintah installer CLI (daftar terpisah)',
+    cliTargetsNote: 'Nama ini adalah opsi init CLI; tidak sama dengan daftar delapan folder manifest di atas.',
+    adapterUnknown: 'Untuk agent lain, cek format skill dan folder tujuan pada dokumentasi client. Bila client memakai format yang sesuai, CLI menyediakan install --target <direktori> --dry-run; belum ada adapter universal yang dibuktikan.',
+    faqAiTitle: 'Apakah toolkit mendeteksi desain yang dibuat AI?',
+    faqAiBody: 'Tidak. Rule mencari pola teks/source tertentu, bukan asal-usul penulis. Pola yang disengaja tetap bisa ditandai dan perlu diperiksa manusia.',
+    faqFixTitle: 'Apakah tersedia auto-fix, uninstall, atau update?',
+    faqFixBody: 'Tidak ada mode lint --fix atau perintah uninstall/update skill yang didokumentasikan saat ini. Dry-run dan backup saat replace membantu meninjau sebagian perubahan pemasangan.',
+    faqEvalTitle: 'Apakah 16 skenario evaluasi sudah lulus?',
+    faqEvalBody: 'Tidak ada hasil lulus yang dipublikasikan. Skenarionya manual; npm run check hanya memvalidasi struktur dan cakupan kategori.',
+    faqClientTitle: 'Apakah semua integrasi telah diuji?',
+    faqClientBody: 'Tidak. Repo belum diterbitkan ke marketplace dan integrasi belum diuji di semua versi client. Manifest lokal menunjukkan file konfigurasi, bukan kompatibilitas runtime.',
+    faqAccessTitle: 'Apakah situs/skill menjamin WCAG?',
+    faqAccessBody: 'Tidak. Panduan merujuk WCAG 2.2 dan meminta cakupan, state, serta review manual yang jelas. Halaman ini belum memiliki laporan audit conformance.',
+    faqPrivacyTitle: 'Apakah ada kebijakan telemetry atau data?',
+    faqPrivacyBody: 'Repo belum memublikasikan kebijakan telemetry/offline untuk CLI atau kebijakan analytics/privacy situs. Karena itu halaman ini tidak mengklaim “tanpa pengiriman data”.',
+    faqThemeTitle: 'Apakah ada tema terang, Lighthouse, atau halaman 404?',
+    faqThemeBody: 'Situs saat ini memakai palet gelap tanpa toggle tema. Belum ada hasil Lighthouse yang diterbitkan; halaman 404 terpisah disediakan sebagai rute GitHub Pages.',
+    closingInstall: 'Coba dry-run',
+    footerVersion: 'Versi metadata package',
+    footerAuthor: 'Author di metadata',
+    footerLimit: 'Tanggal pembaruan konten dan hasil benchmark belum dipublikasikan. Situs menggunakan palet gelap; toggle tema belum tersedia.',
+    footerPrivacy: 'Kebijakan analytics/privacy situs dan telemetry CLI belum didokumentasikan di repo.',
+    footerGuide: 'Panduan CLI',
+    footerLicense: 'Lisensi',
+    footerContributing: 'Kontribusi',
+    footerCode: 'Code of Conduct',
+    footerSecurity: 'Keamanan',
+    footer404: 'Halaman 404'
   },
   en: {
     title: 'Kill AI Slop — Give coding agents a reason behind each UI choice',
-    description: 'A coding-agent toolkit for reviewing UI, copy, and front-end work with context, evidence, and human review.',
+    description: 'A coding-agent toolkit for reviewing UI, copy, and front-end work with context, evidence, and human review—not an automatic verdict or AI-authorship detector.',
     skip: 'Skip to content',
     navLabel: 'Primary navigation',
     languageLabel: 'Choose language',
@@ -128,13 +317,13 @@ const copy = {
     heroEyebrow: 'A toolkit for coding agents',
     heroTitle: 'Give agents a reason behind each UI choice.',
     heroLead: 'Skills, a CLI, and evidence-based checks for more specific UI, copy, and front-end work.',
-    heroPrimary: 'See how to install',
+    heroPrimary: 'Try a dry run',
     heroSecondary: 'Open repository',
     heroNote: 'MIT · Node.js 20.12+ · CLI with no runtime dependencies',
     heroAlt: 'Kill AI Slop banner with the linter command node cli/index.mjs lint .',
-    heroCaption: 'Project identity and an example command from the repository.',
+    heroCaption: 'Project identity from the repository; not a restyled-product screenshot.',
     factSkills: 'available skills · 1 core + 5 specialists',
-    factAdapters: 'client adapters with manifests in the repo',
+    factAdapters: 'adapter manifest folders in the repository',
     factNode: 'minimum Node.js version for the CLI',
     approachEyebrow: 'How it works',
     approachTitle: 'Fix what the evidence supports. Keep what works.',
@@ -177,16 +366,16 @@ const copy = {
     installEyebrow: 'Start with a dry run',
     installTitle: 'Check the target before writing files.',
     installIntro: 'Clone the repository, choose a CLI target, then run a dry run. Check the destination before rerunning the command without that flag.',
-    installStep1: 'Use Node.js 20.12 or newer.',
-    installStep2: 'Choose the agent CLI that should receive the skill.',
-    installStep3: 'Review the dry-run plan. Remove --dry-run only after confirming the target.',
+    installStep1: 'Check with node --version; Node.js 20.12 or newer is required.',
+    installStep2: 'Choose the agent CLI target and repository or global scope.',
+    installStep3: 'Run a dry run; check the file count and destination folder.',
     installDocs: 'Read the README for full instructions and options',
     agentLabel: 'Init command target',
     agentAll: 'All agents',
     copyButton: 'Copy command',
     copyIdle: 'The dry-run command lets you inspect the target first.',
     copySuccess: 'Command copied.',
-    copyFailure: 'Clipboard is unavailable. Select and copy the command manually.',
+    copyFailure: 'Clipboard is unavailable. Copy the displayed text manually.',
     commandFootnote: 'Installing the skill does not require npm ci. The CLI uses Node.js built-ins and has no runtime dependencies.',
     evidenceEyebrow: 'How to evaluate',
     evidenceTitle: 'Quality is not one magic score.',
@@ -222,8 +411,197 @@ const copy = {
     footerNavLabel: 'Project links',
     footerReadme: 'README',
     footerEnglish: 'English README',
-    footerRoadmap: 'Roadmap',
-    footerIssues: 'Issues'
+    footerRoadmap: 'Roadmap (candidate, not a promise)',
+    footerIssues: 'Report a bug / Issues',
+    navWhy: 'What it is for',
+    navDemo: 'Lint demo',
+    navEvidence: 'Evaluation',
+    navAdapters: 'Integrations',
+    navCli: 'CLI',
+    contentsLabel: 'On this page',
+    bannerCommandLabel: 'Command shown in the banner, also available as selectable text:',
+    factRules: 'heuristic lint rules, advisory by default',
+    whyEyebrow: 'The problem it addresses',
+    whyTitle: 'A popular pattern may not fit your product.',
+    whyIntro: 'When a brief only says “make it more premium,” an agent may repeat familiar patterns without checking the brand, task, or UI states. Review the decision and its effect—not who wrote it.',
+    definitionLabel: 'In short',
+    slopDefinition: 'Here, “AI slop” describes UI, copy, or front-end decisions that feel generic or lack context and evidence. The term does not claim that a particular work was made by AI.',
+    fitForEyebrow: 'For',
+    fitForTitle: 'People directing coding agents.',
+    fitForBody: 'Frontend developers, designers, solo founders, or teams who want an evidence-based review process for UI, copy, mobile, accessibility, and implementation.',
+    fitNotEyebrow: 'Not for',
+    fitNotTitle: 'Anyone seeking an automatic verdict.',
+    fitNotBody: 'It is not an AI-authorship detector, aesthetics score, replacement for human review, or a button to redesign every popular pattern. The linter only signals patterns in source text.',
+    compareTitle: 'Choose a review method for the task.',
+    compareManualTitle: 'Manual review',
+    compareManualBody: 'Needed to assess rendered output, brand context, the task, and states that require human inspection.',
+    compareLinterTitle: 'A conventional code linter',
+    compareLinterBody: 'Useful for explicit technical rules such as formatting or source patterns; it does not automatically judge visual context.',
+    compareToolkitTitle: 'Kill AI Slop',
+    compareToolkitBody: 'Adds agent guidance and advisory text heuristics; it does not replace a project linter or human review.',
+    quickEyebrow: 'The workflow in 30 seconds',
+    quickTitle: 'Context → signal → review → small change.',
+    quickStep1: 'Skills help an agent check the task, brand, and evidence before choosing a direction.',
+    quickStep2: 'The CLI installs guidance or flags text patterns for review.',
+    quickStep3: 'A person checks the rendered result and decides whether it should change.',
+    promptTitle: 'A ready-to-use audit prompt',
+    promptText: 'Audit this page without editing files. Check the user task, brand context, rendered UI, source, and available states. Report specific findings with location, impact, and inspection limits. Do not change a pattern just because it is popular; suggest the smallest evidence-supported change.',
+    promptCopyButton: 'Copy prompt',
+    promptCopySuccess: 'Prompt copied.',
+    promptCopyIdle: 'Use the button to copy the prompt.',
+    glossaryTitle: 'Terms used here',
+    termSlop: 'AI slop',
+    termSlopDef: 'A label for an observable problem, not an authorship guess.',
+    termSkill: 'Skill',
+    termSkillDef: 'Guidance that gives an agent a review process and criteria.',
+    termCli: 'CLI',
+    termCliDef: 'Terminal commands for installing skills and running checks.',
+    termAdapter: 'Adapter',
+    termAdapterDef: 'Repository configuration connecting the toolkit to an agent ecosystem.',
+    termManifest: 'Manifest',
+    termManifestDef: 'A file declaring metadata or integration paths; it does not prove runtime success.',
+    termDryrun: 'Dry run',
+    termDryrunDef: 'A preview of an installation plan without writing files.',
+    architectureTitle: 'Skills, CLI, adapters, and harness have different jobs.',
+    architectureSkillTitle: 'Skill',
+    architectureSkillBody: 'Gives an agent a process and review questions.',
+    architectureCliTitle: 'CLI',
+    architectureCliBody: 'Installs skills and runs text lint, hooks, rule listing, and contrast checks.',
+    architectureAdapterTitle: 'Adapter',
+    architectureAdapterBody: 'Manifests and configuration for several clients; behavior must be checked in each client.',
+    architectureHarnessTitle: 'Harness',
+    architectureHarnessBody: 'Deterministic tests and review scenarios; it does not turn human judgment into an automatic score.',
+    demoEyebrow: 'A reproducible example',
+    demoTitle: 'Lint points to a location. People make the call.',
+    demoIntro: 'Choose a finding from the repository’s synthetic test fixture. This is CLI output run on a fixture, not a customer case or a real-site audit.',
+    demoRuleTitle: 'One rule, with its reasoning',
+    demoRuleReason: 'The gradient-purple-blue rule flags a color pairing for review: check brand role, contrast, and hierarchy. The lint message itself says the pairing is not automatically a defect.',
+    demoRuleLimit: 'The heuristic does not know brand context and does not render the page. Use it to guide inspection, not to remove gradients automatically.',
+    demoFixtureLabel: 'Source fixture:',
+    demoGuideLink: 'See all 13 rules and their limits',
+    demoCommandLabel: 'Command run',
+    demoSelectLabel: 'Choose an example finding',
+    demoOptGradient: 'Purple-blue gradient',
+    demoOptCards: 'Three-column grid',
+    demoOptCopy: 'Buzzword copy',
+    demoSourceTitle: 'Source excerpt',
+    demoFindingTitle: 'Lint output line',
+    demoCopyButton: 'Copy sample output',
+    demoCopySuccess: 'Sample output copied.',
+    demoCopyIdle: 'Sample output selected.',
+    demoSummaryNote: 'Summary from this fixture run; default warnings are advisory.',
+    ruleListTitle: '13 available signals',
+    ruleListIntro: 'This is not a list of bans. See the guide for each rule’s limits and known false positives.',
+    ruleFont: 'Inter/Roboto as the primary font',
+    ruleGradient: 'Purple gradients paired with blue/pink',
+    ruleEmoji: 'Emoji used as icons',
+    ruleBuzzword: 'Common marketing phrases',
+    ruleLorem: 'Lorem ipsum placeholder text',
+    ruleCards: 'Three equal grid columns',
+    ruleShadow: 'Large shadow blur',
+    ruleRadius: 'Repeated large radii in one file',
+    ruleSpacing: 'Spacing outside the project scale',
+    ruleCenter: 'Many center-aligned text blocks in one file',
+    ruleMotion: 'Motion duration outside the rule range',
+    ruleBlack: 'Pure black/white in recognized patterns',
+    ruleIconMix: 'More than one icon family',
+    demoEvidenceCaution: 'The repository does not document product before/after results, testimonials, benchmarks, or user-impact outcomes. Existing diagram images explain the process; they are not a restyle-results gallery.',
+    readCore: 'Open the Core guide',
+    readUi: 'Open the UI guide',
+    readCopy: 'Open the Copy guide',
+    readMobile: 'Open the Mobile guide',
+    readA11y: 'Open the Accessibility guide',
+    readCode: 'Open the Code guide',
+    skillCoreGuide: 'Use for any audit or implementation; add specialists only when the task needs them. Record evidence, changes, and checks.',
+    skillUiGuide: 'Pair with Core when choosing or applying a visual direction; preserve components and brand choices that work.',
+    skillCopyGuide: 'Use for headlines, calls to action, onboarding, or messages; do not add unsupported numbers or promises.',
+    skillMobileGuide: 'Use when a small screen, form, or touch flow changes; record the viewport, states, and overflow checked.',
+    skillA11yGuide: 'Pair with Mobile when relevant. References include WCAG 2.2 SC 1.4.3 and 2.5.8; a spot-check is not certification.',
+    skillCodeGuide: 'Use after diagnosis to implement a small change and recheck the affected behavior.',
+    ruleCustomization: 'Existing rules can be configured. Adding a rule is a code, test, and documentation contribution.',
+    ruleCustomizationLink: 'See how to contribute a rule',
+    installStep4: 'Remove --dry-run only after confirming the target.',
+    shellLabel: 'Shell',
+    shellPosix: 'macOS / Linux (shell)',
+    shellPowerShell: 'Windows PowerShell',
+    scopeLabel: 'Scope',
+    scopeProject: 'This repository',
+    scopeGlobal: 'Global',
+    platformNote: 'The shell is initially selected from the browser system; change it if needed.',
+    dryrunExampleTitle: 'Dry-run example from this repository',
+    dryrunExampleNote: 'The root path is shortened; the actual path depends on your repository and target.',
+    installSafetyTitle: 'What gets written?',
+    installSafetyBody: 'A dry run writes no files. A real install plans skill files in the chosen agent target or custom folder. Conflicts stop preflight; different files are not replaced without --replace/--force. Replacements create a unique backup; recovery after a failed operation is only attempted.',
+    installPlatformTitle: 'Windows, npm, and updates',
+    installPlatformBody: 'PowerShell commands are available in the shell selector; repository CI also includes Windows. No npx route is published because the repository is not published to npm. No skill uninstall or update command is documented.',
+    installScopeTitle: 'Repository or global',
+    installScopeBody: 'The default installs in the current repository. Choose Global to add --global. For a custom target, use install --target <directory> --dry-run after confirming the client accepts that skill format.',
+    cliEyebrow: 'CLI reference',
+    cliTitle: 'Commands and thresholds that are actually available.',
+    cliIntro: 'The CLI package is not published to npm. Run it from a repository clone with Node.js 20.12 or newer.',
+    cliHelpLabel: 'Excerpt from node cli/index.mjs help',
+    cliHelpNote: 'Run node cli/index.mjs help for full help; the guide explains examples, rules, configuration, and heuristic limits.',
+    cliGuideLink: 'Open the full CLI guide',
+    cliOutputTitle: 'Output and exit codes',
+    cliFormats: 'terminal text, JSON data, GitHub annotations, or SARIF 2.1.0.',
+    cliExit0: 'no threshold was exceeded.',
+    cliExit1: 'configured error, --strict with warnings, or --max-warnings exceeded.',
+    cliExit2: 'invalid argument, path, or input configuration.',
+    cliConfigTitle: 'Per-project configuration',
+    cliConfigNote: 'Save as .killslop.json or pass --config. Supported severities: off, warn, error.',
+    cliFalsePositiveTitle: 'False positives and --fix',
+    cliFalsePositiveBody: 'Intentional patterns can still be flagged because lint does not know brand context, content, or every state. Review the rule, change severity, or suppress it with a reason; no --fix mode is documented.',
+    cliFileScopeTitle: 'File scope:',
+    cliFileScopeBody: 'CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, and text; files over 1 MB are skipped. This is extension/text coverage, not framework-aware rendered analysis.',
+    cliEditorTitle: 'Editor and privacy:',
+    cliEditorBody: 'No dedicated VS Code extension is documented. The repository does not publish a telemetry/offline policy; do not assume a no-data guarantee.',
+    evalManualTitle: '16 manual regression scenarios',
+    evalManualBody: 'Cases cover context, preservation, mobile, accessibility, claims, and uncertainty. npm run check validates structure/tags; it does not run or mark scenarios as passed.',
+    evalCasesLink: 'View the scenario list',
+    evalBrowserTitle: 'Limited browser harness',
+    evalBrowserBody: 'The Playwright fixture captures screenshots at 360, 768, and 1440 px, checks horizontal overflow, and tests one menu pattern. It is not visual regression, a full accessibility audit, or a live-site test.',
+    evalBrowserLink: 'Read the browser harness limits',
+    evalCiTitle: 'Configured CI matrix',
+    evalCiBody: 'The workflow configuration covers Ubuntu, Windows, and macOS with Node 20.12 and 22. This is not a claim about the latest run status.',
+    evalCiLink: 'View workflow and run status',
+    ciBadgeAlt: 'GitHub Actions CI status for the main branch',
+    evalMethod: 'For human review, the protocol asks reviewers to record commit, tool/version, date, reviewer, viewport, states, and evidence. The repository does not currently publish a dated evaluation report.',
+    evalProtocolLink: 'Read the protocol and claim limits',
+    adapterCaption: 'Locations of integration artifacts in the repository',
+    adapterColClient: 'Ecosystem',
+    adapterColPath: 'Repository folder',
+    adapterColStatus: 'Known limits',
+    adapterStatus: 'Manifest present; client/runtime version is not recorded.',
+    adapterClaudeStatus: 'Advisory PostToolUse hook; simulated payloads, not a live session.',
+    adapterCursorStatus: 'Manifest and rule adapter are present; per-version runtime tests are not recorded.',
+    cliTargetsTitle: 'CLI installer targets (a separate list)',
+    cliTargetsNote: 'These are init CLI options; they are not the same as the eight manifest folders above.',
+    adapterUnknown: 'For another agent, check its skill format and destination folder in client documentation. If it accepts that format, the CLI has install --target <directory> --dry-run; no universal adapter is evidenced.',
+    faqAiTitle: 'Does the toolkit detect AI-made design?',
+    faqAiBody: 'No. Rules look for certain text/source patterns, not who authored them. Intentional patterns may still be flagged and need human review.',
+    faqFixTitle: 'Is there auto-fix, uninstall, or update?',
+    faqFixBody: 'No lint --fix mode or skill uninstall/update command is documented today. Dry-run and replacement backups help review some install changes.',
+    faqEvalTitle: 'Have the 16 evaluation scenarios passed?',
+    faqEvalBody: 'No passing results are published. The scenarios are manual; npm run check only validates structure and category coverage.',
+    faqClientTitle: 'Have all integrations been tested?',
+    faqClientBody: 'No. The repository is not published to marketplaces, and integrations have not been tested on every client version. A local manifest shows configuration files, not runtime compatibility.',
+    faqAccessTitle: 'Do the site or skills guarantee WCAG?',
+    faqAccessBody: 'No. The guides reference WCAG 2.2 and require clear scope, states, and manual review. This page has no published conformance audit report.',
+    faqPrivacyTitle: 'Is there a telemetry or data policy?',
+    faqPrivacyBody: 'The repository does not publish a CLI telemetry/offline policy or site analytics/privacy policy. This page therefore makes no “no data sent” claim.',
+    faqThemeTitle: 'Are light mode, Lighthouse results, or a 404 page available?',
+    faqThemeBody: 'The site currently uses a dark palette with no theme toggle. No Lighthouse result is published; a separate 404 page is provided for GitHub Pages.',
+    closingInstall: 'Try a dry run',
+    footerVersion: 'Package metadata version',
+    footerAuthor: 'Author in metadata',
+    footerLimit: 'No content-update date or benchmark result is published. The site uses a dark palette; no theme toggle is available.',
+    footerPrivacy: 'The repository does not document a site analytics/privacy policy or CLI telemetry policy.',
+    footerGuide: 'CLI guide',
+    footerLicense: 'License',
+    footerContributing: 'Contributing',
+    footerCode: 'Code of Conduct',
+    footerSecurity: 'Security',
+    footer404: '404 page'
   }
 };
 
@@ -232,12 +610,34 @@ const translatable = [...document.querySelectorAll('[data-i18n]')];
 const translatableAria = [...document.querySelectorAll('[data-i18n-aria]')];
 const translatableAlt = [...document.querySelectorAll('[data-i18n-alt]')];
 const description = document.querySelector('meta[name="description"]');
+const openGraphTitle = document.querySelector('meta[property="og:title"]');
+const openGraphDescription = document.querySelector('meta[property="og:description"]');
+const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+const twitterDescription = document.querySelector('meta[name="twitter:description"]');
 const agentSelect = document.querySelector('#cli-agent');
+const shellSelect = document.querySelector('#shell-platform');
+const scopeSelect = document.querySelector('#install-scope');
 const commandNode = document.querySelector('#install-command');
-const copyButton = document.querySelector('#copy-command');
-const copyStatus = document.querySelector('#copy-status');
+const copyButtons = [...document.querySelectorAll('[data-copy-target]')];
+const demoSelect = document.querySelector('#demo-rule');
+const demoSource = document.querySelector('#demo-source');
+const demoFinding = document.querySelector('#demo-finding');
 let currentLanguage = 'id';
-let statusKey = 'copyIdle';
+
+const demoExamples = {
+  'gradient-purple-blue': {
+    source: '.hero { background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%); padding: 13px 20px; }',
+    finding: 'cli/test/fixtures/slop.html:9:25  warn   gradient-purple-blue  Purple gradient with additional color. Review contrast, brand role, and hierarchy; this pairing alone is not a defect.'
+  },
+  'card-grid-3': {
+    source: '.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }',
+    finding: 'cli/test/fixtures/slop.html:10:28  warn   card-grid-3  1 three-equal-column grid. Check content equivalence, responsive behavior, and scanability; equal columns can be appropriate.'
+  },
+  'buzzword-copy': {
+    source: '<h1>Elevate your workflow</h1>',
+    finding: 'cli/test/fixtures/slop.html:18:9  warn   buzzword-copy  Buzzword "Elevate your". Is the promised result concrete in this product context? Treat this heuristic as a review prompt, not a verdict; keep precise, supported copy.'
+  }
+};
 
 function applyLanguage(language) {
   currentLanguage = language;
@@ -245,6 +645,10 @@ function applyLanguage(language) {
   document.documentElement.lang = language;
   document.title = strings.title;
   description?.setAttribute('content', strings.description);
+  openGraphTitle?.setAttribute('content', strings.title);
+  openGraphDescription?.setAttribute('content', strings.description);
+  twitterTitle?.setAttribute('content', strings.title);
+  twitterDescription?.setAttribute('content', strings.description);
 
   for (const element of translatable) {
     const value = strings[element.dataset.i18n];
@@ -265,34 +669,58 @@ function applyLanguage(language) {
 
 function renderInstallCommand() {
   const agent = agentSelect?.value || 'claude';
+  const shell = shellSelect?.value || 'posix';
+  const scope = scopeSelect?.value || 'project';
   if (!commandNode) return;
+  const moveToRepo = shell === 'powershell' ? 'Set-Location kill-ai-slop' : 'cd kill-ai-slop';
+  const globalFlag = scope === 'global' ? ' --global' : '';
   commandNode.textContent = [
     'git clone --depth 1 https://github.com/dikaofcx/kill-ai-slop.git',
-    'cd kill-ai-slop',
-    `node cli/index.mjs init --agent ${agent} --dry-run`
+    moveToRepo,
+    'node --version',
+    `node cli/index.mjs init --agent ${agent}${globalFlag} --dry-run`
   ].join('\n');
+}
+
+function selectDefaultShell() {
+  if (!shellSelect) return;
+  const platform = navigator.userAgentData?.platform || navigator.platform || '';
+  shellSelect.value = /win/i.test(platform) ? 'powershell' : 'posix';
+}
+
+function renderDemoExample() {
+  const example = demoExamples[demoSelect?.value || 'gradient-purple-blue'];
+  if (!example) return;
+  if (demoSource) demoSource.textContent = example.source;
+  if (demoFinding) demoFinding.textContent = example.finding;
 }
 
 languageButtons.forEach((button) => {
   button.addEventListener('click', () => {
-    statusKey = 'copyIdle';
-    if (copyStatus) copyStatus.textContent = copy[currentLanguage === 'id' ? 'en' : 'id'][statusKey];
     applyLanguage(button.dataset.language);
   });
 });
 
 agentSelect?.addEventListener('change', renderInstallCommand);
+shellSelect?.addEventListener('change', renderInstallCommand);
+scopeSelect?.addEventListener('change', renderInstallCommand);
+demoSelect?.addEventListener('change', renderDemoExample);
 
-copyButton?.addEventListener('click', async () => {
-  const command = commandNode?.textContent || '';
-  try {
-    if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
-    await navigator.clipboard.writeText(command);
-    statusKey = 'copySuccess';
-  } catch {
-    statusKey = 'copyFailure';
-  }
-  if (copyStatus) copyStatus.textContent = copy[currentLanguage][statusKey];
+copyButtons.forEach((button) => {
+  button.addEventListener('click', async () => {
+    const target = document.getElementById(button.dataset.copyTarget || '');
+    const status = document.getElementById(button.dataset.copyStatus || '');
+    const value = target?.textContent || '';
+    let statusKey = button.dataset.copyFailure || 'copyFailure';
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+      await navigator.clipboard.writeText(value);
+      statusKey = button.dataset.copySuccess || 'copySuccess';
+    } catch {
+      statusKey = button.dataset.copyFailure || 'copyFailure';
+    }
+    if (status) status.textContent = copy[currentLanguage][statusKey];
+  });
 });
 
 document.querySelectorAll('.mobile-menu-panel a[href^="#"]').forEach((link) => {
@@ -310,5 +738,7 @@ document.addEventListener('keydown', (event) => {
   openMenu.querySelector('summary')?.focus();
 });
 
+selectDefaultShell();
 applyLanguage(currentLanguage);
 renderInstallCommand();
+renderDemoExample();

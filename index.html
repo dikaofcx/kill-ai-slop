@@ -4,13 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101215">
-    <meta name="description" content="Toolkit coding agent untuk meninjau UI, copy, dan front-end dengan konteks, bukti, dan review manusia.">
+    <meta name="description" content="Toolkit coding agent untuk meninjau UI, copy, dan front-end dengan konteks, bukti, serta review manusia—bukan vonis otomatis atau detektor asal-usul AI.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Kill AI Slop — Bantu agent memilih UI dengan alasan">
-    <meta property="og:description" content="Skill, CLI, dan quality harness untuk keputusan UI, copy, dan front-end yang lebih spesifik.">
+    <meta property="og:description" content="Skill, CLI, adapter, dan harness untuk meninjau UI, copy, dan front-end dengan bukti serta review manusia.">
     <meta property="og:url" content="https://dikaofcx.github.io/kill-ai-slop/">
     <meta property="og:image" content="https://dikaofcx.github.io/kill-ai-slop/assets/social-preview.png">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kill AI Slop — Bantu agent memilih UI dengan alasan">
+    <meta name="twitter:description" content="Skill, CLI, adapter, dan harness untuk meninjau UI, copy, dan front-end dengan bukti serta review manusia.">
+    <meta name="twitter:image" content="https://dikaofcx.github.io/kill-ai-slop/assets/social-preview.png">
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="canonical" href="https://dikaofcx.github.io/kill-ai-slop/">
     <link rel="stylesheet" href="site.css">
@@ -26,14 +29,15 @@
           <img src="assets/logo.png" width="40" height="40" alt="" fetchpriority="high">
           <span>kill-ai-slop</span>
         </a>
-
         <nav class="desktop-nav" aria-label="Navigasi utama" data-i18n-aria="navLabel">
-          <a href="#approach" data-i18n="navApproach">Cara kerja</a>
-          <a href="#toolkit" data-i18n="navToolkit">Isi toolkit</a>
+          <a href="#why" data-i18n="navWhy">Apa & untuk siapa</a>
+          <a href="#demo" data-i18n="navDemo">Demo lint</a>
+          <a href="#toolkit" data-i18n="navToolkit">Toolkit</a>
           <a href="#start" data-i18n="navStart">Pasang</a>
-          <a href="#limits" data-i18n="navLimits">Batas</a>
+          <a href="#cli" data-i18n="navCli">CLI</a>
+          <a href="#evidence" data-i18n="navEvidence">Evaluasi</a>
+          <a href="#adapters" data-i18n="navAdapters">Integrasi</a>
         </nav>
-
         <div class="header-actions">
           <div class="language-switch" role="group" aria-label="Pilih bahasa" data-i18n-aria="languageLabel">
             <button type="button" data-language="id" aria-pressed="true">ID</button>
@@ -42,10 +46,15 @@
           <details class="mobile-menu">
             <summary><span data-i18n="menu">Menu</span></summary>
             <nav class="mobile-menu-panel" aria-label="Navigasi utama" data-i18n-aria="navLabel">
+              <a href="#why" data-i18n="navWhy">Apa & untuk siapa</a>
               <a href="#approach" data-i18n="navApproach">Cara kerja</a>
-              <a href="#toolkit" data-i18n="navToolkit">Isi toolkit</a>
+              <a href="#demo" data-i18n="navDemo">Demo lint</a>
+              <a href="#toolkit" data-i18n="navToolkit">Toolkit</a>
               <a href="#start" data-i18n="navStart">Pasang</a>
-              <a href="#limits" data-i18n="navLimits">Batas</a>
+              <a href="#cli" data-i18n="navCli">CLI</a>
+              <a href="#evidence" data-i18n="navEvidence">Evaluasi</a>
+              <a href="#adapters" data-i18n="navAdapters">Integrasi</a>
+              <a href="#limits" data-i18n="navLimits">Batas dan FAQ</a>
               <a href="https://github.com/dikaofcx/kill-ai-slop" target="_blank" rel="noreferrer" data-i18n="navRepo">Buka repository</a>
             </nav>
           </details>
@@ -60,31 +69,99 @@
           <h1 id="hero-title" data-i18n="heroTitle">Bantu agent memilih UI dengan alasan.</h1>
           <p class="hero-lead" data-i18n="heroLead">Skill, CLI, dan pemeriksaan berbasis bukti untuk UI, copy, dan front-end yang lebih spesifik.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#start" data-i18n="heroPrimary">Lihat cara memasang</a>
+            <a class="button button-primary" href="#start" data-i18n="heroPrimary">Coba dry-run</a>
             <a class="button button-secondary" href="https://github.com/dikaofcx/kill-ai-slop" target="_blank" rel="noreferrer" data-i18n="heroSecondary">Buka repository</a>
           </div>
           <p class="hero-note" data-i18n="heroNote">MIT · Node.js 20.12+ · CLI tanpa dependency runtime</p>
         </div>
-
         <figure class="hero-visual">
-          <img src="assets/banner.png" width="1280" height="640" alt="Banner Kill AI Slop dengan command linter node cli/index.mjs lint ." data-i18n-alt="heroAlt" fetchpriority="high">
-          <figcaption data-i18n="heroCaption">Identitas dan command contoh dari repository.</figcaption>
+          <img src="assets/banner.png" width="1280" height="640" alt="Banner Kill AI Slop. Command yang terlihat: node cli/index.mjs lint ." data-i18n-alt="heroAlt" fetchpriority="high">
+          <figcaption data-i18n="heroCaption">Identitas proyek dari repository; bukan screenshot hasil restyle.</figcaption>
+          <p class="banner-command-label" data-i18n="bannerCommandLabel">Command pada banner, tersedia sebagai teks yang bisa dipilih:</p>
+          <pre class="banner-command"><code>node cli/index.mjs lint .</code></pre>
         </figure>
       </section>
 
       <section class="facts-band" aria-label="Ringkasan toolkit" data-i18n-aria="factsLabel">
         <div class="shell facts-grid">
-          <div class="fact">
-            <strong>6</strong>
-            <span data-i18n="factSkills">skill tersedia · 1 inti + 5 spesialis</span>
+          <div class="fact"><strong>6</strong><span data-i18n="factSkills">skill · 1 inti + 5 spesialis</span></div>
+          <div class="fact"><strong>8</strong><span data-i18n="factAdapters">folder manifest adapter di repo</span></div>
+          <div class="fact"><strong>13</strong><span data-i18n="factRules">rule lint heuristik, advisory secara default</span></div>
+          <div class="fact"><strong>20.12+</strong><span data-i18n="factNode">versi minimum Node.js untuk CLI</span></div>
+        </div>
+      </section>
+
+      <nav class="section-index shell" aria-label="Daftar bagian halaman" data-i18n-aria="contentsLabel">
+        <span data-i18n="contentsLabel">Di halaman ini</span>
+        <a href="#why" data-i18n="navWhy">Apa & untuk siapa</a>
+        <a href="#approach" data-i18n="navApproach">Cara kerja</a>
+        <a href="#demo" data-i18n="navDemo">Demo lint</a>
+        <a href="#toolkit" data-i18n="navToolkit">Toolkit</a>
+        <a href="#start" data-i18n="navStart">Pasang</a>
+        <a href="#cli" data-i18n="navCli">CLI</a>
+        <a href="#evidence" data-i18n="navEvidence">Evaluasi</a>
+        <a href="#adapters" data-i18n="navAdapters">Integrasi</a>
+        <a href="#limits" data-i18n="navLimits">Batas dan FAQ</a>
+      </nav>
+
+      <section class="section problem-section" id="why" aria-labelledby="why-title">
+        <div class="shell">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="whyEyebrow">Masalah yang ditangani</p>
+            <h2 id="why-title" data-i18n="whyTitle">Pola populer belum tentu cocok untuk produkmu.</h2>
+            <p data-i18n="whyIntro">Saat brief hanya berkata “buat lebih premium”, agent bisa meniru pola yang sering dilihat tanpa memeriksa brand, tugas, atau state UI. Yang perlu diperiksa adalah keputusan dan dampaknya—bukan siapa yang menulisnya.</p>
           </div>
-          <div class="fact">
-            <strong>8</strong>
-            <span data-i18n="factAdapters">adapter client dengan manifest di repo</span>
+          <div class="definition-band">
+            <p class="definition-label" data-i18n="definitionLabel">Definisi singkat</p>
+            <p data-i18n="slopDefinition">Di proyek ini, “AI slop” adalah sebutan untuk keputusan UI, copy, atau front-end yang terasa generik atau tidak didukung konteks dan bukti. Istilah ini bukan klaim bahwa karya tertentu dibuat oleh AI.</p>
           </div>
-          <div class="fact">
-            <strong>20.12+</strong>
-            <span data-i18n="factNode">Node.js minimum untuk CLI</span>
+          <div class="fit-grid">
+            <article>
+              <p class="eyebrow" data-i18n="fitForEyebrow">Cocok untuk</p>
+              <h3 data-i18n="fitForTitle">Orang yang mengarahkan coding agent.</h3>
+              <p data-i18n="fitForBody">Frontend developer, desainer, solo founder, atau tim yang ingin memberi agent proses review UI, copy, mobile, aksesibilitas, dan implementasi yang berbasis bukti.</p>
+            </article>
+            <article>
+              <p class="eyebrow" data-i18n="fitNotEyebrow">Bukan untuk</p>
+              <h3 data-i18n="fitNotTitle">Yang mencari vonis otomatis.</h3>
+              <p data-i18n="fitNotBody">Bukan detektor asal-usul AI, skor estetika, pengganti review manusia, atau tombol untuk merombak semua pola populer. Linter hanya memberi sinyal dari teks sumber.</p>
+            </article>
+          </div>
+          <div class="comparison-block">
+            <h3 data-i18n="compareTitle">Pilih cara review sesuai pekerjaannya.</h3>
+            <dl class="comparison-list">
+              <div><dt data-i18n="compareManualTitle">Review manual</dt><dd data-i18n="compareManualBody">Penting untuk menilai hasil render, konteks brand, tugas, dan state yang perlu dilihat manusia.</dd></div>
+              <div><dt data-i18n="compareLinterTitle">Linter kode biasa</dt><dd data-i18n="compareLinterBody">Cocok untuk aturan teknis yang jelas, seperti format atau pola source tertentu; tidak otomatis menilai konteks visual.</dd></div>
+              <div><dt data-i18n="compareToolkitTitle">Kill AI Slop</dt><dd data-i18n="compareToolkitBody">Menambahkan panduan untuk agent dan heuristik teks yang advisory; tidak menggantikan linter proyek atau review manusia.</dd></div>
+            </dl>
+          </div>
+          <div class="quickstart-strip">
+            <div>
+              <p class="eyebrow" data-i18n="quickEyebrow">30 detik untuk memahami alur</p>
+              <h3 data-i18n="quickTitle">Konteks → sinyal → review → perubahan kecil.</h3>
+              <ol class="quick-steps">
+                <li data-i18n="quickStep1">Skill membantu agent memeriksa tugas, brand, dan bukti sebelum memilih arah.</li>
+                <li data-i18n="quickStep2">CLI memasang panduan atau menandai pola teks yang perlu ditinjau.</li>
+                <li data-i18n="quickStep3">Manusia memeriksa hasil ter-render, lalu memutuskan apakah perlu diubah.</li>
+              </ol>
+            </div>
+            <aside class="prompt-panel" aria-labelledby="prompt-title">
+              <h3 id="prompt-title" data-i18n="promptTitle">Prompt audit siap pakai</h3>
+              <pre><code id="prompt-text" data-i18n="promptText">Audit halaman ini tanpa mengubah file. Periksa tugas pengguna, konteks brand, UI yang ter-render, source, dan state yang tersedia. Laporkan temuan spesifik beserta lokasi, dampak, dan batas pemeriksaan. Jangan mengubah pola hanya karena populer; usulkan perubahan sekecil yang didukung bukti.</code></pre>
+              <button class="copy-button" type="button" data-copy-target="prompt-text" data-copy-status="prompt-copy-status" data-copy-idle="promptCopyIdle" data-copy-success="promptCopySuccess" data-copy-failure="copyFailure" data-i18n="promptCopyButton">Salin prompt</button>
+              <p class="copy-status" id="prompt-copy-status" role="status" aria-live="polite" data-i18n="promptCopyIdle">Pilih tombol untuk menyalin prompt.</p>
+            </aside>
+          </div>
+          <div class="glossary-block">
+            <h3 data-i18n="glossaryTitle">Istilah yang dipakai</h3>
+            <dl class="glossary-list">
+              <div><dt data-i18n="termSlop">AI slop</dt><dd data-i18n="termSlopDef">Label untuk masalah yang tampak; bukan dugaan authorship.</dd></div>
+              <div><dt data-i18n="termSkill">Skill</dt><dd data-i18n="termSkillDef">Panduan yang memberi agent proses dan kriteria review.</dd></div>
+              <div><dt data-i18n="termCli">CLI</dt><dd data-i18n="termCliDef">Perintah terminal untuk memasang skill dan menjalankan pemeriksaan.</dd></div>
+              <div><dt data-i18n="termAdapter">Adapter</dt><dd data-i18n="termAdapterDef">Konfigurasi repo untuk menghubungkan toolkit dengan ekosistem agent.</dd></div>
+              <div><dt data-i18n="termManifest">Manifest</dt><dd data-i18n="termManifestDef">Berkas yang mendeklarasikan metadata atau jalur integrasi; bukan bukti runtime berhasil.</dd></div>
+              <div><dt data-i18n="termDryrun">Dry-run</dt><dd data-i18n="termDryrunDef">Pratinjau rencana pemasangan tanpa menulis file.</dd></div>
+            </dl>
           </div>
         </div>
       </section>
@@ -99,7 +176,7 @@
           <figure class="workflow-figure">
             <img src="assets/quality-loop.png" width="1568" height="292" alt="Alur lima tahap: konteks, bukti, perubahan kecil, pemeriksaan, dan review manusia." data-i18n-alt="workflowAlt" loading="lazy">
             <figcaption>
-              <span data-i18n="workflowCaption">Alur audit dalam lima tahap. Review manusia tetap menentukan keputusan akhir.</span>
+              <span data-i18n="workflowCaption">Alur audit lima tahap. Review manusia tetap menentukan keputusan akhir.</span>
               <a href="assets/quality-loop.mmd" data-i18n="workflowSource">Lihat sumber diagram</a>
             </figcaption>
           </figure>
@@ -108,8 +185,77 @@
             <li><span>02</span><div><h3 data-i18n="workflowStep2">Bukti</h3><p data-i18n="workflowDesc2">UI ter-render, kode, dan state.</p></div></li>
             <li><span>03</span><div><h3 data-i18n="workflowStep3">Perubahan kecil</h3><p data-i18n="workflowDesc3">Pertahankan yang bekerja.</p></div></li>
             <li><span>04</span><div><h3 data-i18n="workflowStep4">Pemeriksaan</h3><p data-i18n="workflowDesc4">Alur, mobile, aksesibilitas.</p></div></li>
-            <li><span>05</span><div><h3 data-i18n="workflowStep5">Review manusia</h3><p data-i18n="workflowDesc5">Pilih: pertahankan, perbaiki, atau cari konteks.</p></div></li>
+            <li><span>05</span><div><h3 data-i18n="workflowStep5">Review manusia</h3><p data-i18n="workflowDesc5">Pertahankan, perbaiki, atau cari konteks.</p></div></li>
           </ol>
+          <div class="architecture-block">
+            <h3 data-i18n="architectureTitle">Skill, CLI, adapter, dan harness punya peran berbeda.</h3>
+            <div class="architecture-list">
+              <div><span>01</span><h4 data-i18n="architectureSkillTitle">Skill</h4><p data-i18n="architectureSkillBody">Memberi agent prosedur dan pertanyaan review.</p></div>
+              <div><span>02</span><h4 data-i18n="architectureCliTitle">CLI</h4><p data-i18n="architectureCliBody">Memasang skill, menjalankan lint teks, hook, daftar rule, dan cek kontras.</p></div>
+              <div><span>03</span><h4 data-i18n="architectureAdapterTitle">Adapter</h4><p data-i18n="architectureAdapterBody">Manifest dan konfigurasi untuk sejumlah client; perilaku perlu dicek pada client itu sendiri.</p></div>
+              <div><span>04</span><h4 data-i18n="architectureHarnessTitle">Harness</h4><p data-i18n="architectureHarnessBody">Tes deterministik dan skenario review; tidak mengubah penilaian manusia menjadi skor otomatis.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+        <div class="shell">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="demoEyebrow">Contoh yang bisa diulang</p>
+            <h2 id="demo-title" data-i18n="demoTitle">Linter menunjukkan lokasi. Keputusan tetap pada manusia.</h2>
+            <p data-i18n="demoIntro">Pilih salah satu temuan dari fixture pengujian sintetis repo. Ini contoh output CLI yang dijalankan pada fixture, bukan studi kasus pelanggan atau audit situs nyata.</p>
+          </div>
+          <div class="demo-layout">
+            <div class="demo-explainer">
+              <h3 data-i18n="demoRuleTitle">Satu aturan, lengkap dengan alasan</h3>
+              <p data-i18n="demoRuleReason">Rule <code>gradient-purple-blue</code> menandai kombinasi warna untuk ditinjau: cek peran brand, kontras, dan hierarki. Pesan lint sendiri menyebut bahwa pasangan ini tidak otomatis cacat.</p>
+              <p class="demo-limits" data-i18n="demoRuleLimit">Heuristik tidak mengetahui konteks brand dan tidak merender halaman. Gunakan sinyal untuk memandu pemeriksaan, bukan menghapus gradien secara otomatis.</p>
+              <p class="demo-source-note"><span data-i18n="demoFixtureLabel">Fixture sumber:</span> <code>cli/test/fixtures/slop.html</code></p>
+              <a class="text-link" href="GUIDE.md#aturan-lint" data-i18n="demoGuideLink">Lihat semua 13 rule dan batasnya</a>
+            </div>
+            <div class="demo-terminal">
+              <p class="terminal-label" data-i18n="demoCommandLabel">Perintah yang dijalankan</p>
+              <pre class="command-code"><code>node cli/index.mjs lint cli/test/fixtures/slop.html --format text</code></pre>
+              <label for="demo-rule" data-i18n="demoSelectLabel">Pilih contoh temuan</label>
+              <select id="demo-rule" name="demo-rule">
+                <option value="gradient-purple-blue" data-i18n="demoOptGradient">Gradien ungu-biru</option>
+                <option value="card-grid-3" data-i18n="demoOptCards">Grid tiga kolom</option>
+                <option value="buzzword-copy" data-i18n="demoOptCopy">Copy buzzword</option>
+              </select>
+              <p class="terminal-label" id="demo-source-title" data-i18n="demoSourceTitle">Potongan source</p>
+              <pre class="demo-source" aria-labelledby="demo-source-title"><code id="demo-source">.hero { background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%); padding: 13px 20px; }</code></pre>
+              <p class="terminal-label" id="demo-finding-title" data-i18n="demoFindingTitle">Baris output lint</p>
+              <pre class="demo-output" aria-labelledby="demo-finding-title"><code id="demo-finding" aria-live="polite">cli/test/fixtures/slop.html:9:25  warn   gradient-purple-blue  Purple gradient with additional color. Review contrast, brand role, and hierarchy; this pairing alone is not a defect.</code></pre>
+              <div class="demo-actions">
+                <button class="copy-button" type="button" data-copy-target="demo-finding" data-copy-status="demo-copy-status" data-copy-idle="demoCopyIdle" data-copy-success="demoCopySuccess" data-copy-failure="copyFailure" data-i18n="demoCopyButton">Salin contoh output</button>
+                <p class="copy-status" id="demo-copy-status" role="status" aria-live="polite" data-i18n="demoCopyIdle">Output contoh terpilih.</p>
+              </div>
+              <p class="demo-summary"><code>1 file checked: 0 errors, 14 warnings.</code> <span data-i18n="demoSummaryNote">Ringkasan run fixture ini; semua warning default bersifat advisory.</span></p>
+            </div>
+          </div>
+          <div class="rule-inventory">
+            <div class="rule-inventory-heading">
+              <h3 data-i18n="ruleListTitle">13 sinyal yang tersedia</h3>
+              <p data-i18n="ruleListIntro">Daftar ini bukan daftar larangan. Pilih rule untuk membaca batas dan false positive yang diketahui di panduan.</p>
+            </div>
+            <ul class="rule-grid">
+              <li><code>font-default</code><span data-i18n="ruleFont">Inter/Roboto sebagai font utama</span></li>
+              <li><code>gradient-purple-blue</code><span data-i18n="ruleGradient">Gradien ungu bersama biru/pink</span></li>
+              <li><code>emoji-icon</code><span data-i18n="ruleEmoji">Emoji yang dipakai sebagai ikon</span></li>
+              <li><code>buzzword-copy</code><span data-i18n="ruleBuzzword">Frasa marketing umum</span></li>
+              <li><code>lorem-ipsum</code><span data-i18n="ruleLorem">Teks placeholder lorem ipsum</span></li>
+              <li><code>card-grid-3</code><span data-i18n="ruleCards">Grid tiga kolom yang setara</span></li>
+              <li><code>shadow-heavy</code><span data-i18n="ruleShadow">Blur shadow besar</span></li>
+              <li><code>radius-blanket</code><span data-i18n="ruleRadius">Radius besar berulang di satu file</span></li>
+              <li><code>spacing-off-scale</code><span data-i18n="ruleSpacing">Spacing di luar skala proyek</span></li>
+              <li><code>center-all</code><span data-i18n="ruleCenter">Banyak teks rata tengah di satu file</span></li>
+              <li><code>motion-duration</code><span data-i18n="ruleMotion">Durasi motion di luar rentang rule</span></li>
+              <li><code>pure-black-white</code><span data-i18n="ruleBlack">Warna hitam/putih murni pada pola tertentu</span></li>
+              <li><code>icon-mix</code><span data-i18n="ruleIconMix">Lebih dari satu keluarga ikon</span></li>
+            </ul>
+          </div>
+          <p class="evidence-caution" data-i18n="demoEvidenceCaution">Belum ada before/after produk, testimoni, benchmark, atau hasil dampak pengguna yang didokumentasikan di repo. Screenshot diagram yang tersedia menjelaskan proses—bukan galeri hasil restyle.</p>
         </div>
       </section>
 
@@ -118,47 +264,47 @@
           <div class="section-heading">
             <p class="eyebrow" data-i18n="toolkitEyebrow">Isi toolkit</p>
             <h2 id="toolkit-title" data-i18n="toolkitTitle">Satu core. Lima panduan yang fokus.</h2>
-            <p data-i18n="toolkitIntro">Setiap skill menangani bagian kerja yang berbeda. Pilih yang dibutuhkan, atau pasang seluruh paket.</p>
+            <p data-i18n="toolkitIntro">Core bisa dipakai sendiri untuk proses audit; tambahkan spesialis sesuai tugas. Tidak ada rantai dependensi wajib.</p>
           </div>
-
           <ol class="skill-list">
             <li class="skill-row">
               <span class="skill-number">01</span>
               <div class="skill-name"><h3 data-i18n="skillCore">Core</h3><span data-i18n="skillCoreType">Proses</span></div>
-              <p data-i18n="skillCoreDesc">Kunci cakupan, lihat bukti, pilih satu arah, lalu verifikasi.</p>
-              <a href="SKILL.md" data-i18n="readSkill">Baca skill</a>
+              <div class="skill-body"><p data-i18n="skillCoreDesc">Kunci cakupan, lihat bukti, pilih satu arah, lalu verifikasi.</p><p class="skill-guidance" data-i18n="skillCoreGuide">Gunakan untuk audit atau implementasi apa pun; specialist dipilih bila tugasnya membutuhkannya. Catat bukti, perubahan, dan pemeriksaan.</p></div>
+              <a href="SKILL.md" data-i18n="readCore">Buka panduan Core</a>
             </li>
             <li class="skill-row">
               <span class="skill-number">02</span>
               <div class="skill-name"><h3>UI</h3><span data-i18n="skillUiType">Visual</span></div>
-              <p data-i18n="skillUiDesc">Hierarki, tipografi, warna, layout, token, dan gerak.</p>
-              <a href="skills/kill-ai-slop-ui/SKILL.md" data-i18n="readSkill">Baca skill</a>
+              <div class="skill-body"><p data-i18n="skillUiDesc">Hierarki, tipografi, warna, layout, token, dan gerak.</p><p class="skill-guidance" data-i18n="skillUiGuide">Pasangkan dengan Core saat memilih atau menerapkan arah visual; pertahankan komponen dan brand yang bekerja.</p></div>
+              <a href="skills/kill-ai-slop-ui/SKILL.md" data-i18n="readUi">Buka panduan UI</a>
             </li>
             <li class="skill-row">
               <span class="skill-number">03</span>
               <div class="skill-name"><h3 data-i18n="skillCopy">Copy</h3><span data-i18n="skillCopyType">Bahasa</span></div>
-              <p data-i18n="skillCopyDesc">Tulis CTA dan pesan produk yang jelas, spesifik, dan bisa dibuktikan.</p>
-              <a href="skills/kill-ai-slop-copy/SKILL.md" data-i18n="readSkill">Baca skill</a>
+              <div class="skill-body"><p data-i18n="skillCopyDesc">Tulis CTA dan pesan produk yang jelas, spesifik, dan bisa dibuktikan.</p><p class="skill-guidance" data-i18n="skillCopyGuide">Gunakan untuk headline, CTA, onboarding, atau pesan; jangan menambah angka atau janji yang tidak punya sumber.</p></div>
+              <a href="skills/kill-ai-slop-copy/SKILL.md" data-i18n="readCopy">Buka panduan Copy</a>
             </li>
             <li class="skill-row">
               <span class="skill-number">04</span>
               <div class="skill-name"><h3 data-i18n="skillMobile">Mobile</h3><span data-i18n="skillMobileType">Layar sempit</span></div>
-              <p data-i18n="skillMobileDesc">Uji reflow, navigasi, target sentuh, dan urutan baca.</p>
-              <a href="skills/kill-ai-slop-mobile/SKILL.md" data-i18n="readSkill">Baca skill</a>
+              <div class="skill-body"><p data-i18n="skillMobileDesc">Uji reflow, navigasi, target sentuh, dan urutan baca.</p><p class="skill-guidance" data-i18n="skillMobileGuide">Gunakan saat layar kecil, form, atau alur sentuh berubah; catat viewport, state, dan overflow yang diperiksa.</p></div>
+              <a href="skills/kill-ai-slop-mobile/SKILL.md" data-i18n="readMobile">Buka panduan Mobile</a>
             </li>
             <li class="skill-row">
               <span class="skill-number">05</span>
               <div class="skill-name"><h3 data-i18n="skillA11y">Aksesibilitas</h3><span data-i18n="skillA11yType">Akses</span></div>
-              <p data-i18n="skillA11yDesc">Periksa kontras, keyboard, fokus, label, zoom, dan reduced motion.</p>
-              <a href="skills/kill-ai-slop-a11y/SKILL.md" data-i18n="readSkill">Baca skill</a>
+              <div class="skill-body"><p data-i18n="skillA11yDesc">Periksa kontras, keyboard, fokus, label, zoom, dan reduced motion.</p><p class="skill-guidance" data-i18n="skillA11yGuide">Gunakan bersama Mobile bila relevan. Referensi mencakup WCAG 2.2 SC 1.4.3 dan 2.5.8; spot-check bukan sertifikasi.</p></div>
+              <a href="skills/kill-ai-slop-a11y/SKILL.md" data-i18n="readA11y">Buka panduan Aksesibilitas</a>
             </li>
             <li class="skill-row">
               <span class="skill-number">06</span>
               <div class="skill-name"><h3 data-i18n="skillCode">Kode</h3><span data-i18n="skillCodeType">Implementasi</span></div>
-              <p data-i18n="skillCodeDesc">Terapkan perubahan secukupnya, jaga semantik, lalu tes ulang.</p>
-              <a href="skills/kill-ai-slop-code/SKILL.md" data-i18n="readSkill">Baca skill</a>
+              <div class="skill-body"><p data-i18n="skillCodeDesc">Terapkan perubahan secukupnya, jaga semantik, lalu tes ulang.</p><p class="skill-guidance" data-i18n="skillCodeGuide">Gunakan setelah diagnosis untuk mengimplementasikan perubahan kecil dan memeriksa ulang perilaku yang terdampak.</p></div>
+              <a href="skills/kill-ai-slop-code/SKILL.md" data-i18n="readCode">Buka panduan Kode</a>
             </li>
           </ol>
+          <p class="skill-rule-note"><span data-i18n="ruleCustomization">Aturan yang ada dapat dikonfigurasi. Menambah rule baru adalah alur kontribusi kode, tes, dan dokumentasi.</span> <a href="GUIDE.md#quality-gates-dan-pengembangan" data-i18n="ruleCustomizationLink">Lihat cara kontribusi rule</a></p>
         </div>
       </section>
 
@@ -167,15 +313,15 @@
           <div class="install-copy">
             <p class="eyebrow" data-i18n="installEyebrow">Mulai dari dry-run</p>
             <h2 id="start-title" data-i18n="installTitle">Periksa tujuan sebelum menulis file.</h2>
-            <p data-i18n="installIntro">Clone repository, pilih target CLI, lalu jalankan dry-run. Cek direktori yang akan dipakai sebelum mengulang perintah tanpa flag itu.</p>
+            <p data-i18n="installIntro">Clone repo, pastikan Node.js 20.12 atau lebih baru, pilih agent dan cakupan, lalu tinjau rencana sebelum pemasangan nyata.</p>
             <ol class="install-steps">
-              <li><span>1</span><p data-i18n="installStep1">Pastikan Node.js 20.12 atau lebih baru.</p></li>
-              <li><span>2</span><p data-i18n="installStep2">Pilih agent CLI yang ingin dipasangi skill.</p></li>
-              <li><span>3</span><p data-i18n="installStep3">Baca rencana dry-run. Hapus --dry-run hanya setelah targetnya benar.</p></li>
+              <li><span>1</span><p data-i18n="installStep1">Cek versi dengan node --version.</p></li>
+              <li><span>2</span><p data-i18n="installStep2">Pilih agent CLI dan pemasangan repo saat ini atau global.</p></li>
+              <li><span>3</span><p data-i18n="installStep3">Jalankan dry-run; cek jumlah file dan folder tujuan.</p></li>
+              <li><span>4</span><p data-i18n="installStep4">Hapus --dry-run hanya setelah targetnya benar.</p></li>
             </ol>
-            <a class="text-link" href="README.md" data-i18n="installDocs">Baca instruksi dan opsi lainnya di README</a>
+            <a class="text-link" href="README.md" data-i18n="installDocs">Baca README untuk opsi lengkap</a>
           </div>
-
           <div class="command-panel">
             <div class="command-controls">
               <label for="cli-agent" data-i18n="agentLabel">Target perintah init</label>
@@ -188,68 +334,164 @@
                 <option value="opencode">OpenCode</option>
                 <option value="gemini">Gemini</option>
                 <option value="antigravity">Antigravity</option>
-                <option value="all" data-i18n="agentAll">Semua agent</option>
+                <option value="all" data-i18n="agentAll">Semua target CLI</option>
               </select>
-              <button class="copy-button" id="copy-command" type="button" data-i18n="copyButton">Salin perintah</button>
-              </div>
+              <label for="shell-platform" data-i18n="shellLabel">Shell</label>
+              <select id="shell-platform" name="shell">
+                <option value="posix" data-i18n="shellPosix">macOS / Linux (shell)</option>
+                <option value="powershell" data-i18n="shellPowerShell">Windows PowerShell</option>
+              </select>
+              <label for="install-scope" data-i18n="scopeLabel">Cakupan</label>
+              <select id="install-scope" name="scope">
+                <option value="project" data-i18n="scopeProject">Repo ini</option>
+                <option value="global" data-i18n="scopeGlobal">Global</option>
+              </select>
+              <button class="copy-button" id="copy-command" type="button" data-copy-target="install-command" data-copy-status="copy-status" data-copy-idle="copyIdle" data-copy-success="copySuccess" data-copy-failure="copyFailure" data-i18n="copyButton">Salin perintah</button>
+            </div>
+            <p class="platform-note" data-i18n="platformNote">Shell awal dipilih dari sistem browser; ubah pilihan bila perlu.</p>
             <pre class="command-code"><code id="install-command">git clone --depth 1 https://github.com/dikaofcx/kill-ai-slop.git
 cd kill-ai-slop
+node --version
 node cli/index.mjs init --agent claude --dry-run</code></pre>
-            <p class="copy-status" id="copy-status" role="status" aria-live="polite" data-i18n="copyIdle">Perintah dry-run aman untuk meninjau target.</p>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite" data-i18n="copyIdle">Perintah dry-run siap ditinjau.</p>
             <p class="command-footnote" data-i18n="commandFootnote">Pemasangan skill tidak memerlukan npm ci. CLI memakai Node.js bawaan tanpa dependency runtime.</p>
+            <div class="dry-run-example">
+              <p class="terminal-label" data-i18n="dryrunExampleTitle">Contoh dry-run dari repo ini</p>
+              <pre><code>would install claude: 11 files to …/.claude/skills/kill-ai-slop
+Dry run: 11 skill files planned; no files written.</code></pre>
+              <p data-i18n="dryrunExampleNote">Lokasi root disingkat; hasil path sebenarnya mengikuti repo dan targetmu.</p>
+            </div>
+          </div>
+        </div>
+        <div class="shell install-details">
+          <article><h3 data-i18n="installSafetyTitle">Apa yang ditulis?</h3><p data-i18n="installSafetyBody">Dry-run tidak menulis file. Saat pemasangan nyata, CLI merencanakan file skill pada target agent atau folder custom yang dipilih. Konflik menghentikan preflight; file berbeda tidak diganti tanpa --replace/--force. Penggantian membuat backup unik; pemulihan saat operasi gagal hanya dicoba.</p></article>
+          <article><h3 data-i18n="installPlatformTitle">Windows, npm, dan update</h3><p data-i18n="installPlatformBody">Perintah PowerShell disediakan lewat pilihan shell; CI repo juga mencakup Windows. Tidak ada jalur npx yang dipublikasikan karena repo belum diterbitkan ke npm. Belum ada perintah uninstall atau update skill yang terdokumentasi.</p></article>
+          <article><h3 data-i18n="installScopeTitle">Repo atau global</h3><p data-i18n="installScopeBody">Default memasang pada repo saat ini. Pilih Global untuk menambahkan --global. Untuk target custom, gunakan install --target <direktori> --dry-run setelah memastikan client menerima format skill tersebut.</p></article>
+        </div>
+      </section>
+
+      <section class="section cli-section" id="cli" aria-labelledby="cli-title">
+        <div class="shell">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="cliEyebrow">Referensi CLI</p>
+            <h2 id="cli-title" data-i18n="cliTitle">Perintah dan ambang yang benar-benar tersedia.</h2>
+            <p data-i18n="cliIntro">Paket CLI belum diterbitkan ke npm. Jalankan dari clone repo dengan Node.js 20.12 atau lebih baru.</p>
+          </div>
+          <div class="cli-reference-grid">
+            <div>
+              <p class="terminal-label" data-i18n="cliHelpLabel">Cuplikan node cli/index.mjs help</p>
+              <pre class="command-code"><code>lint [paths...] [--format text|json|github|sarif] [--strict] [--max-warnings N] [--config file]
+init --agent &lt;name|all&gt; [--global] [--dry-run] [--replace]
+install --target &lt;dir&gt; [--skills a,b] [--dry-run] [--replace]
+list · rules · contrast · hook · audit · --version · help</code></pre>
+              <p class="cli-note" data-i18n="cliHelpNote">Lihat bantuan lengkap dengan node cli/index.mjs help; panduan menerangkan contoh, aturan, konfigurasi, dan batas heuristik.</p>
+              <a class="text-link" href="GUIDE.md" data-i18n="cliGuideLink">Buka panduan CLI lengkap</a>
+            </div>
+            <div class="cli-facts">
+              <h3 data-i18n="cliOutputTitle">Output dan exit code</h3>
+              <ul>
+                <li><code>text</code>, <code>json</code>, <code>github</code>, <code>sarif</code> — <span data-i18n="cliFormats">teks terminal, data JSON, anotasi GitHub, atau SARIF 2.1.0.</span></li>
+                <li><code>0</code> — <span data-i18n="cliExit0">threshold tidak terlampaui.</span></li>
+                <li><code>1</code> — <span data-i18n="cliExit1">rule error, --strict dengan warning, atau --max-warnings terlampaui.</span></li>
+                <li><code>2</code> — <span data-i18n="cliExit2">argumen, path, atau konfigurasi input tidak valid.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cli-config-grid">
+            <div>
+              <h3 data-i18n="cliConfigTitle">Konfigurasi per proyek</h3>
+              <pre class="command-code"><code>{
+  "ignore": ["src/vendor/**"],
+  "rules": {
+    "card-grid-3": "off",
+    "spacing-off-scale": "error"
+  }
+}</code></pre>
+              <p data-i18n="cliConfigNote">Simpan sebagai .killslop.json atau berikan --config. Severity yang didukung: off, warn, error.</p>
+            </div>
+            <div>
+              <h3 data-i18n="cliFalsePositiveTitle">False positive dan --fix</h3>
+              <p data-i18n="cliFalsePositiveBody">Pola yang disengaja dapat ikut terdeteksi karena linter tidak mengetahui konteks brand, konten, atau seluruh state. Periksa rule, ubah severity, atau suppress dengan alasan; tidak ada mode --fix yang didokumentasikan.</p>
+              <pre class="command-code"><code>/* killslop-disable-next-line font-default -- brand menetapkan font ini */</code></pre>
+            </div>
+          </div>
+          <div class="cli-scope-note">
+            <p><strong data-i18n="cliFileScopeTitle">Cakupan file:</strong> <span data-i18n="cliFileScopeBody">CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, dan text; file di atas 1 MB dilewati. Ini cakupan ekstensi/teks, bukan analisis framework yang memahami tampilan.</span></p>
+            <p><strong data-i18n="cliEditorTitle">Editor dan privasi:</strong> <span data-i18n="cliEditorBody">Tidak ada extension VS Code khusus yang didokumentasikan. Repo belum memublikasikan kebijakan telemetry/offline; jangan menganggapnya sebagai jaminan no-data.</span></p>
           </div>
         </div>
       </section>
 
-      <section class="section evidence-section" aria-labelledby="evidence-title">
+      <section class="section evidence-section" id="evidence" aria-labelledby="evidence-title">
         <div class="shell">
           <div class="section-heading">
             <p class="eyebrow" data-i18n="evidenceEyebrow">Cara mengevaluasi</p>
             <h2 id="evidence-title" data-i18n="evidenceTitle">Kualitas bukan satu skor ajaib.</h2>
-            <p data-i18n="evidenceIntro">Toolkit memisahkan sinyal yang bisa diuji dari penilaian yang butuh konteks manusia.</p>
+            <p data-i18n="evidenceIntro">Pisahkan pemeriksaan otomatis, tes tugas, performa, dan penilaian manusia. Bukti tiap lapisan menjawab pertanyaan yang berbeda.</p>
           </div>
           <figure class="evidence-figure">
             <img src="assets/harness-layers.png" width="1568" height="1294" alt="Diagram harness: pemeriksaan deterministik, tes alur, dan review manusia dirangkum sebagai bukti sebelum keputusan." data-i18n-alt="evidenceAlt" loading="lazy">
-            <figcaption data-i18n="evidenceCaption">Diagram asli dari repository. Sumber: assets/harness-layers.mmd.</figcaption>
+            <figcaption data-i18n="evidenceCaption">Diagram metodologi dari repository; bukan hasil pengukuran kualitas produk.</figcaption>
           </figure>
           <div class="evidence-mobile" aria-label="Tiga lapisan pemeriksaan" data-i18n-aria="evidenceLabel">
+            <article><span class="evidence-index">01</span><h3 data-i18n="evidenceDetTitle">Pemeriksaan deterministik</h3><p data-i18n="evidenceDetDesc">Lint, repo checks, dan kontras untuk hal yang dapat diperiksa dengan aturan.</p></article>
+            <article><span class="evidence-index">02</span><h3 data-i18n="evidenceFuncTitle">Tes fungsi dan tugas</h3><p data-i18n="evidenceFuncDesc">Alur dan state interaksi untuk memastikan perubahan tetap bekerja.</p></article>
+            <article><span class="evidence-index">03</span><h3 data-i18n="evidenceHumanTitle">Review manusia</h3><p data-i18n="evidenceHumanDesc">Konteks visual dan pengalaman assistive technology tetap perlu dinilai orang.</p></article>
+          </div>
+          <div class="evaluation-list">
             <article>
-              <span class="evidence-index">01</span>
-              <h3 data-i18n="evidenceDetTitle">Pemeriksaan deterministik</h3>
-              <p data-i18n="evidenceDetDesc">Lint, repo checks, dan kontras untuk hal yang dapat diperiksa dengan aturan.</p>
+              <h3 data-i18n="evalManualTitle">16 skenario regresi manual</h3>
+              <p data-i18n="evalManualBody">Kasus mencakup konteks, preservasi, mobile, aksesibilitas, klaim, dan ketidakpastian. npm run check memvalidasi struktur/tag—bukan menjalankan atau memberi nilai lulus pada skenario.</p>
+              <a href="evals/cases.json" data-i18n="evalCasesLink">Lihat daftar skenario</a>
             </article>
             <article>
-              <span class="evidence-index">02</span>
-              <h3 data-i18n="evidenceFuncTitle">Tes fungsi dan tugas</h3>
-              <p data-i18n="evidenceFuncDesc">Alur dan state interaksi untuk memastikan perubahan tetap bekerja.</p>
+              <h3 data-i18n="evalBrowserTitle">Harness browser terbatas</h3>
+              <p data-i18n="evalBrowserBody">Fixture Playwright mengambil screenshot pada 360, 768, dan 1440 px, memeriksa overflow horizontal, dan menguji satu pola menu. Ini bukan visual regression, audit aksesibilitas penuh, atau tes situs live.</p>
+              <a href="evals/browser/README.md" data-i18n="evalBrowserLink">Baca batas harness browser</a>
             </article>
             <article>
-              <span class="evidence-index">03</span>
-              <h3 data-i18n="evidenceHumanTitle">Review manusia</h3>
-              <p data-i18n="evidenceHumanDesc">Konteks visual dan pengalaman assistive technology tetap perlu dinilai orang.</p>
+              <h3 data-i18n="evalCiTitle">Matriks CI yang dikonfigurasi</h3>
+              <p data-i18n="evalCiBody">Workflow menjalankan pemeriksaan pada Ubuntu, Windows, macOS serta Node 20.12 dan 22. Konfigurasi ini tidak menyatakan status run terkini.</p>
+              <a href="https://github.com/dikaofcx/kill-ai-slop/actions/workflows/ci.yml" target="_blank" rel="noreferrer" data-i18n="evalCiLink">Lihat workflow dan status run</a>
+              <a class="ci-badge-link" href="https://github.com/dikaofcx/kill-ai-slop/actions/workflows/ci.yml" target="_blank" rel="noreferrer"><img src="https://github.com/dikaofcx/kill-ai-slop/actions/workflows/ci.yml/badge.svg?branch=main" alt="Status GitHub Actions CI untuk branch main" data-i18n-alt="ciBadgeAlt" loading="lazy"></a>
             </article>
           </div>
+          <p class="evaluation-method"><span data-i18n="evalMethod">Untuk review manusia, protokol meminta pencatatan commit, tool/versi, tanggal, reviewer, viewport, state, dan bukti. Tidak ada laporan hasil eval bertanggal yang dipublikasikan di repo saat ini.</span> <a href="evals/README.md" data-i18n="evalProtocolLink">Baca protokol dan batas klaim</a></p>
         </div>
       </section>
 
-      <section class="section adapters-section" aria-labelledby="adapters-title">
-        <div class="shell adapters-layout">
-          <div>
+      <section class="section adapters-section" id="adapters" aria-labelledby="adapters-title">
+        <div class="shell">
+          <div class="section-heading">
             <p class="eyebrow" data-i18n="adaptersEyebrow">Integrasi yang ada di repo</p>
-            <h2 id="adapters-title" data-i18n="adaptersTitle">Manifest untuk beberapa ekosistem agent.</h2>
-            <p data-i18n="adaptersIntro">Repository menyertakan manifest atau adapter untuk nama-nama berikut. Dukungan dan ketersediaan tetap bergantung pada client masing-masing.</p>
-            <a class="text-link" href="README.md#hook-dan-plugin" data-i18n="adaptersDocs">Lihat catatan integrasi</a>
+            <h2 id="adapters-title" data-i18n="adaptersTitle">Manifest bukan jaminan kompatibilitas.</h2>
+            <p data-i18n="adaptersIntro">Delapan folder integrasi berikut ada di repo. Dokumentasi belum mencatat uji runtime per versi client; hook Claude Code hanya diuji dengan payload simulasi, bukan sesi live.</p>
           </div>
-          <ul class="adapter-list">
-            <li>Agents</li>
-            <li>Claude Code</li>
-            <li>Cline</li>
-            <li>Codex</li>
-            <li>Cursor</li>
-            <li>Kimi</li>
-            <li>Oh My Pi</li>
-            <li>Qoder</li>
-          </ul>
+          <div class="adapter-table-wrap">
+            <table class="adapter-table">
+              <caption data-i18n="adapterCaption">Lokasi artefak integrasi yang tersimpan di repository</caption>
+              <thead><tr><th scope="col" data-i18n="adapterColClient">Ekosistem</th><th scope="col" data-i18n="adapterColPath">Folder repo</th><th scope="col" data-i18n="adapterColStatus">Batas yang diketahui</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Agents</th><td><code>.agents/plugins/</code></td><td data-i18n="adapterStatus">Manifest ada; versi client/runtime tidak dicatat.</td></tr>
+                <tr><th scope="row">Claude Code</th><td><code>.claude-plugin/</code> + <code>hooks/</code></td><td data-i18n="adapterClaudeStatus">Hook PostToolUse advisory; payload simulasi, bukan sesi live.</td></tr>
+                <tr><th scope="row">Cline</th><td><code>.cline-plugin/</code></td><td data-i18n="adapterStatus">Manifest ada; versi client/runtime tidak dicatat.</td></tr>
+                <tr><th scope="row">Codex</th><td><code>.codex-plugin/</code></td><td data-i18n="adapterStatus">Manifest ada; versi client/runtime tidak dicatat.</td></tr>
+                <tr><th scope="row">Cursor</th><td><code>.cursor-plugin/</code></td><td data-i18n="adapterCursorStatus">Manifest dan rule adapter ada; uji runtime per versi tidak dicatat.</td></tr>
+                <tr><th scope="row">Kimi</th><td><code>.kimi-plugin/</code></td><td data-i18n="adapterStatus">Manifest ada; versi client/runtime tidak dicatat.</td></tr>
+                <tr><th scope="row">Oh My Pi</th><td><code>.omp-plugin/</code></td><td data-i18n="adapterStatus">Manifest ada; versi client/runtime tidak dicatat.</td></tr>
+                <tr><th scope="row">Qoder</th><td><code>.qoder-plugin/</code></td><td data-i18n="adapterStatus">Manifest ada; versi client/runtime tidak dicatat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cli-target-panel">
+            <h3 data-i18n="cliTargetsTitle">Target perintah installer CLI (daftar terpisah)</h3>
+            <p data-i18n="cliTargetsNote">Nama ini adalah opsi init CLI; tidak sama dengan daftar delapan folder manifest di atas.</p>
+            <ul class="cli-target-list"><li>claude</li><li>codex</li><li>cursor</li><li>cline</li><li>qoder</li><li>opencode</li><li>gemini</li><li>antigravity</li></ul>
+          </div>
+          <div class="adapter-footer-note">
+            <p data-i18n="adapterUnknown">Untuk agent lain, cek format skill dan folder tujuan pada dokumentasi client. Bila client memakai format yang sesuai, CLI menyediakan install --target <direktori> --dry-run; belum ada adapter universal yang dibuktikan.</p>
+            <a class="text-link" href="README.md#hook-dan-plugin" data-i18n="adaptersDocs">Lihat perintah dan catatan integrasi di README</a>
+          </div>
         </div>
       </section>
 
@@ -257,24 +499,18 @@ node cli/index.mjs init --agent claude --dry-run</code></pre>
         <div class="shell limits-layout">
           <div class="section-heading limits-heading">
             <p class="eyebrow" data-i18n="limitsEyebrow">Batas yang perlu diketahui</p>
-            <h2 id="limits-title" data-i18n="limitsTitle">Linter memberi sinyal. Bukan vonis desain.</h2>
-            <p data-i18n="limitsIntro">README menjelaskan apa yang bisa dicek sekarang, dan bagian mana yang tetap perlu review.</p>
+            <h2 id="limits-title" data-i18n="limitsTitle">Sinyal bukan vonis. Batasnya terbuka.</h2>
+            <p data-i18n="limitsIntro">Jawaban penting ditampilkan langsung; buka dokumentasi sumber untuk detail implementasi.</p>
           </div>
-          <div class="limits-list">
-            <details>
-              <summary data-i18n="limit1Question">Apakah lint menilai tampilan UI?</summary>
-              <p data-i18n="limit1Answer">Tidak. Linter memakai heuristik berbasis teks dan tidak merender halaman. Temuannya advisory secara default; visual tetap perlu dilihat dan dinilai dengan konteks.</p>
-            </details>
-            <details>
-              <summary data-i18n="limit2Question">Apakah perlu npm ci untuk memasang skill?</summary>
-              <p data-i18n="limit2Answer">Tidak untuk pemasangan skill. CLI memerlukan Node.js 20.12 atau lebih baru. Jalankan dry-run dan periksa target sebelum menulis file.</p>
-            </details>
-            <details>
-              <summary data-i18n="limit3Question">Apakah sudah terbit di npm atau marketplace?</summary>
-              <p data-i18n="limit3Answer">Belum, menurut dokumentasi repository saat ini. Manifest tersedia, tetapi jalur integrasi belum diuji pada semua versi client agent.</p>
-            </details>
-            <p class="limits-source" data-i18n="limitsSource">Baca protokol evaluasi untuk detail tes dan hal yang tidak diklaim.</p>
-            <a class="text-link" href="evals/README.md" data-i18n="evalsLink">Buka protokol evaluasi</a>
+          <div class="faq-list">
+            <article><h3 data-i18n="limit1Question">Apakah lint menilai tampilan UI?</h3><p data-i18n="limit1Answer">Tidak. Linter memakai heuristik berbasis teks dan tidak merender halaman. Temuan default bersifat advisory; visual tetap perlu dilihat dan dinilai dengan konteks.</p></article>
+            <article><h3 data-i18n="faqAiTitle">Apakah toolkit mendeteksi desain yang dibuat AI?</h3><p data-i18n="faqAiBody">Tidak. Rule mencari pola teks/source tertentu, bukan asal-usul penulis. Pola yang disengaja tetap bisa ditandai dan perlu diperiksa manusia.</p></article>
+            <article><h3 data-i18n="faqFixTitle">Apakah tersedia auto-fix, uninstall, atau update?</h3><p data-i18n="faqFixBody">Tidak ada mode lint --fix atau perintah uninstall/update skill yang didokumentasikan saat ini. Dry-run dan backup saat replace membantu meninjau sebagian perubahan pemasangan.</p></article>
+            <article><h3 data-i18n="faqEvalTitle">Apakah 16 skenario evaluasi sudah lulus?</h3><p data-i18n="faqEvalBody">Tidak ada hasil lulus yang dipublikasikan. Skenarionya manual; npm run check hanya memvalidasi struktur dan cakupan kategori.</p></article>
+            <article><h3 data-i18n="faqClientTitle">Apakah semua integrasi telah diuji?</h3><p data-i18n="faqClientBody">Tidak. Repo belum diterbitkan ke marketplace dan integrasi belum diuji di semua versi client. Manifest lokal menunjukkan file konfigurasi, bukan kompatibilitas runtime.</p></article>
+            <article><h3 data-i18n="faqAccessTitle">Apakah situs/skill menjamin WCAG?</h3><p data-i18n="faqAccessBody">Tidak. Panduan merujuk WCAG 2.2 dan meminta cakupan, state, serta review manual yang jelas. Halaman ini belum memiliki laporan audit conformance.</p></article>
+            <article><h3 data-i18n="faqPrivacyTitle">Apakah ada kebijakan telemetry atau data?</h3><p data-i18n="faqPrivacyBody">Repo belum memublikasikan kebijakan telemetry/offline untuk CLI atau kebijakan analytics/privacy situs. Karena itu halaman ini tidak mengklaim “tanpa pengiriman data”.</p></article>
+            <article><h3 data-i18n="faqThemeTitle">Apakah ada tema terang, Lighthouse, atau halaman 404?</h3><p data-i18n="faqThemeBody">Situs saat ini memakai palet gelap tanpa toggle tema. Belum ada hasil Lighthouse yang diterbitkan; halaman 404 terpisah disediakan sebagai rute GitHub Pages.</p></article>
           </div>
         </div>
       </section>
@@ -282,9 +518,10 @@ node cli/index.mjs init --agent claude --dry-run</code></pre>
       <section class="closing-section" aria-labelledby="closing-title">
         <div class="shell closing-inner">
           <h2 id="closing-title" data-i18n="closingTitle">Mulai dari sumbernya.</h2>
-          <p data-i18n="closingIntro">Baca panduan, cek command, lalu putuskan sendiri apa yang cocok untuk repo-mu.</p>
+          <p data-i18n="closingIntro">Jalankan dry-run, baca panduan, lalu putuskan sendiri apa yang cocok untuk repo-mu.</p>
           <div class="closing-links">
-            <a class="button button-primary" href="https://github.com/dikaofcx/kill-ai-slop" target="_blank" rel="noreferrer" data-i18n="heroSecondary">Buka repository</a>
+            <a class="button button-primary" href="#start" data-i18n="closingInstall">Coba dry-run</a>
+            <a class="button button-secondary" href="https://github.com/dikaofcx/kill-ai-slop" target="_blank" rel="noreferrer" data-i18n="heroSecondary">Buka repository</a>
             <a class="button button-secondary" href="GUIDE.md" data-i18n="guideLink">Baca panduan CLI</a>
           </div>
         </div>
@@ -294,12 +531,23 @@ node cli/index.mjs init --agent claude --dry-run</code></pre>
     <footer class="site-footer">
       <div class="shell footer-inner">
         <a class="footer-brand" href="#top">kill-ai-slop</a>
-        <p data-i18n="footerCopy">Toolkit open source berlisensi MIT. Repo belum diterbitkan ke npm atau marketplace.</p>
+        <div class="footer-details">
+          <p data-i18n="footerCopy">Toolkit open source berlisensi MIT. Repo belum diterbitkan ke npm atau marketplace.</p>
+          <p class="footer-meta"><span data-i18n="footerVersion">Versi metadata package</span>: <code>0.1.0</code> · <span data-i18n="footerAuthor">Author di metadata</span>: <code>dikaofcx</code></p>
+          <p class="footer-meta" data-i18n="footerLimit">Tanggal pembaruan konten dan hasil benchmark belum dipublikasikan. Situs menggunakan palet gelap; toggle tema belum tersedia.</p>
+          <p class="footer-meta" data-i18n="footerPrivacy">Kebijakan analytics/privacy situs dan telemetry CLI belum didokumentasikan di repo.</p>
+        </div>
         <nav aria-label="Tautan proyek" data-i18n-aria="footerNavLabel">
           <a href="README.md" data-i18n="footerReadme">README</a>
           <a href="README.en.md" data-i18n="footerEnglish">English README</a>
-          <a href="ROADMAP.md" data-i18n="footerRoadmap">Roadmap</a>
-          <a href="https://github.com/dikaofcx/kill-ai-slop/issues" target="_blank" rel="noreferrer" data-i18n="footerIssues">Issues</a>
+          <a href="GUIDE.md" data-i18n="footerGuide">Panduan CLI</a>
+          <a href="ROADMAP.md" data-i18n="footerRoadmap">Roadmap (kandidat, bukan janji)</a>
+          <a href="LICENSE" data-i18n="footerLicense">Lisensi</a>
+          <a href="CONTRIBUTING.md" data-i18n="footerContributing">Kontribusi</a>
+          <a href="CODE_OF_CONDUCT.md" data-i18n="footerCode">Code of Conduct</a>
+          <a href="SECURITY.md" data-i18n="footerSecurity">Keamanan</a>
+          <a href="404.html" data-i18n="footer404">Halaman 404</a>
+          <a href="https://github.com/dikaofcx/kill-ai-slop/issues" target="_blank" rel="noreferrer" data-i18n="footerIssues">Laporkan bug / Issues</a>
         </nav>
       </div>
     </footer>
