@@ -129,7 +129,7 @@ const gradientPurpleBlue = {
       if (close === -1) continue;
       const body = text.slice(open + 1, close);
       const cats = [];
-      for (const t of body.match(/#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?)\([^)]*\)|\b[a-zA-Z]+\b/g) ?? []) {
+      for (const t of body.match(/#[0-9a-fA-F]{3,8}\b|(?:oklch|rgba?|hsla?)\([^)]*\)|\b[a-zA-Z]+\b/g) ?? []) {
         if (/^[a-zA-Z]+$/.test(t) && !isKnownColorName(t)) continue;
         const rgb = parseColor(t);
         const cat = rgb && classifyHue(rgb);

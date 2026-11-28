@@ -73,6 +73,26 @@ function hslToRgb(h, s, l, a) {
   return { r: Math.round((r + m) * 255), g: Math.round((g + m) * 255), b: Math.round((b + m) * 255), a };
 }
 
+function oklchToRgb(lightness, chroma, hue, alpha) {
+  const radians = ((hue % 360) * Math.PI) / 180;
+  const a = chroma * Math.cos(radians);
+  const b = chroma * Math.sin(radians);
+  const lRoot = lightness + 0.3963377774 * a + 0.2158037573 * b;
+  const mRoot = lightness - 0.1055613458 * a - 0.0638541728 * b;
+  const sRoot = lightness - 0.0894841775 * a - 1.291485548 * b;
+  const l = lRoot ** 3, m = mRoot ** 3, s = sRoot ** 3;
+  const linear = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ];
+  const srgb = (value) => {
+    const encoded = value <= 0.0031308 ? 12.92 * value : 1.055 * (value ** (1 / 2.4)) - 0.055;
+    return Math.round(Math.max(0, Math.min(1, encoded)) * 255);
+  };
+  return { r: srgb(linear[0]), g: srgb(linear[1]), b: srgb(linear[2]), a: alpha };
+}
+
 export function parseColor(input) {
   const s = String(input).trim().toLowerCase();
   if (NAMED[s]) return parseColor(NAMED[s]);
@@ -113,6 +133,25 @@ export function parseColor(input) {
     if (angle === null || !Number.isFinite(sValue) || !Number.isFinite(lValue) ||
         sValue < 0 || sValue > 100 || lValue < 0 || lValue > 100 || alpha === null) return null;
     return hslToRgb(angle, sValue, lValue, alpha);
+  }
+
+  const oklch = /^oklch\((.*)\)$/i.exec(s);
+  if (oklch) {
+    if (oklch[1].includes(',')) return null;
+    const parts = parseParts(oklch[1]);
+    if (!parts) return null;
+    const lightnessPercent = percentRe.exec(parts.colors[0]);
+    const lightnessNumber = numberRe.test(parts.colors[0]) ? Number(parts.colors[0]) : NaN;
+    const lightness = lightnessPercent ? Number(lightnessPercent[1]) / 100 : lightnessNumber;
+    const chromaPercent = percentRe.exec(parts.colors[1]);
+    const chromaNumber = numberRe.test(parts.colors[1]) ? Number(parts.colors[1]) : NaN;
+    const chroma = chromaPercent ? Number(chromaPercent[1]) * 0.004 : chromaNumber;
+    const hue = parseAngle(parts.colors[2]);
+    const alpha = parseAlpha(parts.alpha);
+    if (!Number.isFinite(lightness) || lightness < 0 || lightness > 1 ||
+        !Number.isFinite(chroma) || chroma < 0 || (chromaPercent && Number(chromaPercent[1]) > 100) ||
+        hue === null || alpha === null) return null;
+    return oklchToRgb(lightness, chroma, hue, alpha);
   }
   return null;
 }

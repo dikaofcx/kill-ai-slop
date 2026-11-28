@@ -48,7 +48,7 @@ node cli/index.mjs lint src --format github --max-warnings 10
 node cli/index.mjs lint src --strict
 ```
 
-Output JSON, anotasi GitHub Actions, suppression, konfigurasi, dan batas heuristik dibahas di [GUIDE.md](GUIDE.md).
+Output JSON, anotasi GitHub Actions, SARIF untuk code-scanning, suppression, konfigurasi, dan batas heuristik dibahas di [GUIDE.md](GUIDE.md).
 
 ## Pasang skill
 

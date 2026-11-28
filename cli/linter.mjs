@@ -18,7 +18,7 @@ const MAX_HOOK_FILE = 1_000_000;
 const HELP = `Kill AI Slop linter ${pkg.version}
 
 Usage:
-  node cli/index.mjs lint [paths...] [--format text|json|github] [--strict]
+  node cli/index.mjs lint [paths...] [--format text|json|github|sarif] [--strict]
                            [--max-warnings N] [--config file]
   node cli/index.mjs hook                 Claude Code PostToolUse advisory
   node cli/index.mjs init --agent <name|all> [--global] [--force] [--dry-run]
@@ -77,10 +77,43 @@ function formatGithub(findings) {
   ).join('\n');
 }
 
+function encodeUriPath(file) {
+  return toPosix(file).split('/').map((part) => encodeURIComponent(part)).join('/');
+}
+
+function formatSarif(findings) {
+  const ruleIndexes = new Map(RULES.map((rule, index) => [rule.id, index]));
+  const rules = RULES.map((rule) => ({
+    id: rule.id,
+    shortDescription: { text: rule.summary },
+    defaultConfiguration: { level: 'warning' },
+  }));
+  const results = findings.map((finding) => ({
+    ruleId: finding.rule,
+    ruleIndex: ruleIndexes.get(finding.rule),
+    level: finding.severity === 'error' ? 'error' : 'warning',
+    message: { text: finding.message },
+    locations: [{
+      physicalLocation: {
+        artifactLocation: { uri: encodeUriPath(finding.file) },
+        region: { startLine: finding.line, startColumn: finding.col },
+      },
+    }],
+  }));
+  return JSON.stringify({
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    version: '2.1.0',
+    runs: [{
+      tool: { driver: { name: 'Kill AI Slop', semanticVersion: pkg.version, rules } },
+      results,
+    }],
+  }, null, 2);
+}
+
 function cmdLint(argv) {
   const { flags, positional } = parseArgs(argv, { format: 'value', strict: 'bool', 'max-warnings': 'value', config: 'value' });
   const format = flags.format ?? 'text';
-  if (!['text', 'json', 'github'].includes(format)) throw new UsageError('--format must be text, json or github');
+  if (!['text', 'json', 'github', 'sarif'].includes(format)) throw new UsageError('--format must be text, json, github or sarif');
   let maxWarnings = Infinity;
   if (flags['max-warnings'] !== undefined) {
     maxWarnings = Number(flags['max-warnings']);
@@ -102,6 +135,8 @@ function cmdLint(argv) {
     console.log(JSON.stringify({ version: pkg.version, files: files.length, summary: { errors, warnings }, findings }, null, 2));
   } else if (format === 'github') {
     if (findings.length) console.log(formatGithub(findings));
+  } else if (format === 'sarif') {
+    console.log(formatSarif(findings));
   } else {
     console.log(formatText(findings, files.length));
   }

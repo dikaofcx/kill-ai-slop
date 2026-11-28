@@ -8,7 +8,7 @@ Panduan ini mencakup penggunaan plugin, pemasangan skill, lint, konfigurasi, dan
 Dari clone repo, gunakan `node cli/index.mjs`:
 
 ```sh
-node cli/index.mjs lint [paths...] [--format text|json|github] [--strict] [--max-warnings N] [--config file]
+node cli/index.mjs lint [paths...] [--format text|json|github|sarif] [--strict] [--max-warnings N] [--config file]
 node cli/index.mjs hook
 node cli/index.mjs init --agent <name|all> [--global] [--replace] [--dry-run]
 node cli/index.mjs rules
@@ -27,7 +27,7 @@ Ke-13 rule bawaan berstatus **warning advisory**. Tidak ada rule heuristik yang 
 | Rule | Sinyal yang dicari | Batas penting |
 |---|---|---|
 | `font-default` | Inter/Roboto sebagai font utama pada deklarasi CSS, fontFamily, Tailwind, Google Fonts, atau next/font | Tidak membaca CSS variable yang belum di-resolve; font sebagai fallback diperbolehkan |
-| `gradient-purple-blue` | Gradien dengan stop ungu bersama biru/pink, termasuk beberapa bentuk Tailwind | Heuristik teks; belum menilai konteks brand atau seluruh color syntax |
+| `gradient-purple-blue` | Gradien dengan stop ungu bersama biru/pink, termasuk beberapa bentuk Tailwind dan warna OKLCH | Heuristik teks; belum menilai konteks brand atau seluruh color syntax |
 | `emoji-icon` | Pictograph emoji di markup | Bendera dan simbol teks tertentu dikecualikan; bukan pemeriksaan makna ikon |
 | `buzzword-copy` | Frasa pemasaran yang dikenal dan beberapa filler umum | Phrase-based; copy baru tetap perlu review manusia |
 | `lorem-ipsum` | Placeholder lorem ipsum umum | Tidak mendeteksi placeholder lain |
@@ -48,12 +48,14 @@ Ekstensi yang dipindai mencakup CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte,
 node cli/index.mjs lint src --format text
 node cli/index.mjs lint src --format json
 node cli/index.mjs lint src --format github --max-warnings 10
+node cli/index.mjs lint src --format sarif > killslop.sarif
 node cli/index.mjs lint src --strict
 ```
 
 - `text` untuk terminal.
 - `json` memberi jumlah file, ringkasan, severity, lokasi, rule, dan pesan.
 - `github` menghasilkan workflow annotations. Rule bawaan tetap warning.
+- `sarif` menghasilkan SARIF 2.1.0 untuk code-scanning; path relatif di-encode sebagai URI dan temuan tetap advisory.
 - `--strict` menjadikan warning sebagai threshold gagal; `--max-warnings N` gagal bila warning lebih dari `N`.
 
 ## Konfigurasi
@@ -99,7 +101,7 @@ node cli/index.mjs contrast "#0B0B0F" "#F7F6F3"
 node cli/index.mjs contrast "rgb(0 0 0)" "hsl(0 0% 100%)"
 ```
 
-Parser mendukung hex, rgb/rgba, hsl/hsla, serta subset nama warna dasar. Angka dan rentang CSS divalidasi. Warna transparan tidak dihitung sebagai rasio tunggal—kompositkan dahulu terhadap background yang benar. Nilai ditampilkan dengan pemotongan dua desimal agar ambang tidak dinaikkan oleh pembulatan. Untuk WCAG 2.2 SC 1.4.3, referensi umum adalah 4.5:1 untuk teks normal dan 3:1 untuk teks besar; periksa state dan pengecualian yang relevan. Rasio saja bukan audit kepatuhan.
+Parser mendukung hex, rgb/rgba, hsl/hsla, OKLCH, serta subset nama warna dasar. Angka dan rentang CSS divalidasi; OKLCH dikonversi ke sRGB dan kanal di luar gamut dipotong. Warna transparan tidak dihitung sebagai rasio tunggal—kompositkan dahulu terhadap background yang benar. Nilai ditampilkan dengan pemotongan dua desimal agar ambang tidak dinaikkan oleh pembulatan. Untuk WCAG 2.2 SC 1.4.3, referensi umum adalah 4.5:1 untuk teks normal dan 3:1 untuk teks besar; periksa state dan pengecualian yang relevan. Rasio saja bukan audit kepatuhan.
 
 ## Hook Claude Code
 

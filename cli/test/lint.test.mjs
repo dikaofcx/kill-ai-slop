@@ -20,16 +20,19 @@ test('font-default: flags a primary Inter or Roboto, ignores fallbacks and look-
   assert.ok(!has('body { font-family: var(--font-body) }', 'font-default'));
 });
 
-test('gradient-purple-blue: hex, rgb, hsl, named and Tailwind forms', () => {
+test('gradient-purple-blue: hex, rgb, hsl, oklch, named and Tailwind forms', () => {
   assert.ok(has('a { background: linear-gradient(135deg, #7c3aed, #3b82f6) }', 'gradient-purple-blue'));
   assert.ok(has('a { background: linear-gradient(to right, rgb(124, 58, 237), rgba(59, 130, 246, .8)) }', 'gradient-purple-blue'));
   assert.ok(has('a { background: linear-gradient(90deg, hsl(270 80% 60%), hsl(220 90% 60%)) }', 'gradient-purple-blue'));
+  assert.ok(has('a { background: linear-gradient(135deg, oklch(62% 0.18 300), oklch(65% 0.17 235)) }', 'gradient-purple-blue'));
+  assert.ok(has('a { background: linear-gradient(135deg, oklch(62% 45% 300), oklch(65% 43% 235)) }', 'gradient-purple-blue'));
   assert.ok(has('a { background: linear-gradient(purple, blue) }', 'gradient-purple-blue'));
   assert.ok(has('a { background: linear-gradient(#8b5cf6, #ec4899) }', 'gradient-purple-blue'));
   assert.ok(has('<div class="bg-gradient-to-r from-purple-500 to-blue-500">', 'gradient-purple-blue', 'html'));
   assert.ok(has('<div className="bg-gradient-to-br from-indigo-500 via-purple-500\n to-pink-500">', 'gradient-purple-blue', 'tsx'));
   assert.ok(!has('a { background: linear-gradient(180deg, #f7f6f3, #e9e6df) }', 'gradient-purple-blue'));
   assert.ok(!has('a { background: linear-gradient(#ff4d00, #ffb000) }', 'gradient-purple-blue'));
+  assert.ok(!has('a { background: linear-gradient(oklch(68% 0.18 35), oklch(75% 0.15 70)) }', 'gradient-purple-blue'));
   assert.ok(!has('<div class="bg-gradient-to-r from-orange-500 to-amber-500">', 'gradient-purple-blue', 'html'));
   assert.ok(!has('<div class="bg-gradient-to-r from-blue-500 to-cyan-500">', 'gradient-purple-blue', 'html'));
 });
@@ -193,6 +196,9 @@ test('contrast math matches known WCAG values', () => {
   assert.equal(contrastRatio(parseColor('#000'), parseColor('#fff')).toFixed(2), '21.00');
   assert.equal(contrastRatio(parseColor('#777'), parseColor('#fff')).toFixed(2), '4.48');
   assert.equal(contrastRatio(parseColor('rgb(0 0 0)'), parseColor('hsl(0 0% 100%)')).toFixed(2), '21.00');
+  assert.ok(parseColor('oklch(0.62 0.18 265)'));
+  assert.equal(contrastRatio(parseColor('oklch(0 0 0)'), parseColor('oklch(1 0 0)')).toFixed(2), '21.00');
+  assert.equal(parseColor('oklch(62% 25% 265 / 50%)').a, 0.5);
   assert.equal(parseColor('nonsense'), null);
 });
 
@@ -200,6 +206,8 @@ test('color parser rejects malformed and out-of-range CSS values', () => {
   for (const value of [
     'rgb(999 -1 0)', 'rgb(1foo 2 3)', 'rgb(256 0 0)', 'rgb(1 2 3 / 101%)',
     'rgba(1, 2, 3, 2)', 'hsl(0 200% -10%)', 'hsl(0 80 60%)', 'hsl(foo 50% 50%)',
+    'oklch(120% 0.2 300)', 'oklch(0.5 -0.1 300)', 'oklch(0.5 0.2 nope)', 'oklch(0.5 0.2 300 / 120%)',
+    'oklch(60%, 0.2, 300)', 'oklch(60% 101% 300)',
   ]) assert.equal(parseColor(value), null, value);
   assert.equal(parseColor('rgb(100% 0% 0% / 100%)').r, 255);
   assert.equal(parseColor('hsl(1turn 100% 50%)').r, 255);

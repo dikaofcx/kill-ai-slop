@@ -12,17 +12,18 @@ const [command, ...args] = process.argv.slice(2);
 const advancedCommands = new Set(['lint', 'hook', 'init', 'rules', 'contrast', '--version', '-v']);
 class UsageError extends Error {}
 
-function parseArgs(tokens) {
+function parseArgs(tokens, valueOptions, booleanOptions = []) {
   const values = {};
   const flags = new Set();
   for (let i = 0; i < tokens.length; i += 1) {
     const token = tokens[i];
     if (!token.startsWith('--')) throw new UsageError(`Argumen tidak dikenal: ${token}`);
     const key = token.slice(2);
-    if (['dry-run', 'replace'].includes(key)) {
+    if (booleanOptions.includes(key)) {
       flags.add(key);
       continue;
     }
+    if (!valueOptions.includes(key)) throw new UsageError(`Opsi tidak dikenal: --${key}`);
     const value = tokens[i + 1];
     if (!value || value.startsWith('--')) throw new UsageError(`Nilai untuk --${key} belum diberikan.`);
     values[key] = value;
@@ -41,7 +42,7 @@ Perintah:
       Pasang skill ke direktori pilihan; konflik berhenti sebelum menulis.
   audit --title <judul> --output <file> [--surface <area>] [--stack <stack>] [--viewport <ukuran>]
       Buat template audit berbasis bukti; file yang sudah ada tidak ditimpa.
-  lint [paths...] [--format text|json|github] [--strict] [--max-warnings N] [--config file]
+  lint [paths...] [--format text|json|github|sarif] [--strict] [--max-warnings N] [--config file]
       Cari sinyal pola melalui heuristik teks; default hanya memberi peringatan.
   contrast <fg> <bg> | rules | hook
       Periksa rasio warna, daftar aturan, atau jalankan hook Claude Code advisory.
@@ -77,7 +78,7 @@ try {
     const skills = await listSkills(skillsRoot);
     for (const skill of skills) console.log(`${skill.name}\n  ${skill.description}`);
   } else if (command === 'install') {
-    const { values, flags } = parseArgs(args);
+    const { values, flags } = parseArgs(args, ['target', 'skills'], ['dry-run', 'replace']);
     if (!values.target) throw new UsageError('Gunakan --target <direktori>. Jalankan help untuk contoh.');
     const skillNames = values.skills ? values.skills.split(',').map((name) => name.trim()).filter(Boolean) : undefined;
     const result = await installSkills({
@@ -94,8 +95,9 @@ try {
     if (result.backupRoot) console.log(`Backup konflik: ${result.backupRoot}`);
     if (result.dryRun) console.log('Dry-run: tidak ada file yang ditulis.');
   } else if (command === 'audit') {
-    const { values } = parseArgs(args);
+    const { values } = parseArgs(args, ['title', 'output', 'surface', 'stack', 'viewport']);
     if (!values.title) throw new UsageError('Gunakan --title <judul>.');
+    if (!values.output) throw new UsageError('Gunakan --output <file>.');
     const output = await writeAuditTemplate({
       title: values.title,
       surface: values.surface,

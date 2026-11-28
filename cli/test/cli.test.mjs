@@ -6,13 +6,24 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { walk } from '../lib/lint.mjs';
+import { isValidSemVer, syncVersion, VERSIONED_FILES } from '../../scripts/sync-version.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cliRoot = path.resolve(here, '..');
 const bin = path.join(cliRoot, 'index.mjs');
 const fixtures = path.join(here, 'fixtures');
+const repositoryRoot = path.resolve(cliRoot, '..');
 const run = (args, opts = {}) => spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8', ...opts });
 const tmp = () => fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'ks-')));
+const versionFixture = () => {
+  const dir = tmp();
+  for (const relative of [...VERSIONED_FILES, 'package.json', 'package-lock.json']) {
+    const destination = path.join(dir, relative);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.copyFileSync(path.join(repositoryRoot, relative), destination);
+  }
+  return dir;
+};
 const canSymlink = (dir, target, link) => {
   try { fs.symlinkSync(target, link, process.platform === 'win32' ? 'junction' : 'dir'); return true; }
   catch (error) { if (['EPERM', 'EACCES', 'ENOSYS', 'ENOTSUP'].includes(error.code)) return false; throw error; }
@@ -47,6 +58,28 @@ test('lint JSON and GitHub output retain advisory severity and useful locations'
   assert.equal(github.status, 0);
   assert.match(github.stdout, /^::warning file=slop\.html,line=\d+,col=\d+,title=font-default::/m);
   assert.doesNotMatch(github.stdout, /^::error/m);
+});
+
+test('SARIF output contains valid rule references, locations, and encoded paths', () => {
+  const dir = tmp();
+  const source = path.join(dir, 'slop page.css');
+  fs.writeFileSync(source, 'body { font-family: Inter }');
+  const result = run(['lint', 'slop page.css', '--format', 'sarif'], { cwd: dir });
+  assert.equal(result.status, 0, result.stderr);
+  const sarif = JSON.parse(result.stdout);
+  assert.equal(sarif.version, '2.1.0');
+  assert.equal(sarif.runs.length, 1);
+  const { driver } = sarif.runs[0].tool;
+  assert.equal(driver.name, 'Kill AI Slop');
+  const finding = sarif.runs[0].results[0];
+  assert.equal(finding.level, 'warning');
+  assert.equal(driver.rules[finding.ruleIndex].id, finding.ruleId);
+  assert.equal(finding.ruleId, 'font-default');
+  assert.equal(finding.locations[0].physicalLocation.artifactLocation.uri, 'slop%20page.css');
+  assert.equal(finding.locations[0].physicalLocation.region.startLine, 1);
+  const clean = run(['lint', path.join(fixtures, 'clean.html'), '--format', 'sarif']);
+  assert.equal(JSON.parse(clean.stdout).runs[0].results.length, 0);
+  fs.rmSync(dir, { recursive: true, force: true });
 });
 
 test('warnings, strict mode, and max-warning thresholds behave consistently', () => {
@@ -138,6 +171,49 @@ test('usage and input errors exit 2', () => {
   assert.equal(run([]).status, 2);
   assert.equal(run(['--help']).status, 0);
   assert.equal(run(['--version']).status, 0);
+});
+
+test('rules command lists every advisory rule', () => {
+  const result = run(['rules']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /font-default\s+warn/);
+  assert.match(result.stdout, /icon-mix\s+warn/);
+  assert.match(result.stdout, /All defaults are advisory/);
+});
+
+test('generic install handles dry-run and selected skills, and rejects option typos', () => {
+  const dir = tmp();
+  const target = path.join(dir, 'skills');
+  const dry = run(['install', '--target', target, '--skills', 'kill-ai-slop', '--dry-run']);
+  assert.equal(dry.status, 0, dry.stderr);
+  assert.equal(fs.existsSync(target), false);
+
+  const typo = run(['install', '--target', target, '--skills', 'kill-ai-slop', '--replce']);
+  assert.equal(typo.status, 2);
+  assert.match(typo.stderr, /Opsi tidak dikenal/);
+  assert.equal(fs.existsSync(target), false);
+
+  const installed = run(['install', '--target', target, '--skills', 'kill-ai-slop']);
+  assert.equal(installed.status, 0, installed.stderr);
+  assert.ok(fs.existsSync(path.join(target, 'kill-ai-slop', 'SKILL.md')));
+  assert.equal(fs.existsSync(path.join(target, 'kill-ai-slop-ui')), false);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('audit command creates a contextual template and reports usage errors consistently', () => {
+  const dir = tmp();
+  const output = path.join(dir, 'audit.md');
+  const missingOutput = run(['audit', '--title', 'Checkout']);
+  assert.equal(missingOutput.status, 2);
+  const typo = run(['audit', '--title', 'Checkout', '--output', output, '--ouput', output]);
+  assert.equal(typo.status, 2);
+  assert.equal(fs.existsSync(output), false);
+
+  const created = run(['audit', '--title', 'Checkout', '--surface', 'mobile web', '--viewport', '360 px', '--output', output]);
+  assert.equal(created.status, 0, created.stderr);
+  assert.match(fs.readFileSync(output, 'utf8'), /Checkout/);
+  assert.match(fs.readFileSync(output, 'utf8'), /mobile web/);
+  fs.rmSync(dir, { recursive: true, force: true });
 });
 
 test('hook returns PostToolUse advisory context and never blocks on findings or bad input', () => {
@@ -241,6 +317,23 @@ test('init rejects a symlinked destination before writing outside the project', 
   fs.rmSync(external, { recursive: true, force: true });
 });
 
+test('init dry-run covers every supported agent target without writing files', () => {
+  const dir = tmp();
+  const agents = ['claude', 'codex', 'cursor', 'cline', 'qoder', 'opencode', 'gemini', 'antigravity'];
+  const result = run(['init', '--agent', 'all', '--dry-run'], { cwd: dir });
+  assert.equal(result.status, 0, result.stderr);
+  for (const agent of agents) assert.match(result.stdout, new RegExp(`would install ${agent}:`));
+  const cursorRule = /would copy .*\.cursor[\\/]rules[\\/]killslop\.mdc/;
+  assert.match(result.stdout, cursorRule);
+  assert.match('would copy /tmp/project/.cursor/rules/killslop.mdc', cursorRule);
+  assert.match('would copy C:\\project\\.cursor\\rules\\killslop.mdc', cursorRule);
+  assert.doesNotMatch('would copy /tmp/project/.cursor/rules/other.mdc', cursorRule);
+  for (const target of ['.claude', '.codex', '.cursor', '.cline', '.qoder', '.opencode', '.gemini', '.agents']) {
+    assert.equal(fs.existsSync(path.join(dir, target)), false, `${target} should not be created by dry-run`);
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('legacy uploaded CLI entry point delegates to the combined safe CLI', () => {
   const legacy = path.join(cliRoot, 'linter-uploaded.mjs');
   const result = spawnSync(process.execPath, [legacy, '--version'], { encoding: 'utf8' });
@@ -286,4 +379,47 @@ test('contrast command rejects invalid and translucent colors', () => {
   const translucent = run(['contrast', 'rgba(0,0,0,.5)', '#fff']);
   assert.equal(translucent.status, 2);
   assert.match(translucent.stderr, /translucent/i);
+});
+
+test('sync-version accepts SemVer and updates every version-bearing package and manifest', () => {
+  for (const valid of ['0.1.0', '1.2.3-rc.1', '2.0.0+build.5', '2.3.4-rc.1+build.5']) assert.equal(isValidSemVer(valid), true, valid);
+  for (const invalid of ['01.2.3', '1.02.3', '1.2', 'v1.2.3', '1.2.3-', '1.2.3-alpha..1', '1.2.3-alpha.01']) assert.equal(isValidSemVer(invalid), false, invalid);
+  const invalidInvocation = spawnSync(process.execPath, [path.join(repositoryRoot, 'scripts/sync-version.mjs'), '01.2.3'], { encoding: 'utf8' });
+  assert.equal(invalidInvocation.status, 2);
+
+  const dir = versionFixture();
+  const version = '2.3.4-rc.1+build.5';
+  assert.equal(syncVersion(dir, version), version);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')).version, version);
+  const lock = JSON.parse(fs.readFileSync(path.join(dir, 'package-lock.json'), 'utf8'));
+  assert.equal(lock.version, version);
+  assert.equal(lock.packages[''].version, version);
+  for (const relative of VERSIONED_FILES) {
+    const data = JSON.parse(fs.readFileSync(path.join(dir, relative), 'utf8'));
+    const versions = [];
+    const collect = (value) => {
+      if (!value || typeof value !== 'object') return;
+      for (const [key, child] of Object.entries(value)) {
+        if (key === 'version' && typeof child === 'string') versions.push(child);
+        else collect(child);
+      }
+    };
+    collect(data);
+    assert.ok(versions.every((item) => item === version), `${relative}: ${versions.join(', ')}`);
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('sync-version preflights every JSON file before changing any package', () => {
+  const dir = versionFixture();
+  const paths = [...VERSIONED_FILES, 'package.json', 'package-lock.json'];
+  const beforeInvalid = new Map(paths.map((relative) => [relative, fs.readFileSync(path.join(dir, relative))]));
+  assert.throws(() => syncVersion(dir, '01.2.3'), /not a semver/i);
+  for (const relative of paths) assert.deepEqual(fs.readFileSync(path.join(dir, relative)), beforeInvalid.get(relative), relative);
+
+  fs.writeFileSync(path.join(dir, '.qoder-plugin/plugin.json'), '{ invalid json');
+  const beforeBroken = new Map(paths.map((relative) => [relative, fs.readFileSync(path.join(dir, relative))]));
+  assert.throws(() => syncVersion(dir, '2.0.0'), /invalid JSON/);
+  for (const relative of paths) assert.deepEqual(fs.readFileSync(path.join(dir, relative)), beforeBroken.get(relative), relative);
+  fs.rmSync(dir, { recursive: true, force: true });
 });
