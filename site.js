@@ -189,7 +189,7 @@ const copy = {
     demoCopyIdle: 'Output contoh terpilih.',
     demoSummaryNote: 'Ringkasan run fixture ini; semua warning default bersifat advisory.',
     ruleListTitle: '13 sinyal yang tersedia',
-    ruleListIntro: 'Daftar ini bukan daftar larangan. Pilih rule untuk membaca batas dan false positive yang diketahui di panduan.',
+    ruleListIntro: 'Daftar ini bukan daftar larangan. Buka panduan untuk membaca batas dan false positive yang diketahui.',
     ruleFont: 'Inter/Roboto sebagai font utama',
     ruleGradient: 'Gradien ungu bersama biru/pink',
     ruleEmoji: 'Emoji yang dipakai sebagai ikon',
