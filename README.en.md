@@ -47,7 +47,7 @@ node cli/index.mjs lint src --format github --max-warnings 10
 node cli/index.mjs lint src --strict
 ```
 
-See [GUIDE.md](GUIDE.md) for JSON output, GitHub Actions annotations, suppressions, configuration, and heuristic limits.
+See [GUIDE.md](GUIDE.md) for JSON and SARIF output, GitHub Actions annotations, suppressions, configuration, and heuristic limits.
 
 ## Install a skill
 

@@ -6,14 +6,13 @@ Kandidat kerja, bukan janji. Prioritasnya mengikuti kebutuhan nyata dan temuan r
 
 - Skill inti dan lima skill spesialis untuk UI, copy, mobile, aksesibilitas, serta implementasi.
 - Adapter manifest untuk delapan ekosistem agent.
-- CLI untuk lint, pemasangan aman, audit, pemeriksa kontras, dan hook advisory.
+- CLI untuk lint, pemasangan aman, audit, pemeriksa kontras, hook advisory, serta output GitHub Actions/SARIF.
 - Generator sumber, index skill, kasus evaluasi perilaku, smoke tests, dan CI lintas OS/Node.
 
 ## Berikutnya, bila ada kebutuhan nyata
 
 - Uji pemasangan tiap adapter pada versi agent/client yang didukung dan catat batasannya.
 - Resolve CSS custom properties agar rule font, gradient, dan spacing dapat melihat nilai `var()` secara aman.
-- Tambah dukungan `oklch()` pada deteksi gradient setelah false-positive dan batas sintaks diuji.
 - Pertimbangkan `--fix` hanya untuk transformasi mekanis yang semantik dan hasilnya dapat dibuktikan, misalnya nilai spacing pada kasus yang jelas.
 - Tambah pemeriksaan hasil render melalui browser headless untuk kontras terkomputasi, panjang teks, dan target sentuh; jangan menyebut lint statis sebagai audit visual.
 - Periksa konsistensi easing serta library animasi JavaScript hanya bila konteks proyek cukup untuk menghindari temuan spekulatif.
