@@ -323,7 +323,11 @@ test('init dry-run covers every supported agent target without writing files', (
   const result = run(['init', '--agent', 'all', '--dry-run'], { cwd: dir });
   assert.equal(result.status, 0, result.stderr);
   for (const agent of agents) assert.match(result.stdout, new RegExp(`would install ${agent}:`));
-  assert.match(result.stdout, /would copy .*\.cursor\/rules\/killslop\.mdc/);
+  const cursorRule = /would copy .*\.cursor[\\/]rules[\\/]killslop\.mdc/;
+  assert.match(result.stdout, cursorRule);
+  assert.match('would copy /tmp/project/.cursor/rules/killslop.mdc', cursorRule);
+  assert.match('would copy C:\\project\\.cursor\\rules\\killslop.mdc', cursorRule);
+  assert.doesNotMatch('would copy /tmp/project/.cursor/rules/other.mdc', cursorRule);
   for (const target of ['.claude', '.codex', '.cursor', '.cline', '.qoder', '.opencode', '.gemini', '.agents']) {
     assert.equal(fs.existsSync(path.join(dir, target)), false, `${target} should not be created by dry-run`);
   }
