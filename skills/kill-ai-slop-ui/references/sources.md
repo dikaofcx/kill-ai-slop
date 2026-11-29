@@ -95,3 +95,7 @@ Pick two or three that fit the task. Each list is a starting point, not a checkl
 - https://lawsofux.com
 - https://www.refactoringui.com
 - https://www.nngroup.com/articles
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
