@@ -1,11 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { parseViewports } from './viewports.mjs';
 
 const route = process.env.EVAL_PATH || '/';
-const viewports = [
-  { name: 'mobile-360', width: 360, height: 800 },
-  { name: 'tablet-768', width: 768, height: 1024 },
-  { name: 'desktop-1440', width: 1440, height: 900 },
-];
+const viewports = parseViewports(process.env.EVAL_VIEWPORTS);
 
 for (const viewport of viewports) {
   test(`${viewport.name}: loads without horizontal page overflow`, async ({ page }) => {

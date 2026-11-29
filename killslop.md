@@ -22,3 +22,7 @@ Before work, load only the relevant skill from this plugin's `skills/` directory
 Run `node cli/index.mjs lint <paths>` and, when relevant, `node cli/index.mjs contrast <fg> <bg>`. Check affected viewport and interaction states. State exactly what ran and what remains untested; never claim visual QA or tests passed without doing them.
 
 User instructions override taste, while safety, accessibility, and product constraints still apply.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

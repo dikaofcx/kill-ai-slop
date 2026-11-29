@@ -372,13 +372,16 @@ test('asset sync preflights conflicts and preserves stale or replaced files', ()
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('contrast command rejects invalid and translucent colors', () => {
+test('contrast command rejects invalid colors and composites foreground alpha over an opaque background', () => {
   assert.equal(run(['contrast', '#0b0b0f', '#f7f6f3']).status, 0);
   assert.equal(run(['contrast', '#777', '#fff']).status, 1);
   assert.equal(run(['contrast', 'zzz', '#fff']).status, 2);
-  const translucent = run(['contrast', 'rgba(0,0,0,.5)', '#fff']);
-  assert.equal(translucent.status, 2);
-  assert.match(translucent.stderr, /translucent/i);
+  const translucent = run(['contrast', 'rgba(0,0,0,.5)', '#fff', '--format', 'json']);
+  assert.equal(translucent.status, 1);
+  assert.equal(JSON.parse(translucent.stdout).results[0].composited, true);
+  const translucentBackground = run(['contrast', '#000', 'rgba(255,255,255,.5)']);
+  assert.equal(translucentBackground.status, 2);
+  assert.match(translucentBackground.stderr, /explicit opaque --composite-on/i);
 });
 
 test('sync-version accepts SemVer and updates every version-bearing package and manifest', () => {

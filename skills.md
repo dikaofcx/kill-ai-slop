@@ -64,3 +64,7 @@ Pilih kategori sesuai keputusan yang sedang dibuat; tidak perlu membuka semuanya
 | UX dan UI | [Laws of UX](https://lawsofux.com) · [Refactoring UI](https://www.refactoringui.com) · [Nielsen Norman Group](https://www.nngroup.com/articles) |
 
 Pilih aset yang lisensinya jelas dan sesuai produk. Sumber di atas adalah titik mulai, bukan jaminan kualitas atau hak penggunaan.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

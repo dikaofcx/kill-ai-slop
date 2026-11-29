@@ -22,3 +22,7 @@ Gunakan untuk review aksesibilitas visual dan interaksi. Perlakukan aksesibilita
 - **SC 2.5.8 Target Size (Minimum):** target pointer sekurangnya 24×24 CSS px, kecuali pengecualian yang dijelaskan standar (misalnya spacing, inline, equivalent, user-agent control, essential). Lihat [W3C Understanding SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
 
 Gunakan alat kontras sebagai kalkulator, bukan auditor otomatis: gradien, gambar, overlay, transparansi, state, font tipis, dan konteks tampilan tetap perlu ditinjau. Jangan menyamakan “nilai lolos” dengan pengalaman yang mudah dipakai.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

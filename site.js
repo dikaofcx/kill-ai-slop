@@ -257,7 +257,7 @@ const copy = {
     evalManualBody: 'Kasus mencakup konteks, preservasi, mobile, aksesibilitas, klaim, dan ketidakpastian. npm run check memvalidasi struktur/tag—bukan menjalankan atau memberi nilai lulus pada skenario.',
     evalCasesLink: 'Lihat daftar skenario',
     evalBrowserTitle: 'Harness browser terbatas',
-    evalBrowserBody: 'Fixture Playwright mengambil screenshot pada 360, 768, dan 1440 px, memeriksa overflow horizontal, dan menguji satu pola menu. Ini bukan visual regression, audit aksesibilitas penuh, atau tes situs live.',
+    evalBrowserBody: 'Fixture Playwright memakai viewport default 360, 768, dan 1440 px (atau pilihanmu), memeriksa overflow/menu, serta mengukur target kecil, nama kontrol, fokus keyboard, dan reduced motion pada fixture opt-in. Ini bukan visual regression, audit WCAG penuh, atau evaluasi situs live.',
     evalBrowserLink: 'Baca batas harness browser',
     evalCiTitle: 'Matriks CI yang dikonfigurasi',
     evalCiBody: 'Konfigurasi workflow mencakup Ubuntu, Windows, macOS serta Node 20.12 dan 22. Ini bukan pernyataan status run terkini.',
@@ -299,7 +299,8 @@ const copy = {
     footerContributing: 'Kontribusi',
     footerCode: 'Code of Conduct',
     footerSecurity: 'Keamanan',
-    footer404: 'Halaman 404'
+    footer404: 'Halaman 404',
+    footerRelease: 'Catatan perubahan v0.1.1'
   },
   en: {
     title: 'Kill AI Slop — Give coding agents a reason behind each UI choice',
@@ -559,7 +560,7 @@ const copy = {
     evalManualBody: 'Cases cover context, preservation, mobile, accessibility, claims, and uncertainty. npm run check validates structure/tags; it does not run or mark scenarios as passed.',
     evalCasesLink: 'View the scenario list',
     evalBrowserTitle: 'Limited browser harness',
-    evalBrowserBody: 'The Playwright fixture captures screenshots at 360, 768, and 1440 px, checks horizontal overflow, and tests one menu pattern. It is not visual regression, a full accessibility audit, or a live-site test.',
+    evalBrowserBody: 'The Playwright fixture uses default 360, 768, and 1440 px viewports (or your choices), checks overflow/menu behavior, and measures small targets, control names, keyboard focus, and reduced motion on an opt-in fixture. It is not visual regression, a full WCAG audit, or a live-site evaluation.',
     evalBrowserLink: 'Read the browser harness limits',
     evalCiTitle: 'Configured CI matrix',
     evalCiBody: 'The workflow configuration covers Ubuntu, Windows, and macOS with Node 20.12 and 22. This is not a claim about the latest run status.',
@@ -601,7 +602,8 @@ const copy = {
     footerContributing: 'Contributing',
     footerCode: 'Code of Conduct',
     footerSecurity: 'Security',
-    footer404: '404 page'
+    footer404: '404 page',
+    footerRelease: 'v0.1.1 release notes'
   }
 };
 

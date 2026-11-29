@@ -13,3 +13,7 @@ labels: enhancement
 ## Alternatif yang sudah dicoba
 
 ## Dampak pada kompatibilitas, aksesibilitas, atau pemeliharaan
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

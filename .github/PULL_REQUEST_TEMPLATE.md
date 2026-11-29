@@ -13,3 +13,7 @@
 - [ ] Adapter/version/tautan lokal diperiksa bila relevan
 
 ## Batasan yang belum diuji
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

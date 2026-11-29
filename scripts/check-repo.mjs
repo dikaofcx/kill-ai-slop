@@ -12,7 +12,7 @@ const errors = [];
 const checks = [];
 const check = (name, fn) => checks.push({ name, fn });
 const required = [
-  'SKILL.md', 'skills.md', 'soul.md', 'agents.md', 'AGENTS.md', 'GUIDE.md', 'README.md', 'README.en.md', 'ROADMAP.md',
+  'SKILL.md', 'skills.md', 'soul.md', 'agents.md', 'AGENTS.md', 'GUIDE.md', 'README.md', 'README.en.md', 'ROADMAP.md', 'CHANGELOG.md',
   'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md', 'LICENSE', 'antislop.md', 'killslop.md',
   'package.json', 'package-lock.json', 'plugin.json', '.gitignore', '.killslop.json',
   '.github/workflows/ci.yml', '.github/PULL_REQUEST_TEMPLATE.md',
@@ -21,14 +21,15 @@ const required = [
   '.kimi-plugin/plugin.json', '.omp-plugin/marketplace.json', '.qoder-plugin/plugin.json',
   'assets/logo.png', 'assets/banner.png', 'assets/quality-loop.png', 'assets/harness-layers.png', 'assets/README.md', 'hooks/hooks.json', 'commands/kill-ai-slop.md',
   'cli/package.json', 'cli/index.mjs', 'cli/linter.mjs', 'cli/linter-uploaded.mjs',
-  'cli/lib/audit-template.mjs', 'cli/lib/color.mjs', 'cli/lib/install.mjs', 'cli/lib/lint.mjs', 'cli/lib/rules.mjs',
-  'cli/scripts/sync-assets.mjs', 'cli/test/cli.test.mjs', 'cli/test/lint.test.mjs',
+  'cli/lib/audit-template.mjs', 'cli/lib/color.mjs', 'cli/lib/contrast-command.mjs', 'cli/lib/install.mjs', 'cli/lib/lint.mjs', 'cli/lib/rules.mjs',
+  'cli/scripts/sync-assets.mjs', 'cli/test/cli.test.mjs', 'cli/test/contrast.test.mjs', 'cli/test/lint.test.mjs',
   'cli/test/fixtures/clean.html', 'cli/test/fixtures/slop.html',
   'rules/kill-ai-slop.md', 'rules/kill-ai-slop.mdc', 'rules/killslop.md', 'rules/killslop.mdc', 'rules/soul.md',
   'scripts/check-repo.mjs', 'scripts/skill-index.mjs', 'scripts/sync-skills.mjs', 'scripts/sync-version.mjs',
   'evals/README.md', 'evals/cases.json', 'evals/browser/README.md', 'evals/browser/playwright.config.mjs',
   'evals/browser/fixture-server.mjs', 'evals/browser/fixture/index.html', 'evals/browser/visual.spec.mjs',
-  'evals/browser/interactions.spec.mjs', 'tests/smoke.test.mjs', 'skills/index.json',
+  'evals/browser/interactions.spec.mjs', 'evals/browser/evidence.spec.mjs', 'evals/browser/site.spec.mjs', 'evals/browser/viewports.mjs',
+  'evals/browser/viewports.test.mjs', 'tests/smoke.test.mjs', 'skills/index.json',
   'skills/kill-ai-slop/SKILL.md', 'skills/kill-ai-slop/references/skills.md',
   'skills/kill-ai-slop/references/soul.md', 'skills/kill-ai-slop/references/agents.md',
   'skills/kill-ai-slop-ui/references/sources.md', 'skills/kill-ai-slop-ui/references/tokens-template.css',

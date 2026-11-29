@@ -50,3 +50,7 @@ Headline sekitar 6–10 kata dapat menjadi titik awal, bukan batas karakter univ
 Hindari pengisi seperti “Seamless”, “Revolutionary”, “Unlock your potential”, atau padanannya bila tidak membawa informasi spesifik. Jangan menghapus suara brand yang khas hanya demi terdengar netral.
 
 Hindari pembuka pengisi seperti “In today's fast-paced world”, headline pertanyaan retoris, dan tiga abstraksi berurutan hanya bila semuanya tidak menambah informasi. Linter memeriksa frasa yang dikenal; hasil bersih bukan bukti bahwa copy sudah baik.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

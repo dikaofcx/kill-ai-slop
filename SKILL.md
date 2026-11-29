@@ -55,7 +55,7 @@ Pola berikut adalah pemicu audit, bukan bukti otomatis bahwa desain salah. Pilih
 - Dari clone repo, jalankan `node cli/index.mjs lint <paths>` untuk melihat pola yang mungkin perlu ditinjau. Semua rule bawaan bersifat warning advisory; gunakan `--strict` atau severity eksplisit pada `.killslop.json` hanya jika proyek memilih threshold tersebut.
 - Jangan mengubah UI hanya untuk menghilangkan temuan regex. Periksa konteks produk, brand, kode dan hasil terender, lalu perbaiki hanya masalah yang benar-benar ada.
 - Hook Claude Code `PostToolUse` mengembalikan temuan sebagai konteks tambahan dan selalu non-blocking. Ia bukan instruksi untuk mengubah setiap pola secara otomatis.
-- `node cli/index.mjs contrast <foreground> <background>` memeriksa warna opaque yang didukung; warna transparan harus dikompositkan dahulu. Rasio tidak menggantikan review state dan pengecualian WCAG.
+- `node cli/index.mjs contrast` menerima satu pasangan atau palette JSON dari file/stdin; hasil dapat berupa text, JSON, atau CSV. Untuk warna transparan, foreground dikompositkan pada background yang dinyatakan dan background transparan memerlukan canvas opaque eksplisit. Rasio tetap bukan audit WCAG; periksa state dan pengecualian.
 
 ## Gerbang selesai
 
@@ -79,3 +79,7 @@ Tokens yang berubah: <font, warna, spacing, radius, ikon, motion; tulis “tidak
 Verifikasi: <tes/viewport/state yang benar-benar diperiksa>
 Belum diperiksa: <batas yang masih ada>
 ```
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

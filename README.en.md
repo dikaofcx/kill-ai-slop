@@ -38,6 +38,8 @@ npm run ci
 node cli/index.mjs list
 node cli/index.mjs lint src --format text
 node cli/index.mjs contrast "#0B0B0F" "#F7F6F3"
+node cli/index.mjs contrast --file palette.json --all-pairs --format json
+cat palette.json | node cli/index.mjs contrast --file - --purpose large --format csv
 ```
 
 All built-in rules are **advisory warnings**. If lint flags something, inspect the context first—it is not a catastrophe, and the command still exits successfully. Want lint as a quality gate? Choose `--strict`, `--max-warnings N`, or an explicit severity in `.killslop.json`.
@@ -74,8 +76,8 @@ The installer checks for conflicts, rejects symlinks in the target path, and wil
 
 - **Core:** [SKILL.md](SKILL.md), procedures in [agents.md](agents.md), pattern guidance in [skills.md](skills.md), and visual principles in [soul.md](soul.md).
 - **Five specialist skills:** UI, copy, mobile, accessibility, and code implementation under [`skills/`](skills/).
-- **CLI:** linting, a Claude Code hook, agent installation, rule listing, and contrast checking.
-- **Harness:** CLI/rule tests, positive and negative fixtures, repository checks, 22 manual behavior scenarios, and browser checks for responsive screenshots and one interaction state.
+- **CLI:** linting, a Claude Code hook, agent installation, rule listing, and batch contrast checks with text/JSON/CSV output, palette tokens, selectable thresholds, and explicit alpha compositing.
+- **Harness:** CLI/rule tests, positive and negative fixtures, repository checks, 22 manual behavior scenarios, and browser checks for chosen viewports, target size, accessible names, keyboard focus, reduced motion, and menu behavior.
 - **Adapters:** Agents, Claude Code, Cline, Codex, Cursor, Kimi, Oh My Pi, and Qoder.
 - **References:** [UI sources](skills/kill-ai-slop-ui/references/sources.md), [CSS token template](skills/kill-ai-slop-ui/references/tokens-template.css), logo, and diagrams.
 
@@ -96,7 +98,7 @@ For accessibility, the stable target here is [WCAG 2.2](https://www.w3.org/TR/WC
 - **Task/function cases** check scope, state, keyboard, mobile, and whether changes preserve what must keep working.
 - **Human review** evaluates visual context, perception, and assistive-technology experience that cannot be decided from regexes or an initial screenshot.
 
-`npm run check` validates structure and category coverage in [evals/cases.json](evals/cases.json); it does **not** run a model, axe, or user tests. Run the browser suite with `npm run test:browser`; it captures screenshots at 360/768/1440 px, checks horizontal overflow, and tests one menu pattern. Read the [evaluation protocol](evals/README.md) and [browser guide](evals/browser/README.md): screenshots need human review, and results are neither a score nor accessibility certification. Keep conformance/accessibility, task quality, performance, and visual perception separate.
+`npm run check` validates structure and category coverage in [evals/cases.json](evals/cases.json); it does **not** run a model, axe, or user tests. Run the browser suite with `npm run test:browser`; it defaults to 360/768/1440 px, while the target runner accepts `--viewports 320x800,390x844`. The opt-in fixture also measures controls below 24 CSS px, accessible names, Tab-reached focus, and reduced-motion behavior. Those fixture probes are not a WCAG audit of an arbitrary site; screenshots still need human review. Read the [evaluation protocol](evals/README.md) and [browser guide](evals/browser/README.md), and keep conformance/accessibility, task quality, performance, and visual perception separate.
 
 ## Hook and plugins
 
@@ -147,3 +149,7 @@ node cli/index.mjs lint cli/test/fixtures/slop.html --format json
 CI checks Ubuntu, Windows, and macOS with Node 20.12 and 22. Visual and accessibility reviews still need to happen in the target project—the linter does not render pages, so don't expect it to judge the interface from source code alone.
 
 Read [GUIDE.md](GUIDE.md) for command contracts, then [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [ROADMAP.md](ROADMAP.md) for contribution and project plans.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

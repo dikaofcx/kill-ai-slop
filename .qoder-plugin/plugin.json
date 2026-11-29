@@ -1,7 +1,7 @@
 {
   "name": "kill-ai-slop",
   "displayName": "Kill AI Slop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Skill audit dan implementasi UI berbasis bukti dengan harness verifikasi.",
   "author": {
     "name": "dikaofcx"

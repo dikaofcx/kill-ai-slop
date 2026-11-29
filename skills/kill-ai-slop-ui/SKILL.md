@@ -45,3 +45,7 @@ Pilih bentuk dari struktur konten, lalu periksa pada viewport target: satu item 
 Pilih dua atau tiga sumber yang sesuai keputusan saat ini dari [`references/sources.md`](references/sources.md); daftar itu bukan checklist untuk dibuka semua. Pelajari prinsip yang relevan, jangan menyalin layout atau identitas. [`references/tokens-template.css`](references/tokens-template.css) adalah titik awal opsional—ganti font, warna, dan tokennya sesuai brand, aksara, kontras, serta sistem proyek.
 
 Laporkan arah, keputusan token yang berubah, area yang disentuh, bagian yang dipertahankan, viewport/state yang dicek, dan apa yang belum diuji.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

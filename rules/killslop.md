@@ -13,3 +13,7 @@ Before changing a UI, copy, or front-end implementation, read the matching skill
 - Default lint rules are advisory. Verify warnings in context; do not redesign only to silence them.
 - Separate automated accessibility evidence, functional/task checks, and human visual review. A passing scan does not prove WCAG conformance or overall usability.
 - Report evidence, affected state, changes, checks actually run, and limitations. Never infer AI authorship from visual style.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

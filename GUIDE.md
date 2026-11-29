@@ -12,7 +12,8 @@ node cli/index.mjs lint [paths...] [--format text|json|github|sarif] [--strict] 
 node cli/index.mjs hook
 node cli/index.mjs init --agent <name|all> [--global] [--replace] [--dry-run]
 node cli/index.mjs rules
-node cli/index.mjs contrast <foreground> <background>
+node cli/index.mjs contrast <foreground> <background> [--purpose normal|large|graphical] [--min-ratio N]
+node cli/index.mjs contrast --file <palette.json|-> [--all-pairs] [--format text|json|csv]
 node cli/index.mjs --version
 ```
 
@@ -101,9 +102,27 @@ body { font-family: Inter, sans-serif; }
 ```sh
 node cli/index.mjs contrast "#0B0B0F" "#F7F6F3"
 node cli/index.mjs contrast "rgb(0 0 0)" "hsl(0 0% 100%)"
+node cli/index.mjs contrast --file palette.json --all-pairs --format json
+cat palette.json | node cli/index.mjs contrast --file - --purpose large --format csv
 ```
 
-Parser mendukung hex, rgb/rgba, hsl/hsla, OKLCH, serta subset nama warna dasar. Angka dan rentang CSS divalidasi; OKLCH dikonversi ke sRGB dan kanal di luar gamut dipotong. Warna transparan tidak dihitung sebagai rasio tunggal—kompositkan dahulu terhadap background yang benar. Nilai ditampilkan dengan pemotongan dua desimal agar ambang tidak dinaikkan oleh pembulatan. Untuk WCAG 2.2 SC 1.4.3, referensi umum adalah 4.5:1 untuk teks normal dan 3:1 untuk teks besar; periksa state dan pengecualian yang relevan. Rasio saja bukan audit kepatuhan.
+Contoh `palette.json` dengan token yang dapat dirujuk oleh nama:
+
+```json
+{
+  "tokens": { "ink": "#222222", "paper": "#ffffff", "muted": "#777777" },
+  "pairs": [
+    { "name": "body copy", "foreground": "ink", "background": "paper" },
+    { "name": "muted copy", "foreground": "muted", "background": "paper" }
+  ]
+}
+```
+
+Parser mendukung hex, rgb/rgba, hsl/hsla, OKLCH, serta subset nama warna dasar. Angka dan rentang CSS divalidasi; OKLCH dikonversi ke sRGB dan kanal di luar gamut dipotong. Input palette berformat JSON dan dapat berupa array pasangan (`[{"name":"body","foreground":"ink","background":"paper"}]`) atau object `{ "tokens": {"ink":"#222","paper":"#fff"}, "pairs": [...] }`. Pasangan boleh merujuk nama token; `--all-pairs` menghasilkan setiap pasangan token berarah tanpa membandingkan token dengan dirinya. Batas input adalah 1 MB, 32 token, dan 500 pasangan.
+
+`--file -` membaca JSON dari stdin. `--format text|json|csv` memilih hasil; setiap format merangkum pasangan yang lulus/gagal dan JSON menyertakan rasio serta hasil threshold per pasangan. `--purpose normal` memakai 4.5:1 untuk teks normal; `large` dan `graphical` memakai 3:1 untuk teks besar atau kontras non-teks. `--min-ratio N` (1–21) mengganti ambang pass/fail yang dipilih, tanpa mengubah nilai kriteria yang turut dicantumkan di JSON. Kode keluar `0` berarti semua pasangan melewati ambang, `1` setidaknya satu gagal, dan `2` input/opsi tidak valid.
+
+Foreground transparan dikompositkan ke background pasangan yang disebutkan. Background transparan wajib diberi permukaan opaque eksplisit, misalnya `--composite-on "#fff"`; tool tidak menebak warna canvas. Nilai rasio ditampilkan dengan pemotongan dua desimal agar ambang tidak dinaikkan oleh pembulatan. Untuk WCAG 2.2 SC 1.4.3, referensi umum adalah 4.5:1 untuk teks normal dan 3:1 untuk teks besar; periksa state dan pengecualian yang relevan. Rasio saja bukan audit kepatuhan.
 
 ## Hook Claude Code
 
@@ -138,3 +157,7 @@ Untuk menambah rule:
 4. Jalankan `npm run ci`, `npm --prefix cli test`, dan `git diff --check`.
 
 Edit empat sumber skill di root, lalu jalankan `npm run sync-skills`. Versi root `package.json` adalah satu-satunya sumber versi untuk `scripts/sync-version.mjs`.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

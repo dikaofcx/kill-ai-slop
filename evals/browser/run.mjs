@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseViewports } from './viewports.mjs';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(directory, '../..');
@@ -15,11 +16,12 @@ Options:
   --path <path>               Route to test; defaults to the path in the URL or /
   --menu-toggle <selector>    Selector for the menu button
   --menu-panel <selector>     Selector for the controlled menu panel
+  --viewports <list>          Comma-separated WIDTH or WIDTHxHEIGHT values
   --visual-only               Skip the menu interaction check
   -h, --help                  Show this help
 
 The target must be an HTTP(S) URL you control. EVAL_BASE_URL can be used instead
-of <url>; EVAL_PATH and EVAL_MENU_* environment variables remain supported.`;
+of <url>; EVAL_PATH, EVAL_MENU_*, and EVAL_VIEWPORTS environment variables are supported.`;
 
 function fail(message) {
   console.error(`${message}\n\n${usage}`);
@@ -42,7 +44,7 @@ for (let i = 0; i < args.length; i += 1) {
     options.visualOnly = true;
     continue;
   }
-  if (['--url', '--base-url', '--path', '--menu-toggle', '--menu-panel'].includes(arg)) {
+  if (['--url', '--base-url', '--path', '--menu-toggle', '--menu-panel', '--viewports'].includes(arg)) {
     const value = args[i + 1];
     if (!value || value.startsWith('--')) fail(`Missing value for ${arg}.`);
     i += 1;
@@ -50,6 +52,7 @@ for (let i = 0; i < args.length; i += 1) {
     if (arg === '--path') options.route = value;
     if (arg === '--menu-toggle') options.menuToggle = value;
     if (arg === '--menu-panel') options.menuPanel = value;
+    if (arg === '--viewports') options.viewports = value;
     continue;
   }
   if (arg.startsWith('-')) fail(`Unknown runner option: ${arg}. Put Playwright options after --.`);
@@ -94,6 +97,9 @@ if (options.url) {
 }
 if (options.menuToggle) env.EVAL_MENU_TOGGLE = options.menuToggle;
 if (options.menuPanel) env.EVAL_MENU_PANEL = options.menuPanel;
+const viewportInput = options.viewports ?? process.env.EVAL_VIEWPORTS;
+try { parseViewports(viewportInput); } catch (error) { fail(error.message); }
+if (options.viewports) env.EVAL_VIEWPORTS = options.viewports;
 if (options.visualOnly) env.EVAL_SKIP_INTERACTIONS = '1';
 
 const result = spawnSync(process.execPath, [
