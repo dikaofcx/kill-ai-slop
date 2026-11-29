@@ -1247,6 +1247,7 @@
     grid-template-columns: minmax(8rem, 0.35fr) minmax(0, 1.65fr);
     gap: var(--space-4);
     padding: var(--space-5);
+    /* killslop-disable-next-line left-border-callout -- intentional square-corner editorial callout bands */
     border-left: 3px solid var(--orange);
     background: #1b2027;
   }
@@ -1560,6 +1561,7 @@
 
   .rule-grid {
     display: grid;
+    /* killslop-disable-next-line card-grid-3 -- 24 rules form an even 8x3 hairline matrix on desktop */
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1px;
     margin-top: var(--space-4);

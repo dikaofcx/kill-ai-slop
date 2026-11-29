@@ -111,6 +111,10 @@ test('config file supports severity and ignores; invalid config exits 2', () => 
     JSON.stringify({ rules: { nope: 'off' } }),
     JSON.stringify({ ignore: [3] }),
     JSON.stringify({ spacingScale: [-1] }),
+    JSON.stringify({ blurRepeat: 0 }),
+    JSON.stringify({ calloutRepeat: 0 }),
+    JSON.stringify({ badgeRepeat: 0 }),
+    JSON.stringify({ minFontPx: -1 }),
     '[]',
     '{ not json',
   ]) {
@@ -178,6 +182,17 @@ test('rules command lists every advisory rule', () => {
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /font-default\s+warn/);
   assert.match(result.stdout, /icon-mix\s+warn/);
+  assert.match(result.stdout, /backdrop-blur\s+warn/);
+  assert.match(result.stdout, /gradient-text\s+warn/);
+  assert.match(result.stdout, /decorative-pulse\s+warn/);
+  assert.match(result.stdout, /focus-outline-hidden\s+warn/);
+  assert.match(result.stdout, /placeholder-ui\s+warn/);
+  assert.match(result.stdout, /colored-glow\s+warn/);
+  assert.match(result.stdout, /nested-cards\s+warn/);
+  assert.match(result.stdout, /left-border-callout\s+warn/);
+  assert.match(result.stdout, /badge-spam\s+warn/);
+  assert.match(result.stdout, /unverified-claim\s+warn/);
+  assert.match(result.stdout, /micro-text\s+warn/);
   assert.match(result.stdout, /All defaults are advisory/);
 });
 

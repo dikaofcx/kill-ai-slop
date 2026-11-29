@@ -32,11 +32,11 @@ export function renderAuditTemplate({ title, surface, stack = 'Belum dicatat', v
 - **Fakta:**
 - **Asumsi yang belum diverifikasi:**
 
-## 3. Temuan (prioritaskan 3–7 yang berdampak)
+## 3. Temuan (prioritaskan 3–7 yang berdampak; pisahkan slop dan keep)
 
-| Bukti dan lokasi | Dampak bagi pengguna | Keyakinan | Perbaikan terkecil yang layak |
-|---|---|---|---|
-|  |  |  |  |
+| Status (slop/keep) | Bukti dan lokasi | Dampak bagi pengguna | Keyakinan | Perbaikan terkecil / alasan tetap |
+|---|---|---|---|---|
+|  |  |  |  |  |
 
 ## 4. Arah dan token
 
@@ -59,7 +59,7 @@ export function renderAuditTemplate({ title, surface, stack = 'Belum dicatat', v
 |  |  |  |
 
 - **Perintah tes yang dijalankan dan hasil:**
-- **Keyboard/focus, kontras, reflow, target, reduced motion:**
+- **Keyboard/focus, kontras (termasuk skenario backdrop terburuk bila translucent), reflow, target, reduced motion/transparency:**
 - **Overflow, clipping, console/build error:**
 - **Yang belum diuji:**
 

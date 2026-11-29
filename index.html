@@ -86,7 +86,7 @@
         <div class="shell facts-grid">
           <div class="fact"><strong>6</strong><span data-i18n="factSkills">skill · 1 inti + 5 spesialis</span></div>
           <div class="fact"><strong>8</strong><span data-i18n="factAdapters">folder manifest adapter di repo</span></div>
-          <div class="fact"><strong>13</strong><span data-i18n="factRules">rule lint heuristik, advisory secara default</span></div>
+          <div class="fact"><strong>24</strong><span data-i18n="factRules">rule lint heuristik, advisory secara default</span></div>
           <div class="fact"><strong>20.12+</strong><span data-i18n="factNode">versi minimum Node.js untuk CLI</span></div>
         </div>
       </section>
@@ -212,7 +212,7 @@
               <p data-i18n="demoRuleReason">Rule <code>gradient-purple-blue</code> menandai kombinasi warna untuk ditinjau: cek peran brand, kontras, dan hierarki. Pesan lint sendiri menyebut bahwa pasangan ini tidak otomatis cacat.</p>
               <p class="demo-limits" data-i18n="demoRuleLimit">Heuristik tidak mengetahui konteks brand dan tidak merender halaman. Gunakan sinyal untuk memandu pemeriksaan, bukan menghapus gradien secara otomatis.</p>
               <p class="demo-source-note"><span data-i18n="demoFixtureLabel">Fixture sumber:</span> <code>cli/test/fixtures/slop.html</code></p>
-              <a class="text-link" href="https://github.com/dikaofcx/kill-ai-slop/blob/main/GUIDE.md#aturan-lint" data-i18n="demoGuideLink">Lihat semua 13 rule dan batasnya</a>
+              <a class="text-link" href="https://github.com/dikaofcx/kill-ai-slop/blob/main/GUIDE.md#aturan-lint" data-i18n="demoGuideLink">Lihat semua 24 rule dan batasnya</a>
             </div>
             <div class="demo-terminal">
               <p class="terminal-label" data-i18n="demoCommandLabel">Perintah yang dijalankan</p>
@@ -222,8 +222,11 @@
                 <option value="gradient-purple-blue" data-i18n="demoOptGradient">Gradien ungu-biru</option>
                 <option value="card-grid-3" data-i18n="demoOptCards">Grid tiga kolom</option>
                 <option value="buzzword-copy" data-i18n="demoOptCopy">Copy buzzword</option>
+                <option value="gradient-text" data-i18n="demoOptGradientText">Teks gradien</option>
+                <option value="focus-outline-hidden" data-i18n="demoOptFocus">Outline fokus dihapus</option>
               </select>
               <p class="terminal-label" id="demo-source-title" data-i18n="demoSourceTitle">Potongan source</p>
+              <!-- killslop-disable-next-line gradient-purple-blue spacing-off-scale -- quoted sample from cli/test/fixtures/slop.html -->
               <pre class="demo-source" aria-labelledby="demo-source-title"><code id="demo-source">.hero { background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%); padding: 13px 20px; }</code></pre>
               <p class="terminal-label" id="demo-finding-title" data-i18n="demoFindingTitle">Baris output lint</p>
               <pre class="demo-output" aria-labelledby="demo-finding-title"><code id="demo-finding" aria-live="polite">cli/test/fixtures/slop.html:9:25  warn   gradient-purple-blue  Purple gradient with additional color. Review contrast, brand role, and hierarchy; this pairing alone is not a defect.</code></pre>
@@ -231,12 +234,12 @@
                 <button class="copy-button" type="button" data-copy-target="demo-finding" data-copy-status="demo-copy-status" data-copy-idle="demoCopyIdle" data-copy-success="demoCopySuccess" data-copy-failure="copyFailure" data-i18n="demoCopyButton">Salin contoh output</button>
                 <p class="copy-status" id="demo-copy-status" role="status" aria-live="polite" data-i18n="demoCopyIdle">Output contoh terpilih.</p>
               </div>
-              <p class="demo-summary"><code>1 file checked: 0 errors, 14 warnings.</code> <span data-i18n="demoSummaryNote">Ringkasan run fixture ini; semua warning default bersifat advisory.</span></p>
+              <p class="demo-summary"><code>1 file checked: 0 errors, 25 warnings.</code> <span data-i18n="demoSummaryNote">Ringkasan run fixture ini; semua warning default bersifat advisory.</span></p>
             </div>
           </div>
           <div class="rule-inventory">
             <div class="rule-inventory-heading">
-              <h3 data-i18n="ruleListTitle">13 sinyal yang tersedia</h3>
+              <h3 data-i18n="ruleListTitle">24 sinyal yang tersedia</h3>
               <p data-i18n="ruleListIntro">Daftar ini bukan daftar larangan. Buka panduan untuk membaca batas dan false positive yang diketahui.</p>
             </div>
             <ul class="rule-grid">
@@ -244,6 +247,7 @@
               <li><code>gradient-purple-blue</code><span data-i18n="ruleGradient">Gradien ungu bersama biru/pink</span></li>
               <li><code>emoji-icon</code><span data-i18n="ruleEmoji">Emoji yang dipakai sebagai ikon</span></li>
               <li><code>buzzword-copy</code><span data-i18n="ruleBuzzword">Frasa marketing umum</span></li>
+              <!-- killslop-disable-next-line lorem-ipsum -- rule inventory label -->
               <li><code>lorem-ipsum</code><span data-i18n="ruleLorem">Teks placeholder lorem ipsum</span></li>
               <li><code>card-grid-3</code><span data-i18n="ruleCards">Grid tiga kolom yang setara</span></li>
               <li><code>shadow-heavy</code><span data-i18n="ruleShadow">Blur shadow besar</span></li>
@@ -253,6 +257,17 @@
               <li><code>motion-duration</code><span data-i18n="ruleMotion">Durasi motion di luar rentang rule</span></li>
               <li><code>pure-black-white</code><span data-i18n="ruleBlack">Warna hitam/putih murni pada pola tertentu</span></li>
               <li><code>icon-mix</code><span data-i18n="ruleIconMix">Lebih dari satu keluarga ikon</span></li>
+              <li><code>backdrop-blur</code><span data-i18n="ruleBlur">Permukaan backdrop-blur berulang di satu file</span></li>
+              <li><code>gradient-text</code><span data-i18n="ruleGradientText">Teks transparan berklip gradien</span></li>
+              <li><code>decorative-pulse</code><span data-i18n="rulePulse">Animasi ping, bounce, atau pulse non-skeleton</span></li>
+              <li><code>focus-outline-hidden</code><span data-i18n="ruleFocusOutline">Outline fokus dihapus tanpa pengganti</span></li>
+              <li><code>placeholder-ui</code><span data-i18n="rulePlaceholderUi">Link mati, gambar placeholder, atau persona dummy</span></li>
+              <li><code>colored-glow</code><span data-i18n="ruleColoredGlow">Shadow glow berwarna non-netral</span></li>
+              <li><code>nested-cards</code><span data-i18n="ruleNestedCards">Kartu/panel bersarang di dalam kartu</span></li>
+              <li><code>left-border-callout</code><span data-i18n="ruleLeftBorder">Garis aksen border kiri berulang</span></li>
+              <li><code>badge-spam</code><span data-i18n="ruleBadgeSpam">Banyak badge atau pill dalam satu layar</span></li>
+              <li><code>unverified-claim</code><span data-i18n="ruleUnverifiedClaim">Angka bukti sosial tanpa sumber terverifikasi</span></li>
+              <li><code>micro-text</code><span data-i18n="ruleMicroText">Ukuran teks di bawah ambang baca</span></li>
             </ul>
           </div>
           <p class="evidence-caution" data-i18n="demoEvidenceCaution">Belum ada before/after produk, testimoni, benchmark, atau hasil dampak pengguna yang didokumentasikan di repo. Screenshot diagram yang tersedia menjelaskan proses—bukan galeri hasil restyle.</p>
@@ -416,7 +431,7 @@ list · rules · contrast · hook · audit · --version · help</code></pre>
             </div>
           </div>
           <div class="cli-scope-note">
-            <p><strong data-i18n="cliFileScopeTitle">Cakupan file:</strong> <span data-i18n="cliFileScopeBody">CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, dan text; file di atas 1 MB dilewati. Ini cakupan ekstensi/teks, bukan analisis framework yang memahami tampilan.</span></p>
+            <p><strong data-i18n="cliFileScopeTitle">Cakupan file:</strong> <span data-i18n="cliFileScopeBody">CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, text, serta Kotlin/Compose (.kt) dan Android XML (.xml); file di atas 1 MB dilewati. Ini cakupan ekstensi/teks, bukan analisis framework yang memahami tampilan.</span></p>
             <p><strong data-i18n="cliEditorTitle">Editor dan privasi:</strong> <span data-i18n="cliEditorBody">Tidak ada extension VS Code khusus yang didokumentasikan. Repo belum memublikasikan kebijakan telemetry/offline; jangan menganggapnya sebagai jaminan no-data.</span></p>
           </div>
         </div>

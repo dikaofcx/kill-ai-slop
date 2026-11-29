@@ -2,6 +2,7 @@
 name: kill-ai-slop-copy
 description: Audit atau tulis ulang copy UI, landing page, onboarding, notifikasi, dan pesan produk agar jelas, spesifik, sesuai suara brand, serta tidak berisi buzzword atau klaim tanpa bukti.
 ---
+<!-- killslop-disable-file buzzword-copy unverified-claim -- tabel contoh frasa lemah dan klaim rekaan untuk audit copy -->
 
 # Kill AI Slop — Copy
 
@@ -28,6 +29,13 @@ Gunakan ketika pekerjaan utamanya adalah kata-kata produk. Jangan merombak layou
 | “Effortless” | Langkah apa yang dilakukan pengguna? | Jelaskan langkah dan prasyarat sebenarnya. |
 | “Unlock your potential” | Informasi atau tindakan apa yang tersedia? | Sebutkan tugas atau hasil produk yang nyata. |
 | “Empower / leverage / holistic” | Siapa melakukan apa? | Namai peran, tindakan, dan objeknya. |
+| “Streamline / transform your workflow” | Langkah manual mana yang hilang atau berubah? | Sebutkan langkah kerja sebelum dan sesudah yang terverifikasi. |
+| “All-in-one platform / built for modern teams” | Pekerjaan dan pengguna mana yang sebenarnya didukung? | Sebutkan peran pengguna, lingkup fitur, dan batasnya. |
+| “Say goodbye to …” / “Frictionless” | Hambatan apa yang dihilangkan, dan bagaimana caranya? | Jelaskan mekanisme produk secara langsung tanpa drama. |
+| “Not just X — it's Y” / “More than a …” | Apa perbedaan nyatanya di luar formula kontras? | Nyatakan fungsi utama dan bukti konkret dalam satu kalimat. |
+| “Fast. Simple. Secure.” (triplet retoris) | Fakta apa yang mendukung ketiga klaim itu? | Ganti dengan satu perilaku produk yang terukur atau dapat diamati. |
+| “Oops! Something went wrong!” | Apa yang gagal dan apa langkah berikutnya? | Sebutkan kejadian spesifik dan satu tindakan pemulihan tanpa candaan. |
+| “10,000+ users · 99.9% uptime · 4.9★” | Dari mana angka, periode, dan sampelnya? | Cantumkan sumber dan tanggal yang sah, atau hapus angka rekaan. |
 
 Struktur awal yang dapat disesuaikan: headline menyatakan hasil untuk audiens tertentu; subhead menjelaskan cara atau bukti; tombol memakai kata kerja dan objek; empty state menyebut apa yang akan muncul dan satu langkah selanjutnya; error menyampaikan apa yang terjadi dan cara pulih. Ini panduan, bukan pola wajib.
 

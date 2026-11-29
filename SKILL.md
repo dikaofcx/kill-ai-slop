@@ -32,6 +32,12 @@ Pola berikut adalah pemicu audit, bukan bukti otomatis bahwa desain salah. Pilih
 | Semua bagian diratakan ke tengah | Pilih alignment berdasarkan arah baca dan jenis konten | Panjang teks, bahasa/aksara, dan urutan baca |
 | Spacing tanpa skala | Gunakan token proyek atau skala yang konsisten | Density, breakpoint, dan sistem yang sudah dipakai |
 | Dark mode hitam/putih murni | Uji tinted neutral bila lebih nyaman dan sesuai brand | Kontras untuk semua state, bukan hanya layar statis |
+| Glassmorphism / `backdrop-blur` di banyak panel | Pakai surface solid atau blur hanya untuk overlay melayang | Kontras teks di atas layer dinamis dan biaya GPU |
+| Teks gradien (`bg-clip-text`) atau badge berkedip dekoratif | Pakai warna teks solid ber-kontras dan indikator status nyata | Keterbacaan tiap stop gradien, makna status, dan `prefers-reduced-motion` |
+| `outline: none` tanpa pengganti fokus terlihat | Pertahankan atau ganti lewat `:focus-visible` yang kontras | Navigasi keyboard pada tombol, link, dan input |
+| Link mati (`href="#"`), aset placeholder, atau persona fiktif | Sambungkan rute/kontrol nyata dan aset produk terverifikasi | Alur tugas nyata sebelum rilis |
+| Shadow glow berwarna / kartu bersarang / stripe border kiri | Gunakan elevasi netral, divider, atau satu container terkelompok | Hierarki lapisan, kontras, dan keterbacaan |
+| Spam badge/pill, micro-text `< 11px`, atau klaim angka tanpa sumber | Sisakan badge untuk status aktif, naikkan ukuran baca, verifikasi data | Keterbacaan mobile, bobot visual, dan akurasi klaim |
 
 ## Alur wajib
 
@@ -73,7 +79,8 @@ Gradien, kartu, radius besar, font populer, atau animasi boleh dipakai bila puny
 
 ```md
 ## <area atau section>
-- <bukti yang terlihat> → <perubahan atau keputusan mempertahankan> — <dampak bagi pengguna>
+- slop  <lokasi>: <bukti yang terlihat> → <perubahan> — <dampak bagi pengguna>
+- keep  <lokasi>: <pola yang disengaja/bekerja> → dipertahankan — <alasan produk/konteks>
 
 Tokens yang berubah: <font, warna, spacing, radius, ikon, motion; tulis “tidak diubah” bila relevan>
 Verifikasi: <tes/viewport/state yang benar-benar diperiksa>

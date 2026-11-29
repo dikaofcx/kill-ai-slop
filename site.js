@@ -176,19 +176,21 @@ const copy = {
     demoRuleReason: 'Rule gradient-purple-blue menandai kombinasi warna untuk ditinjau: cek peran brand, kontras, dan hierarki. Pesan lint sendiri menyebut bahwa pasangan ini tidak otomatis cacat.',
     demoRuleLimit: 'Heuristik tidak mengetahui konteks brand dan tidak merender halaman. Gunakan sinyal untuk memandu pemeriksaan, bukan menghapus gradien secara otomatis.',
     demoFixtureLabel: 'Fixture sumber:',
-    demoGuideLink: 'Lihat semua 13 rule dan batasnya',
+    demoGuideLink: 'Lihat semua 24 rule dan batasnya',
     demoCommandLabel: 'Perintah yang dijalankan',
     demoSelectLabel: 'Pilih contoh temuan',
     demoOptGradient: 'Gradien ungu-biru',
     demoOptCards: 'Grid tiga kolom',
     demoOptCopy: 'Copy buzzword',
+    demoOptGradientText: 'Teks gradien',
+    demoOptFocus: 'Outline fokus dihapus',
     demoSourceTitle: 'Potongan source',
     demoFindingTitle: 'Baris output lint',
     demoCopyButton: 'Salin contoh output',
     demoCopySuccess: 'Contoh output disalin.',
     demoCopyIdle: 'Output contoh terpilih.',
     demoSummaryNote: 'Ringkasan run fixture ini; semua warning default bersifat advisory.',
-    ruleListTitle: '13 sinyal yang tersedia',
+    ruleListTitle: '24 sinyal yang tersedia',
     ruleListIntro: 'Daftar ini bukan daftar larangan. Buka panduan untuk membaca batas dan false positive yang diketahui.',
     ruleFont: 'Inter/Roboto sebagai font utama',
     ruleGradient: 'Gradien ungu bersama biru/pink',
@@ -203,6 +205,17 @@ const copy = {
     ruleMotion: 'Durasi motion di luar rentang rule',
     ruleBlack: 'Warna hitam/putih murni pada pola tertentu',
     ruleIconMix: 'Lebih dari satu keluarga ikon',
+    ruleBlur: 'Permukaan backdrop-blur berulang di satu file',
+    ruleGradientText: 'Teks transparan berklip gradien',
+    rulePulse: 'Animasi ping, bounce, atau pulse non-skeleton',
+    ruleFocusOutline: 'Outline fokus dihapus tanpa pengganti',
+    rulePlaceholderUi: 'Link mati, gambar placeholder, atau persona dummy',
+    ruleColoredGlow: 'Shadow glow berwarna non-netral',
+    ruleNestedCards: 'Kartu/panel bersarang di dalam kartu',
+    ruleLeftBorder: 'Garis aksen border kiri berulang',
+    ruleBadgeSpam: 'Banyak badge atau pill dalam satu layar',
+    ruleUnverifiedClaim: 'Angka bukti sosial tanpa sumber terverifikasi',
+    ruleMicroText: 'Ukuran teks di bawah ambang baca',
     demoEvidenceCaution: 'Belum ada before/after produk, testimoni, benchmark, atau hasil dampak pengguna yang didokumentasikan di repo. Screenshot diagram yang tersedia menjelaskan proses—bukan galeri hasil restyle.',
     readCore: 'Buka panduan Core',
     readUi: 'Buka panduan UI',
@@ -481,19 +494,21 @@ const copy = {
     demoRuleReason: 'The gradient-purple-blue rule flags a color pairing for review: check brand role, contrast, and hierarchy. The lint message itself says the pairing is not automatically a defect.',
     demoRuleLimit: 'The heuristic does not know brand context and does not render the page. Use it to guide inspection, not to remove gradients automatically.',
     demoFixtureLabel: 'Source fixture:',
-    demoGuideLink: 'See all 13 rules and their limits',
+    demoGuideLink: 'See all 24 rules and their limits',
     demoCommandLabel: 'Command run',
     demoSelectLabel: 'Choose an example finding',
     demoOptGradient: 'Purple-blue gradient',
     demoOptCards: 'Three-column grid',
     demoOptCopy: 'Buzzword copy',
+    demoOptGradientText: 'Gradient-clipped text',
+    demoOptFocus: 'Hidden focus outline',
     demoSourceTitle: 'Source excerpt',
     demoFindingTitle: 'Lint output line',
     demoCopyButton: 'Copy sample output',
     demoCopySuccess: 'Sample output copied.',
     demoCopyIdle: 'Sample output selected.',
     demoSummaryNote: 'Summary from this fixture run; default warnings are advisory.',
-    ruleListTitle: '13 available signals',
+    ruleListTitle: '24 available signals',
     ruleListIntro: 'This is not a list of bans. See the guide for each rule’s limits and known false positives.',
     ruleFont: 'Inter/Roboto as the primary font',
     ruleGradient: 'Purple gradients paired with blue/pink',
@@ -508,6 +523,17 @@ const copy = {
     ruleMotion: 'Motion duration outside the rule range',
     ruleBlack: 'Pure black/white in recognized patterns',
     ruleIconMix: 'More than one icon family',
+    ruleBlur: 'Repeated backdrop-blur surfaces in one file',
+    ruleGradientText: 'Gradient-clipped transparent text',
+    rulePulse: 'Non-skeleton ping, bounce, or pulse animations',
+    ruleFocusOutline: 'Focus outline removed without a replacement',
+    rulePlaceholderUi: 'Dead links, placeholder images, or dummy personas',
+    ruleColoredGlow: 'Non-neutral colored shadow glow',
+    ruleNestedCards: 'Nested card or panel containers',
+    ruleLeftBorder: 'Repeated thick left-border callouts',
+    ruleBadgeSpam: 'Repeated badge or pill elements',
+    ruleUnverifiedClaim: 'Unverified social-proof or vanity metrics',
+    ruleMicroText: 'Text smaller than readable threshold',
     demoEvidenceCaution: 'The repository does not document product before/after results, testimonials, benchmarks, or user-impact outcomes. Existing diagram images explain the process; they are not a restyle-results gallery.',
     readCore: 'Open the Core guide',
     readUi: 'Open the UI guide',
@@ -555,7 +581,7 @@ const copy = {
     cliFalsePositiveTitle: 'False positives and --fix',
     cliFalsePositiveBody: 'Intentional patterns can still be flagged because lint does not know brand context, content, or every state. Review the rule, change severity, or suppress it with a reason; no --fix mode is documented.',
     cliFileScopeTitle: 'File scope:',
-    cliFileScopeBody: 'CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, and text; files over 1 MB are skipped. This is extension/text coverage, not framework-aware rendered analysis.',
+    cliFileScopeBody: 'CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, text, plus Kotlin/Compose (.kt) and Android XML (.xml); files over 1 MB are skipped. This is extension/text coverage, not framework-aware rendered analysis.',
     cliEditorTitle: 'Editor and privacy:',
     cliEditorBody: 'No dedicated VS Code extension is documented. The repository does not publish a telemetry/offline policy; do not assume a no-data guarantee.',
     evalManualTitle: '22 manual regression scenarios',
@@ -632,16 +658,28 @@ let currentLanguage = 'id';
 
 const demoExamples = {
   'gradient-purple-blue': {
+    // killslop-disable-next-line gradient-purple-blue spacing-off-scale -- quoted demo fixture snippet
     source: '.hero { background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%); padding: 13px 20px; }',
     finding: 'cli/test/fixtures/slop.html:9:25  warn   gradient-purple-blue  Purple gradient with additional color. Review contrast, brand role, and hierarchy; this pairing alone is not a defect.'
   },
   'card-grid-3': {
+    // killslop-disable-next-line card-grid-3 spacing-off-scale -- quoted demo fixture snippet
     source: '.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }',
     finding: 'cli/test/fixtures/slop.html:10:28  warn   card-grid-3  1 three-equal-column grid. Check content equivalence, responsive behavior, and scanability; equal columns can be appropriate.'
   },
   'buzzword-copy': {
     source: '<h1>Elevate your workflow</h1>',
-    finding: 'cli/test/fixtures/slop.html:18:9  warn   buzzword-copy  Buzzword "Elevate your". Is the promised result concrete in this product context? Treat this heuristic as a review prompt, not a verdict; keep precise, supported copy.'
+    finding: 'cli/test/fixtures/slop.html:21:9  warn   buzzword-copy  Buzzword "Elevate your". Is the promised result concrete in this product context? Treat this heuristic as a review prompt, not a verdict; keep precise, supported copy.'
+  },
+  'gradient-text': {
+    // killslop-disable-next-line gradient-text -- quoted demo fixture snippet
+    source: '.title { background-clip: text; -webkit-text-fill-color: transparent; }',
+    finding: 'cli/test/fixtures/slop.html:17:14  warn   gradient-text  Gradient-clipped text detected. Check contrast across every gradient stop and fallback readability; decorative text gradients can reduce legibility.'
+  },
+  'focus-outline-hidden': {
+    // killslop-disable-next-line focus-outline-hidden -- quoted demo fixture snippet
+    source: 'button:focus { outline: none; }',
+    finding: 'cli/test/fixtures/slop.html:18:20  warn   focus-outline-hidden  Focus outline removed without a visible replacement in this block. Verify that :focus-visible provides an accessible keyboard focus indicator.'
   }
 };
 

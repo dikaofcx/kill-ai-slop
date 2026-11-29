@@ -51,6 +51,11 @@ test('buzzword-copy and lorem-ipsum', () => {
   assert.ok(has('Seamless integration', 'buzzword-copy', 'md'));
   assert.ok(has('Unlock the full potential of your team', 'buzzword-copy', 'md'));
   assert.ok(has('A game-changing release', 'buzzword-copy', 'md'));
+  assert.ok(has('<p>Streamline your workflow with our all-in-one platform built for modern teams.</p>', 'buzzword-copy', 'html'));
+  assert.ok(has('<p>Say goodbye to manual work with frictionless setup tailored to your needs.</p>', 'buzzword-copy', 'html'));
+  assert.ok(has('<p>Not just a dashboard — it\'s your command center.</p>', 'buzzword-copy', 'html'));
+  assert.ok(has('<p>Fast. Simple. Secure.</p>', 'buzzword-copy', 'html'));
+  assert.ok(has('<string name="err">Oops! Try again.</string>', 'buzzword-copy', 'xml'));
   assert.ok(!has('const door = unlock(key)', 'buzzword-copy', 'tsx'));
   assert.ok(!has('<p>Reconciles 9 of 10 bank lines automatically.</p>', 'buzzword-copy', 'html'));
   assert.ok(has('<p>Lorem ipsum dolor sit amet</p>', 'lorem-ipsum', 'html'));
@@ -195,8 +200,117 @@ test('icon-mix is project level', async () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('backdrop-blur: flags repeated frosted surfaces, resolves CSS vars, and respects blurRepeat', () => {
+  assert.ok(has('<div class="backdrop-blur-md"></div><div class="backdrop-blur"></div><div class="md:backdrop-blur-lg"></div>', 'backdrop-blur', 'html'));
+  assert.ok(has(':root { --glass: blur(12px); }\n.a { backdrop-filter: var(--glass); }\n.b { -webkit-backdrop-filter: blur(8px); }\n.c { backdrop-filter: blur(16px); }', 'backdrop-blur'));
+  assert.ok(!has('<div class="backdrop-blur-md"></div><div class="backdrop-blur-none"></div><div class="backdrop-blur-[0px]"></div>', 'backdrop-blur', 'html'));
+  assert.ok(!has('.a { backdrop-filter: blur(0px); } .b { backdrop-filter: blur(8px); }', 'backdrop-blur'));
+  const custom = lintText('<div class="backdrop-blur-md"></div>', 'html', { ...DEFAULTS, blurRepeat: 1 }).findings;
+  assert.deepEqual(custom.map((f) => f.rule), ['backdrop-blur']);
+});
+
+test('gradient-text: flags CSS and Tailwind gradient text without crossing blocks', () => {
+  assert.ok(has('.hero { background-clip: text; -webkit-text-fill-color: transparent; }', 'gradient-text'));
+  assert.ok(has('.hero { -webkit-background-clip: text; color: transparent; }', 'gradient-text'));
+  assert.ok(has('<h1 className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Title</h1>', 'gradient-text', 'tsx'));
+  assert.ok(!has('.a { background-clip: text; } .b { color: transparent; }', 'gradient-text'));
+  assert.ok(!has('<span class="bg-clip-text"></span><span class="text-transparent"></span>', 'gradient-text', 'html'));
+});
+
+test('decorative-pulse: flags ping/bounce and non-skeleton pulse animations', () => {
+  assert.ok(has('<span class="animate-ping"></span>', 'decorative-pulse', 'html'));
+  assert.ok(has('<span class="md:animate-bounce"></span>', 'decorative-pulse', 'html'));
+  assert.ok(has('<span class="animate-pulse bg-emerald-400">Live</span>', 'decorative-pulse', 'html'));
+  assert.ok(has('.badge { animation: pulse 2s infinite; }', 'decorative-pulse'));
+  assert.ok(!has('<div class="skeleton animate-pulse bg-slate-200"></div>', 'decorative-pulse', 'html'));
+  assert.ok(!has('.loading-shimmer { animation: pulse 1.5s ease-in-out infinite; }', 'decorative-pulse'));
+  assert.ok(!has('.spinner { animation: spin 1s linear infinite; }', 'decorative-pulse'));
+});
+
+test('focus-outline-hidden: flags removed outlines without visible replacements', () => {
+  assert.ok(has('button:focus { outline: none; }', 'focus-outline-hidden'));
+  assert.ok(has('a { outline: 0 !important; }', 'focus-outline-hidden'));
+  assert.ok(has('<button class="outline-none px-4">Save</button>', 'focus-outline-hidden', 'html'));
+  assert.ok(has('<input className="focus:outline-none border-b">', 'focus-outline-hidden', 'tsx'));
+  assert.ok(!has('button:focus { outline: none; box-shadow: 0 0 0 2px #ff5b24; }', 'focus-outline-hidden'));
+  assert.ok(!has('button:focus:not(:focus-visible) { outline: none; }', 'focus-outline-hidden'));
+  assert.ok(!has('<button class="outline-none focus-visible:ring-2 focus-visible:ring-orange-500">Save</button>', 'focus-outline-hidden', 'html'));
+});
+
+test('placeholder-ui: flags dead links, placeholder image URLs, and dummy personas in markup', () => {
+  assert.ok(has('<a href="#">Learn more</a>', 'placeholder-ui', 'html'));
+  assert.ok(has('<a href="">Empty</a>', 'placeholder-ui', 'html'));
+  assert.ok(has('<a href="javascript:void(0)">Click</a>', 'placeholder-ui', 'tsx'));
+  assert.ok(has('<img src="https://placehold.co/600x400" alt="">', 'placeholder-ui', 'html'));
+  assert.ok(has('<p>John Doe — Acme Corp (contact@example.com)</p>', 'placeholder-ui', 'html'));
+  assert.ok(!has('<a href="#pricing">Pricing</a>', 'placeholder-ui', 'html'));
+  assert.ok(!has('<a href="/docs">Docs</a>', 'placeholder-ui', 'html'));
+  assert.ok(!has('<a href="#">Docs example</a>', 'placeholder-ui', 'md'));
+});
+
+test('colored-glow: flags saturated shadow glows in CSS, Tailwind, and Compose while allowing neutral elevation', () => {
+  assert.ok(has('.card { box-shadow: 0 0 24px rgba(139, 92, 246, 0.5); }', 'colored-glow'));
+  assert.ok(has('.card { filter: drop-shadow(0 0 12px #3b82f6); }', 'colored-glow'));
+  assert.ok(has('<div class="shadow-lg shadow-purple-500/40"></div>', 'colored-glow', 'html'));
+  assert.ok(has('Modifier.shadow(16.dp, ambientColor = Color(0xFF7C3AED))', 'colored-glow', 'kt'));
+  assert.ok(!has('.card { box-shadow: 0 10px 28px rgba(30, 20, 10, 0.14); }', 'colored-glow'));
+  assert.ok(!has('<div class="shadow-md shadow-slate-900/20"></div>', 'colored-glow', 'html'));
+  assert.ok(!has('Modifier.shadow(8.dp, ambientColor = Color.Black)', 'colored-glow', 'kt'));
+});
+
+test('nested-cards: detects nested Card/card containers without flagging siblings', () => {
+  assert.ok(has('<Card><Card>Inner</Card></Card>', 'nested-cards', 'tsx'));
+  assert.ok(has('<div class="card"><div class="inner"><div class="card">Nested</div></div></div>', 'nested-cards', 'html'));
+  assert.ok(has('Card { Column { Card { Text("Hi") } } }', 'nested-cards', 'kt'));
+  assert.ok(!has('<Card>One</Card><Card>Two</Card>', 'nested-cards', 'tsx'));
+  assert.ok(!has('<div class="card"><div>Row</div></div><div class="card">Two</div>', 'nested-cards', 'html'));
+  assert.ok(!has('Card { Text("A") }\nCard { Text("B") }', 'nested-cards', 'kt'));
+});
+
+test('left-border-callout: flags repeated thick left-border stripes and respects calloutRepeat', () => {
+  assert.ok(has('.a { border-left: 4px solid #3b82f6; } .b { border-inline-start: 3px solid #8b5cf6; }', 'left-border-callout'));
+  assert.ok(has('<div class="border-l-4 border-indigo-500"></div><div class="border-s-4 border-blue-500"></div>', 'left-border-callout', 'html'));
+  assert.ok(!has('.note { border-left: 4px solid #1265d8; }', 'left-border-callout'));
+  assert.ok(!has('.a { border-left: 1px solid #333; } .b { border-left: 2px solid #333; }', 'left-border-callout'));
+  const custom = lintText('.a { border-left: 4px solid #1265d8; }', 'css', { ...DEFAULTS, calloutRepeat: 1 }).findings;
+  assert.deepEqual(custom.map((f) => f.rule), ['left-border-callout']);
+});
+
+test('badge-spam: flags repeated badges/pills in markup and Compose, respecting badgeRepeat', () => {
+  assert.ok(has('<Badge>A</Badge><Badge>B</Badge><Badge>C</Badge><Badge>D</Badge>', 'badge-spam', 'tsx'));
+  assert.ok(has('<span class="rounded-full text-xs">1</span>'.repeat(4), 'badge-spam', 'html'));
+  assert.ok(has('AssistChip(onClick = {}); AssistChip(onClick = {}); FilterChip(selected = true, onClick = {}); Badge {}', 'badge-spam', 'kt'));
+  assert.ok(!has('<Badge>New</Badge><Badge>Beta</Badge>', 'badge-spam', 'tsx'));
+  const custom = lintText('<Badge>New</Badge>', 'tsx', { ...DEFAULTS, badgeRepeat: 1 }).findings;
+  assert.deepEqual(custom.map((f) => f.rule), ['badge-spam']);
+});
+
+test('unverified-claim: flags common AI vanity proof claims while allowing normal metrics', () => {
+  assert.ok(has('<p>Trusted by 10,000+ teams worldwide.</p>', 'unverified-claim', 'html'));
+  assert.ok(has('<p>99.9% uptime and 4.9/5 rating.</p>', 'unverified-claim', 'html'));
+  assert.ok(has('Text("Trusted by leading companies")', 'unverified-claim', 'kt'));
+  assert.ok(!has('<p>Matches 9 of 10 bank lines automatically.</p>', 'unverified-claim', 'html'));
+});
+
+test('micro-text: flags sub-threshold font sizes in CSS, Tailwind, and Compose sp units', () => {
+  assert.ok(has('.tag { font-size: 9px; }', 'micro-text'));
+  assert.ok(has('<span class="text-[10px]">Beta</span>', 'micro-text', 'html'));
+  assert.ok(has('Text("Label", fontSize = 10.sp)', 'micro-text', 'kt'));
+  assert.ok(!has('.tag { font-size: 11px; }', 'micro-text'));
+  assert.ok(!has('Text("Tab", fontSize = 12.sp)', 'micro-text', 'kt'));
+  const custom = lintText('.tag { font-size: 11px; }', 'css', { ...DEFAULTS, minFontPx: 12 }).findings;
+  assert.deepEqual(custom.map((f) => f.rule), ['micro-text']);
+});
+
+test('Jetpack Compose and Android XML extensions work with shared rules', () => {
+  assert.ok(has('Brush.linearGradient(listOf(Color(0xFF7C3AED), Color(0xFF3B82F6)))', 'gradient-purple-blue', 'kt'));
+  assert.ok(has('RoundedCornerShape(24.dp); RoundedCornerShape(20.dp); RoundedCornerShape(18.dp)', 'radius-blanket', 'kt'));
+  assert.ok(has('<string name="hero">🚀 Elevate your workflow</string>', 'emoji-icon', 'xml'));
+  assert.ok(has('<string name="hero">🚀 Elevate your workflow</string>', 'buzzword-copy', 'xml'));
+});
+
 test('every rule id is covered by this suite', () => {
-  assert.equal(RULE_IDS.length, 13);
+  assert.equal(RULE_IDS.length, 24);
 });
 
 test('all built-in heuristic rules default to advisory warnings', () => {

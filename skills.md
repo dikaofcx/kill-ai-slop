@@ -17,6 +17,13 @@ Gunakan daftar ini sebagai pemicu inspeksi, bukan aturan otomatis. Pola populer 
 | Hero tanpa bukti produk | Janji tidak didukung tampilan, demo, atau informasi nyata | Tampilkan bukti yang tersedia; jangan menciptakan screenshot atau angka |
 | Copy penuh buzzword | Kalimat tidak menjelaskan manfaat atau syarat | Ganti dengan tindakan/hasil nyata; hapus bila tidak menambah informasi |
 | Motion menghias semua interaksi | Animasi lambat, mengganggu, atau mengabaikan preferensi | Batasi keluarga gerak; jaga respons cepat dan hormati reduced motion |
+| `backdrop-blur` berulang di kartu dan section | Teks sulit dibaca di atas layer bergerak atau gambar | Gunakan surface solid dengan border; sisakan blur untuk overlay nyata |
+| Teks gradien (`bg-clip-text`) dan badge `animate-ping`/`pulse` | Kontras menurun di ujung gradien atau motion tanpa status nyata | Gunakan warna teks solid dan animasi hanya untuk status/loading nyata |
+| `outline: none` / `focus:outline-none` tanpa pengganti | Fokus keyboard hilang saat navigasi dengan Tab | Tambahkan `:focus-visible` dengan ring/outline ber-kontras |
+| Link mati (`href="#"`), placeholder media, atau persona dummy | Tautan/aset belum terhubung ke produk nyata | Ganti dengan rute, kontrol, dan konten terverifikasi |
+| Shadow glow berwarna atau `Card` di dalam `Card` | Elevasi neon atau kotak bersarang membuat hierarki berat | Pakai shadow netral rendah dan ratakan kartu dengan divider/spacing |
+| Garis aksen border kiri berulang dan spam badge/pill | Setiap blok diberi stripe warna atau pill dekoratif | Gunakan border utuh/spacing dan sisakan badge untuk status atau filter |
+| Micro-text `< 11px` atau klaim angka tanpa sumber (`10,000+`, `99.9%`) | Label terlalu kecil dibaca atau bukti sosial rekaan | Naikkan ke skala terbaca dan hapus atau verifikasi sumber angka |
 
 ## Checklist review
 

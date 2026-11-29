@@ -8,6 +8,10 @@ export const DEFAULTS = {
   shadowBlurMax: 30,
   radiusMinPx: 16,
   radiusRepeat: 3,
+  blurRepeat: 3,
+  calloutRepeat: 2,
+  badgeRepeat: 4,
+  minFontPx: 11,
   centerRepeat: 4,
   motionMinMs: 150,
   motionMaxMs: 400,
@@ -19,8 +23,9 @@ const STYLE = ['css', 'scss', 'less', 'html', 'htm', 'jsx', 'tsx', 'js', 'ts', '
 const MARKUP = ['html', 'htm', 'jsx', 'tsx', 'vue', 'svelte', 'astro'];
 const COPY = [...MARKUP, 'md', 'mdx', 'txt'];
 const SCRIPTS = ['js', 'jsx', 'ts', 'tsx', 'vue', 'svelte', 'astro'];
+const COMPOSE = ['kt', 'xml'];
 
-export const SUPPORTED_EXTS = new Set([...STYLE, ...COPY]);
+export const SUPPORTED_EXTS = new Set([...STYLE, ...COPY, ...COMPOSE]);
 
 // ---------- helpers ----------
 
@@ -117,7 +122,7 @@ const fontDefault = {
 const gradientPurpleBlue = {
   id: 'gradient-purple-blue',
   severity: 'warn',
-  exts: STYLE,
+  exts: [...STYLE, ...COMPOSE],
   summary: 'Purple gradient with additional color (review signal).',
   check({ text, pos, resolveCssVars }) {
     const out = [];
@@ -132,6 +137,20 @@ const gradientPurpleBlue = {
       for (const t of body.match(/#[0-9a-fA-F]{3,8}\b|(?:oklch|rgba?|hsla?)\([^)]*\)|\b[a-zA-Z]+\b/g) ?? []) {
         if (/^[a-zA-Z]+$/.test(t) && !isKnownColorName(t)) continue;
         const rgb = parseColor(t);
+        const cat = rgb && classifyHue(rgb);
+        if (cat) cats.push(cat);
+      }
+      if (cats.includes('purple') && cats.length >= 2) out.push({ ...pos(m.index), message: msg });
+    }
+
+    for (const m of text.matchAll(/\bBrush\.(?:linear|vertical|horizontal|radial|sweep)Gradient\(/g)) {
+      const open = m.index + m[0].length - 1;
+      const close = balanced(text, open);
+      if (close === -1) continue;
+      const body = text.slice(open + 1, close);
+      const cats = [];
+      for (const hex of body.match(/\b0x(?:[0-9a-fA-F]{2})?([0-9a-fA-F]{6})\b/g) ?? []) {
+        const rgb = parseColor(`#${hex.slice(-6)}`);
         const cat = rgb && classifyHue(rgb);
         if (cat) cats.push(cat);
       }
@@ -175,7 +194,7 @@ function isPictograph(cp) {
 const emojiIcon = {
   id: 'emoji-icon',
   severity: 'warn',
-  exts: MARKUP,
+  exts: [...MARKUP, ...COMPOSE],
   summary: 'Emoji used as icons in markup (review signal).',
   check({ text, pos }) {
     const out = [];
@@ -262,7 +281,7 @@ const shadowHeavy = {
 const radiusBlanket = {
   id: 'radius-blanket',
   severity: 'warn',
-  exts: STYLE,
+  exts: [...STYLE, 'kt'],
   summary: 'Large corner radii repeated in a file (review signal).',
   check({ text, pos, config }) {
     const hits = [];
@@ -274,6 +293,10 @@ const radiusBlanket = {
     for (const m of text.matchAll(/(?<![A-Za-z0-9_-])(?:[a-z0-9]+:)*rounded(?:-[a-z]{1,2})?-\[(\d*\.?\d+)(px|rem)\]/g)) {
       const px = toPx(m[1], m[2]);
       if (px >= config.radiusMinPx && px < 999) hits.push(m.index);
+    }
+    for (const m of text.matchAll(/\bRoundedCornerShape\(\s*(\d+(?:\.\d+)?)\.dp\s*\)/g)) {
+      const dp = parseFloat(m[1]);
+      if (dp >= config.radiusMinPx && dp < 999) hits.push(m.index);
     }
     if (hits.length < config.radiusRepeat) return [];
     hits.sort((a, b) => a - b);
@@ -300,12 +323,25 @@ const buzzwords = [
   [/\b(?:world-class|best-in-class|state-of-the-art)\b/i, 'What evidence supports this comparative claim?'],
   [/\bholistic\b/i, 'Which parts or dimensions are included?'],
   [/\bsynerg(?:y|ies|ize)\b/i, 'What specific work or benefit does the collaboration produce?'],
+  [/\bstreamlin(?:e|es|ed|ing)\s+(?:your|the|every)\b/i, 'Which step is removed or shortened?'],
+  [/\btransform(?:s|ed|ing)?\s+(?:your|the|how)\b/i, 'What concrete workflow or outcome changes?'],
+  [/\breimagin(?:e|es|ed|ing)\b/i, 'What specifically works differently from existing tools?'],
+  [/\ball-in-one\s+(?:platform|solution|workspace|hub|suite)\b/i, 'Which specific jobs does it actually cover?'],
+  [/\bbuilt\s+for\s+modern\s+(?:teams|developers|workflows|businesses)\b/i, 'Who specifically is the user, and what constraint matters?'],
+  [/\bsay\s+goodbye\s+to\b/i, 'What exact friction is removed, and how?'],
+  [/\btailored\s+to\s+your\s+needs\b/i, 'What actually adapts, and based on what input?'],
+  [/\bfrictionless(?:ly)?\b/i, 'Which step or handoff is eliminated?'],
+  [/\bturbo-?charg(?:e|es|ed|ing)\b/i, 'What measured change supports this claim, if applicable?'],
+  [/\bnot\s+just\s+[^.!?\n]{1,45}(?:—|--|-|,)\s*(?:it['’]s|we['’]re|this\s+is)\b/i, 'Does this contrast explain a real capability or use template framing?'],
+  [/\bmore\s+than\s+(?:just\s+)?a\s+[a-z]+\b/i, 'What concrete capability distinguishes this product?'],
+  [/\b[A-Z][a-z]{2,14}\.\s+[A-Z][a-z]{2,14}\.\s+[A-Z][a-z]{2,14}\./, 'Do these three standalone claims add concrete detail?'],
+  [/\b(?:oops|whoops(?:ie)?|uh[- ]oh)\s*!/i, 'Does this message explain what happened and how to recover without forced playfulness?'],
 ];
 
 const buzzwordCopy = {
   id: 'buzzword-copy',
   severity: 'warn',
-  exts: COPY,
+  exts: [...COPY, ...COMPOSE],
   summary: 'Buzzword copy ("Elevate your workflow", "Seamless", "Unlock").',
   check({ text, pos }) {
     const out = [];
@@ -327,7 +363,7 @@ const buzzwordCopy = {
 const loremIpsum = {
   id: 'lorem-ipsum',
   severity: 'warn',
-  exts: COPY,
+  exts: [...COPY, ...COMPOSE],
   summary: 'Placeholder lorem ipsum text.',
   check({ text, pos }) {
     const m = /lorem ipsum|dolor sit amet|consectetur adipiscing/i.exec(text);
@@ -434,13 +470,14 @@ const motionDuration = {
 const pureBlackWhite = {
   id: 'pure-black-white',
   severity: 'warn',
-  exts: STYLE,
+  exts: [...STYLE, 'kt'],
   summary: 'Pure #000 backgrounds (review signal).',
   check({ text, pos }) {
     const out = [];
     const msg = 'Pure black background. Review contrast, brand, and theme states; pure black can be intentional.';
     for (const m of text.matchAll(/(?<![\w-])background(?:-color)?\s*:\s*(?:#000(?:000)?|black)(?![\w-])/gi)) out.push({ ...pos(m.index), message: msg });
     for (const m of text.matchAll(/(?<![A-Za-z0-9_-])(?:[a-z0-9]+:)*bg-(?:black(?![/\w-])|\[#000(?:000)?\])/g)) out.push({ ...pos(m.index), message: msg });
+    for (const m of text.matchAll(/(?:\.background|containerColor\s*=)\s*\(?\s*(?:Color\.Black|Color\(\s*0xFF000000\s*\))/g)) out.push({ ...pos(m.index), message: msg });
     return out;
   },
 };
@@ -453,6 +490,381 @@ const iconMix = {
   scope: 'project',
   summary: 'More than one icon set imported across the project.',
   check() { return []; },
+};
+
+function isNonZeroBlur(raw) {
+  const num = parseFloat(raw);
+  return Number.isNaN(num) || num > 0;
+}
+
+const backdropBlur = {
+  id: 'backdrop-blur',
+  severity: 'warn',
+  exts: [...STYLE, 'kt'],
+  summary: 'Repeated backdrop-blur surfaces in a file (review signal).',
+  check({ text, pos, config, resolveCssVars }) {
+    const hits = [];
+    for (const m of text.matchAll(/(?<![\w-])(?:-webkit-)?backdrop-filter\s*:\s*([^;}\n]+)/gi)) {
+      const body = resolveCssVars(m[1]);
+      for (const b of body.matchAll(/\bblur\(([^)]+)\)/gi)) {
+        if (isNonZeroBlur(b[1].trim())) { hits.push(m.index); break; }
+      }
+    }
+    for (const m of text.matchAll(/\bbackdropFilter\s*:\s*(['"`])([^'"`]+)\1/g)) {
+      for (const b of m[2].matchAll(/\bblur\(([^)]+)\)/gi)) {
+        if (isNonZeroBlur(b[1].trim())) { hits.push(m.index); break; }
+      }
+    }
+    for (const m of text.matchAll(/(?<![A-Za-z0-9_-])(?:[a-z0-9-]+:)*backdrop-blur(?:-(xs|sm|md|lg|xl|2xl|3xl|\[([^\]\s]+)\]))?(?![\w-])/g)) {
+      if (m[2] && !isNonZeroBlur(m[2].trim())) continue;
+      hits.push(m.index);
+    }
+    for (const m of text.matchAll(/\.hazeEffect\s*\(/g)) hits.push(m.index);
+    for (const m of text.matchAll(/\.blur\s*\(\s*(\d+(?:\.\d+)?)\.dp/g)) {
+      if (parseFloat(m[1]) > 0) hits.push(m.index);
+    }
+    if (hits.length < config.blurRepeat) return [];
+    hits.sort((a, b) => a - b);
+    return [{ ...pos(hits[0]), message: `${hits.length} backdrop-blur surface${hits.length > 1 ? 's' : ''} in one file (threshold ${config.blurRepeat}). Check text contrast over dynamic layers and GPU cost; frosted blur can fit isolated floating panels.` }];
+  },
+};
+
+const gradientText = {
+  id: 'gradient-text',
+  severity: 'warn',
+  exts: STYLE,
+  summary: 'Gradient-clipped transparent text (review signal).',
+  check({ text, pos }) {
+    const out = [];
+    const msg = 'Gradient-clipped text detected. Check contrast across every gradient stop and fallback readability; decorative text gradients can reduce legibility.';
+    for (const block of text.matchAll(/\{([^{}]*)\}/g)) {
+      const body = block[1];
+      const clip = /(?<![\w-])(?:-webkit-)?background-clip\s*:\s*text(?:\s*!important)?(?:\s*;|\s*$)/i.exec(body);
+      if (!clip) continue;
+      if (/(?:(?<![\w-])(?:-webkit-)?text-fill-color|(?<![\w-])color)\s*:\s*transparent(?:\s*!important)?(?:\s*;|\s*$)/i.test(body)) {
+        out.push({ ...pos(block.index + 1 + clip.index), message: msg });
+      }
+    }
+    for (const attr of text.matchAll(/\bclass(?:Name)?\s*=\s*(['"`])([\s\S]*?)\1/g)) {
+      const tokens = [...attr[2].matchAll(/\S+/g)];
+      const bodyOffset = attr.index + attr[0].indexOf(attr[2]);
+      const clipTok = tokens.find((t) => /^(?:[a-z0-9-]+:)*bg-clip-text$/.test(t[0]));
+      if (!clipTok) continue;
+      if (tokens.some((t) => /^(?:[a-z0-9-]+:)*text-(?:transparent|\[transparent\])$/.test(t[0]))) {
+        out.push({ ...pos(bodyOffset + clipTok.index), message: msg });
+      }
+    }
+    return out;
+  },
+};
+
+const SKELETON_HINT = /\b(?:skeleton|shimmer|loading|placeholder)\b/i;
+
+const decorativePulse = {
+  id: 'decorative-pulse',
+  severity: 'warn',
+  exts: STYLE,
+  summary: 'Pulse, bounce, or ping animations (review signal).',
+  check({ text, pos }) {
+    const out = [];
+    for (const attr of text.matchAll(/\bclass(?:Name)?\s*=\s*(['"`])([\s\S]*?)\1/g)) {
+      const bodyOffset = attr.index + attr[0].indexOf(attr[2]);
+      const hasSkeleton = SKELETON_HINT.test(attr[2]);
+      for (const tok of attr[2].matchAll(/\S+/g)) {
+        const m = /^(?:[a-z0-9-]+:)*animate-(ping|bounce|pulse)$/.exec(tok[0]);
+        if (!m) continue;
+        if (m[1] === 'pulse' && hasSkeleton) continue;
+        out.push({
+          ...pos(bodyOffset + tok.index),
+          message: `Animation class "${tok[0]}". Confirm it signals real live status or loading rather than decorative attention motion, and verify prefers-reduced-motion.`,
+        });
+      }
+    }
+    for (const m of text.matchAll(/(?<![\w-])animation(?:-name)?\s*:\s*([^;}\n]+)/gi)) {
+      const nameMatch = /\b(pulse|bounce|ping)\b/i.exec(m[1]);
+      if (!nameMatch) continue;
+      const lineStart = text.lastIndexOf('\n', m.index) + 1;
+      const lineEnd = text.indexOf('\n', m.index);
+      const line = text.slice(lineStart, lineEnd === -1 ? text.length : lineEnd);
+      if (nameMatch[1].toLowerCase() === 'pulse' && SKELETON_HINT.test(line)) continue;
+      out.push({
+        ...pos(m.index),
+        message: `Animation "${nameMatch[1]}". Confirm it signals real live status or loading rather than decorative attention motion, and verify prefers-reduced-motion.`,
+      });
+    }
+    return out;
+  },
+};
+
+const focusOutlineHidden = {
+  id: 'focus-outline-hidden',
+  severity: 'warn',
+  exts: STYLE,
+  summary: 'Focus outline removed without a replacement in the same block (review signal).',
+  check({ text, pos }) {
+    const out = [];
+    const msg = 'Focus outline removed without a visible replacement in this block. Verify that :focus-visible provides an accessible keyboard focus indicator.';
+    for (const block of text.matchAll(/([^{};]*)\{([^{}]*)\}/g)) {
+      const selector = block[1];
+      if (/:not\(\s*:focus-visible\s*\)/i.test(selector)) continue;
+      const body = block[2];
+      const outline = /(?<![\w-])outline\s*:\s*(?:none|0(?:px)?)(?:\s*!important)?(?:\s*;|\s*$)/i.exec(body)
+        ?? /(?<![\w-])outline-width\s*:\s*0(?:px)?(?:\s*!important)?(?:\s*;|\s*$)/i.exec(body);
+      if (!outline) continue;
+      if (/(?<![\w-])(?:box-shadow|border(?:-color|-width)?|outline-offset)\s*:/i.test(body)) continue;
+      const bodyStart = block.index + block[1].length + 1;
+      out.push({ ...pos(bodyStart + outline.index), message: msg });
+    }
+    for (const attr of text.matchAll(/\bclass(?:Name)?\s*=\s*(['"`])([\s\S]*?)\1/g)) {
+      const tokens = [...attr[2].matchAll(/\S+/g)];
+      const bodyOffset = attr.index + attr[0].indexOf(attr[2]);
+      const hiddenTok = tokens.find((t) => /^(?:[a-z0-9-]+:)*outline-(?:none|0)$/.test(t[0]));
+      if (!hiddenTok) continue;
+      const hasReplacement = tokens.some((t) => /^(?:[a-z0-9-]+:)*(?:focus-visible|focus):(?:ring(?:-\S+)?|outline-(?!none$|0$)\S*|outline$|border(?:-\S+)?)$/.test(t[0]));
+      if (!hasReplacement) out.push({ ...pos(bodyOffset + hiddenTok.index), message: msg });
+    }
+    return out;
+  },
+};
+
+const placeholderUi = {
+  id: 'placeholder-ui',
+  severity: 'warn',
+  exts: MARKUP,
+  summary: 'Dead template links, placeholder media URLs, or dummy personas (review signal).',
+  check({ text, pos }) {
+    const out = [];
+    for (const m of text.matchAll(/\bhref\s*=\s*(['"])\s*(#|javascript:(?:void\(\s*0\s*\)|;?)|)\s*\1/gi)) {
+      out.push({ ...pos(m.index), message: `Placeholder link (${m[0].trim()}). Replace with a real destination or interactive control, or suppress if intentional.` });
+    }
+    for (const m of text.matchAll(/https?:\/\/(?:via\.placeholder\.com|placehold\.co|placekitten\.com|dummyimage\.com)\b[^\s"'`<>)]*/gi)) {
+      out.push({ ...pos(m.index), message: 'Placeholder image URL detected. Replace with real product media or verify before release.' });
+    }
+    for (const m of text.matchAll(/\b(?:(?:John|Jane)\s+Doe|Acme\s+(?:Corp(?:oration)?|Inc\.?|Co\.?)|(?:user|test|demo|hello|contact)@example\.(?:com|org|net))\b/gi)) {
+      out.push({ ...pos(m.index), message: `Placeholder identity "${m[0].trim()}". Replace with real or clearly marked example content.` });
+    }
+    return out;
+  },
+};
+
+const COLOR_TOKEN_RE = /#[0-9a-fA-F]{3,8}\b|(?:oklch|rgba?|hsla?)\([^)]*\)|\b[a-zA-Z]+\b/g;
+
+function isColoredToken(token) {
+  if (/^[a-zA-Z]+$/.test(token) && !isKnownColorName(token)) return false;
+  const rgb = parseColor(token);
+  if (!rgb) return false;
+  return Math.max(rgb.r, rgb.g, rgb.b) - Math.min(rgb.r, rgb.g, rgb.b) >= 25;
+}
+
+const coloredGlow = {
+  id: 'colored-glow',
+  severity: 'warn',
+  exts: [...STYLE, 'kt'],
+  summary: 'Colored shadow or neon glow effect (review signal).',
+  check({ text, pos, resolveCssVars }) {
+    const out = [];
+    const msg = 'Colored shadow or glow detected. Confirm it signals active focus or state rather than decorative neon haze, and verify contrast.';
+    const hasColoredShadow = (raw) => {
+      const resolved = resolveCssVars(raw);
+      return splitTop(resolved).some((layer) => (layer.match(COLOR_TOKEN_RE) ?? []).some(isColoredToken));
+    };
+
+    for (const m of text.matchAll(/(?<![\w-])box-shadow\s*:\s*([^;}\n]+)/gi)) {
+      if (hasColoredShadow(m[1])) out.push({ ...pos(m.index), message: msg });
+    }
+    for (const m of text.matchAll(/\bboxShadow\s*:\s*(['"`])([^'"`]+)\1/g)) {
+      if (hasColoredShadow(m[2])) out.push({ ...pos(m.index), message: msg });
+    }
+    for (const m of text.matchAll(/drop-shadow\(/g)) {
+      const close = balanced(text, m.index + m[0].length - 1);
+      if (close !== -1 && hasColoredShadow(text.slice(m.index + m[0].length, close))) {
+        out.push({ ...pos(m.index), message: msg });
+      }
+    }
+    for (const m of text.matchAll(/(?<![A-Za-z0-9_-])(?:[a-z0-9-]+:)*(?:drop-)?shadow-(?:purple|violet|indigo|blue|sky|cyan|teal|emerald|green|pink|rose|fuchsia|amber|orange|red|neon|glow)-\d{2,3}(?:\/\d+)?(?![\w-])/g)) {
+      out.push({ ...pos(m.index), message: msg });
+    }
+    for (const m of text.matchAll(/(?<![A-Za-z0-9_-])(?:[a-z0-9-]+:)*(?:drop-)?shadow-\[([^\]]+)\]/g)) {
+      if (hasColoredShadow(m[1].replace(/_/g, ' '))) out.push({ ...pos(m.index), message: msg });
+    }
+    for (const m of text.matchAll(/\.shadow\s*\([^)]*(?:ambientColor|spotColor)\s*=\s*(Color\.[A-Z]\w*|Color\(\s*0x(?:[0-9a-fA-F]{2})?([0-9a-fA-F]{6})\s*\))/g)) {
+      const ref = m[1];
+      if (/^Color\.(?:Black|White|Gray|DarkGray|LightGray|Transparent)$/i.test(ref)) continue;
+      if (m[2] && !isColoredToken(`#${m[2]}`)) continue;
+      out.push({ ...pos(m.index), message: msg });
+    }
+    return out;
+  },
+};
+
+const nestedCards = {
+  id: 'nested-cards',
+  severity: 'warn',
+  exts: [...MARKUP, 'kt'],
+  summary: 'Card or panel nested inside another card (review signal).',
+  check({ text, ext, pos }) {
+    const out = [];
+    const msg = 'Nested card container detected. Check whether dividers, spacing, or one grouped container would clarify hierarchy.';
+    if (ext === 'kt') {
+      let depth = 0;
+      const cardDepths = [];
+      for (const m of text.matchAll(/\b(?:Elevated|Outlined)?Card\s*(?:\([^)]*\))?\s*\{|\{|\}/g)) {
+        if (m[0] === '}') {
+          depth = Math.max(0, depth - 1);
+          while (cardDepths.length && cardDepths[cardDepths.length - 1] > depth) cardDepths.pop();
+        } else if (m[0] === '{') {
+          depth += 1;
+        } else {
+          if (cardDepths.length > 0) out.push({ ...pos(m.index), message: msg });
+          depth += 1;
+          cardDepths.push(depth);
+        }
+      }
+      return out;
+    }
+
+    const componentStack = [];
+    const divCardDepths = [];
+    let divDepth = 0;
+    for (const m of text.matchAll(/<\/?(?:Card|Panel|div)\b[^>]*>/gi)) {
+      const tag = m[0];
+      const lower = tag.toLowerCase();
+      if (lower.startsWith('</div')) {
+        divDepth = Math.max(0, divDepth - 1);
+        while (divCardDepths.length && divCardDepths[divCardDepths.length - 1] > divDepth) divCardDepths.pop();
+      } else if (lower.startsWith('</')) {
+        componentStack.pop();
+      } else if (lower.startsWith('<div')) {
+        if (tag.endsWith('/>')) continue;
+        divDepth += 1;
+        if (/\bclass(?:Name)?\s*=\s*(['"`])[^'"`]*\bcard\b[^'"`]*\1/i.test(tag)) {
+          if (divCardDepths.length > 0) out.push({ ...pos(m.index), message: msg });
+          divCardDepths.push(divDepth);
+        }
+      } else {
+        if (tag.endsWith('/>')) {
+          if (componentStack.length > 0) out.push({ ...pos(m.index), message: msg });
+        } else {
+          if (componentStack.length > 0) out.push({ ...pos(m.index), message: msg });
+          componentStack.push(lower.startsWith('<card') ? 'card' : 'panel');
+        }
+      }
+    }
+    return out;
+  },
+};
+
+const leftBorderCallout = {
+  id: 'left-border-callout',
+  severity: 'warn',
+  exts: STYLE,
+  summary: 'Repeated thick left-border accent callouts in a file (review signal).',
+  check({ text, pos, config }) {
+    const hits = [];
+    for (const m of text.matchAll(/(?<![\w-])border-(?:left|inline-start)(?:-width)?\s*:\s*([^;}\n]+)/gi)) {
+      const size = /(\d*\.?\d+)(px|rem)\b/i.exec(m[1]);
+      if (size && toPx(size[1], size[2]) >= 3) hits.push(m.index);
+    }
+    for (const m of text.matchAll(/(?<![A-Za-z0-9_-])(?:[a-z0-9-]+:)*border-[ls]-(?:([48])|\[(\d*\.?\d+)(px|rem)\])(?![\w-])/g)) {
+      if (m[1]) hits.push(m.index);
+      else if (m[2] && toPx(m[2], m[3]) >= 3) hits.push(m.index);
+    }
+    if (hits.length < config.calloutRepeat) return [];
+    hits.sort((a, b) => a - b);
+    return [{ ...pos(hits[0]), message: `${hits.length} left-border callout stripes in one file (threshold ${config.calloutRepeat}). Review whether continuous borders, spacing, or semantic indicators give cleaner structure.` }];
+  },
+};
+
+const badgeSpam = {
+  id: 'badge-spam',
+  severity: 'warn',
+  exts: [...MARKUP, 'kt'],
+  summary: 'Repeated badge or pill elements in a single file (review signal).',
+  check({ text, ext, pos, config }) {
+    const hits = [];
+    if (ext === 'kt') {
+      for (const m of text.matchAll(/\b(?:Badge|AssistChip|FilterChip|SuggestionChip|InputChip)\s*[({]/g)) hits.push(m.index);
+    } else {
+      for (const m of text.matchAll(/<(?:Badge|Chip|Tag|Pill)\b/g)) hits.push(m.index);
+      for (const attr of text.matchAll(/\bclass(?:Name)?\s*=\s*(['"`])([\s\S]*?)\1/g)) {
+        const bodyOffset = attr.index + attr[0].indexOf(attr[2]);
+        const tokens = [...attr[2].matchAll(/\S+/g)];
+        const pillTok = tokens.find((t) => /^(?:[a-z0-9-]+:)*(?:badge|pill|chip)$/.test(t[0]));
+        if (pillTok) {
+          hits.push(bodyOffset + pillTok.index);
+          continue;
+        }
+        const roundedFull = tokens.find((t) => /^(?:[a-z0-9-]+:)*rounded-full$/.test(t[0]));
+        const micro = tokens.some((t) => /^(?:[a-z0-9-]+:)*text-(?:xs|\[1[01]px\])$/.test(t[0]));
+        if (roundedFull && micro) hits.push(bodyOffset + roundedFull.index);
+      }
+    }
+    if (hits.length < config.badgeRepeat) return [];
+    hits.sort((a, b) => a - b);
+    return [{ ...pos(hits[0]), message: `${hits.length} badge/pill elements in one file (threshold ${config.badgeRepeat}). Confirm each badge carries active status or filtering rather than decorative pill noise.` }];
+  },
+};
+
+const unverifiedClaim = {
+  id: 'unverified-claim',
+  severity: 'warn',
+  exts: [...COPY, ...COMPOSE],
+  summary: 'Unverified social-proof metrics or vanity numbers (review signal).',
+  check({ text, pos }) {
+    const out = [];
+    const patterns = [
+      /\b(?:\d{1,3}(?:,\d{3})+|\d+[kKmM]\+)\s*\+?\s*(?:users|teams|developers|customers|companies|downloads|stars)\b/i,
+      /\b99\.9+%\s*(?:uptime|availability|accuracy|reliability)\b/i,
+      /\b4\.[89]\s*(?:\/\s*5|out of 5|★|stars?)\b/i,
+      /\btrusted\s+by\s+(?:thousands|millions|leading|top|\d[\d,]*\+?)\s+(?:of\s+)?(?:teams|companies|developers|users|brands)\b/i,
+    ];
+    let lineStart = 0;
+    for (const line of text.split('\n')) {
+      for (const re of patterns) {
+        const m = re.exec(line);
+        if (m) {
+          out.push({ ...pos(lineStart + m.index), message: `Social-proof or metric claim "${m[0].trim()}". Verify a real source and date for this figure, or remove placeholder metrics.` });
+          break;
+        }
+      }
+      lineStart += line.length + 1;
+    }
+    return out;
+  },
+};
+
+const microText = {
+  id: 'micro-text',
+  severity: 'warn',
+  exts: [...STYLE, 'kt'],
+  summary: 'Font size below readable minimum (review signal).',
+  check({ text, ext, pos, config, resolveCssVars }) {
+    const out = [];
+    const min = config.minFontPx;
+    const report = (idx, label) =>
+      out.push({ ...pos(idx), message: `Micro text size (${label}; review threshold ${min}px). Check readability, zoom behavior, and WCAG contrast.` });
+
+    if (ext === 'kt') {
+      for (const m of text.matchAll(/\b(\d+(?:\.\d+)?)\.sp\b/g)) {
+        const sp = parseFloat(m[1]);
+        if (sp > 0 && sp < min) report(m.index, `${m[1]}.sp`);
+      }
+      return out;
+    }
+    for (const m of text.matchAll(/(?<![\w-])font-size\s*:\s*([^;}\n]+)/gi)) {
+      const resolved = resolveCssVars(m[1]);
+      const val = /^\s*(\d*\.?\d+)(px|rem)\b/i.exec(resolved);
+      if (val) {
+        const px = toPx(val[1], val[2]);
+        if (px > 0 && px < min) report(m.index, `${val[1]}${val[2]}`);
+      }
+    }
+    for (const m of text.matchAll(/(?<![A-Za-z0-9_-])(?:[a-z0-9-]+:)*text-\[(\d*\.?\d+)(px|rem)\](?![\w-])/g)) {
+      const px = toPx(m[1], m[2]);
+      if (px > 0 && px < min) report(m.index, `${m[1]}${m[2]}`);
+    }
+    return out;
+  },
 };
 
 export function iconFamily(mod) {
@@ -488,7 +900,9 @@ export function iconImports(text) {
 export const RULES = [
   fontDefault, gradientPurpleBlue, emojiIcon, buzzwordCopy, loremIpsum,
   cardGrid3, shadowHeavy, radiusBlanket, spacingOffScale, centerAll,
-  motionDuration, pureBlackWhite, iconMix,
+  motionDuration, pureBlackWhite, iconMix, backdropBlur, gradientText,
+  decorativePulse, focusOutlineHidden, placeholderUi, coloredGlow,
+  nestedCards, leftBorderCallout, badgeSpam, unverifiedClaim, microText,
 ];
 
 export const RULE_IDS = RULES.map((r) => r.id);

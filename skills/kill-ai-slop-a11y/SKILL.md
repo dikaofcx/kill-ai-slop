@@ -11,8 +11,8 @@ Gunakan untuk review aksesibilitas visual dan interaksi. Perlakukan aksesibilita
 
 1. **Tetapkan standar dan cakupan.** Catat halaman, state, input, teknologi bantu bila diuji, serta target WCAG yang diminta. Jika tidak disebutkan, nyatakan bahwa pemeriksaan adalah spot-check, bukan sertifikasi.
 2. **Periksa konten dan semantik.** Judul, landmark, nama kontrol, label form, pesan error/status, alt text yang diperlukan, urutan DOM dan urutan baca.
-3. **Periksa keyboard/focus.** Navigasi tanpa mouse, urutan dan visibilitas fokus, operasi komponen, dialog, escape/return focus bila relevan.
-4. **Periksa tampilan.** Kontras teks dan komponen informatif, zoom/reflow, overflow, status yang tidak hanya dibedakan dengan warna, ukuran/jarak target, dan reduced motion.
+3. **Periksa keyboard/focus.** Navigasi tanpa mouse, urutan dan visibilitas fokus, operasi komponen, dialog, escape/return focus bila relevan. Pastikan penghapusan `outline: none` atau `focus:outline-none` selalu disertai indikator `:focus-visible` yang kontras.
+4. **Periksa tampilan.** Kontras teks dan komponen informatif (termasuk teks di atas gradien, `bg-clip-text`, dan surface `backdrop-blur`), zoom/reflow, overflow, status yang tidak hanya dibedakan dengan warna, ukuran/jarak target, dan reduced motion.
 5. **Perbaiki penyebabnya.** Ubah token atau komponen yang membuat masalah, bukan sekadar menambah outline/dekorasi satu kali. Pertahankan karakter brand selama tetap jelas.
 6. **Verifikasi ulang state terkait.** Catat alat, browser/viewport, nilai yang diukur, state, hasil, pengecualian yang diterapkan, dan pemeriksaan manual yang tersisa.
 

@@ -33,6 +33,12 @@ Pola berikut adalah pemicu audit, bukan bukti otomatis bahwa desain salah. Pilih
 | Semua bagian diratakan ke tengah | Pilih alignment berdasarkan arah baca dan jenis konten | Panjang teks, bahasa/aksara, dan urutan baca |
 | Spacing tanpa skala | Gunakan token proyek atau skala yang konsisten | Density, breakpoint, dan sistem yang sudah dipakai |
 | Dark mode hitam/putih murni | Uji tinted neutral bila lebih nyaman dan sesuai brand | Kontras untuk semua state, bukan hanya layar statis |
+| Glassmorphism / `backdrop-blur` di banyak panel | Pakai surface solid atau blur hanya untuk overlay melayang | Kontras teks di atas layer dinamis dan biaya GPU |
+| Teks gradien (`bg-clip-text`) atau badge berkedip dekoratif | Pakai warna teks solid ber-kontras dan indikator status nyata | Keterbacaan tiap stop gradien, makna status, dan `prefers-reduced-motion` |
+| `outline: none` tanpa pengganti fokus terlihat | Pertahankan atau ganti lewat `:focus-visible` yang kontras | Navigasi keyboard pada tombol, link, dan input |
+| Link mati (`href="#"`), aset placeholder, atau persona fiktif | Sambungkan rute/kontrol nyata dan aset produk terverifikasi | Alur tugas nyata sebelum rilis |
+| Shadow glow berwarna / kartu bersarang / stripe border kiri | Gunakan elevasi netral, divider, atau satu container terkelompok | Hierarki lapisan, kontras, dan keterbacaan |
+| Spam badge/pill, micro-text `< 11px`, atau klaim angka tanpa sumber | Sisakan badge untuk status aktif, naikkan ukuran baca, verifikasi data | Keterbacaan mobile, bobot visual, dan akurasi klaim |
 
 ## Alur wajib
 
@@ -74,7 +80,8 @@ Gradien, kartu, radius besar, font populer, atau animasi boleh dipakai bila puny
 
 ```md
 ## <area atau section>
-- <bukti yang terlihat> → <perubahan atau keputusan mempertahankan> — <dampak bagi pengguna>
+- slop  <lokasi>: <bukti yang terlihat> → <perubahan> — <dampak bagi pengguna>
+- keep  <lokasi>: <pola yang disengaja/bekerja> → dipertahankan — <alasan produk/konteks>
 
 Tokens yang berubah: <font, warna, spacing, radius, ikon, motion; tulis “tidak diubah” bila relevan>
 Verifikasi: <tes/viewport/state yang benar-benar diperiksa>
@@ -106,6 +113,13 @@ Gunakan daftar ini sebagai pemicu inspeksi, bukan aturan otomatis. Pola populer 
 | Hero tanpa bukti produk | Janji tidak didukung tampilan, demo, atau informasi nyata | Tampilkan bukti yang tersedia; jangan menciptakan screenshot atau angka |
 | Copy penuh buzzword | Kalimat tidak menjelaskan manfaat atau syarat | Ganti dengan tindakan/hasil nyata; hapus bila tidak menambah informasi |
 | Motion menghias semua interaksi | Animasi lambat, mengganggu, atau mengabaikan preferensi | Batasi keluarga gerak; jaga respons cepat dan hormati reduced motion |
+| `backdrop-blur` berulang di kartu dan section | Teks sulit dibaca di atas layer bergerak atau gambar | Gunakan surface solid dengan border; sisakan blur untuk overlay nyata |
+| Teks gradien (`bg-clip-text`) dan badge `animate-ping`/`pulse` | Kontras menurun di ujung gradien atau motion tanpa status nyata | Gunakan warna teks solid dan animasi hanya untuk status/loading nyata |
+| `outline: none` / `focus:outline-none` tanpa pengganti | Fokus keyboard hilang saat navigasi dengan Tab | Tambahkan `:focus-visible` dengan ring/outline ber-kontras |
+| Link mati (`href="#"`), placeholder media, atau persona dummy | Tautan/aset belum terhubung ke produk nyata | Ganti dengan rute, kontrol, dan konten terverifikasi |
+| Shadow glow berwarna atau `Card` di dalam `Card` | Elevasi neon atau kotak bersarang membuat hierarki berat | Pakai shadow netral rendah dan ratakan kartu dengan divider/spacing |
+| Garis aksen border kiri berulang dan spam badge/pill | Setiap blok diberi stripe warna atau pill dekoratif | Gunakan border utuh/spacing dan sisakan badge untuk status atau filter |
+| Micro-text `< 11px` atau klaim angka tanpa sumber (`10,000+`, `99.9%`) | Label terlalu kecil dibaca atau bukti sosial rekaan | Naikkan ke skala terbaca dan hapus atau verifikasi sumber angka |
 
 ## Checklist review
 
@@ -217,18 +231,18 @@ Sebelum edit, pastikan proyek saat ini bersih dari perubahan yang bukan bagian t
 
 ## 3. Buat diagnosis ringkas
 
-Pilih hingga 3–7 temuan utama. Untuk tiap temuan, tulis:
+Pilih hingga 3–7 temuan utama dan bedakan `slop` dari pola yang layak dipertahankan (`keep`). Untuk tiap temuan, tulis:
 
 - **Bukti:** elemen, lokasi, state, atau perilaku yang benar-benar diamati.
 - **Dampak:** apa yang jadi sulit, tidak terbaca, tidak konsisten, atau kurang jelas bagi pengguna.
 - **Keyakinan:** tinggi/sedang/rendah; tandai bila masih dugaan.
 - **Perbaikan terkecil yang layak:** apa yang perlu berubah dan apa yang tidak perlu disentuh.
 
-Jangan melabeli pola sebagai “AI slop” hanya karena populer. Jika tidak ada masalah nyata, jangan mengarang temuan agar laporan terlihat produktif.
+Jangan melabeli pola sebagai “AI slop” hanya karena populer. Sertakan butir `keep` bila pola populer atau efek seperti glass/gradien memang bekerja dengan alasan yang jelas. Jika tidak ada masalah nyata, jangan mengarang temuan agar laporan terlihat produktif.
 
 ## 4. Tetapkan arah dan sistem
 
-Tulis satu kalimat arah visual yang terkait dengan produk dan tugas pengguna. Pilih hanya token yang dibutuhkan: peran tipografi, warna semantik, grid, skala spacing, radius, border/elevasi, ikon, dan motion. Reuse sistem yang sudah ada jika masih layak. Catat alasan, sumber referensi yang benar-benar dilihat, dan trade-off.
+Tulis catatan arah visual 5 baris yang terkait dengan produk dan tugas pengguna: (1) karakter produk (hindari kata hampa seperti *modern/clean/sleek*), (2) satu warna aksen dan alasannya, (3) di mana permukaan melayang/glass dipakai dan di mana tetap solid, (4) pilihan tipografi, serta (5) detail khas utama. Pilih hanya token yang dibutuhkan: peran tipografi, warna semantik, grid, skala spacing, radius (konsentris bila bersarang), border/elevasi, ikon, dan motion. Reuse sistem yang sudah ada jika masih layak. Catat alasan, sumber referensi yang benar-benar dilihat, dan trade-off.
 
 ## 5. Implementasikan dengan batas jelas
 

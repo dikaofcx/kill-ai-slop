@@ -7,7 +7,6 @@ import { parseViewports } from './viewports.mjs';
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(directory, '../..');
 const require = createRequire(import.meta.url);
-const playwrightCli = require.resolve('@playwright/test/cli');
 const config = path.join(directory, 'playwright.config.mjs');
 const usage = `Usage: npm run test:browser:target -- <url> [options] [-- <playwright options>]
 
@@ -101,6 +100,14 @@ const viewportInput = options.viewports ?? process.env.EVAL_VIEWPORTS;
 try { parseViewports(viewportInput); } catch (error) { fail(error.message); }
 if (options.viewports) env.EVAL_VIEWPORTS = options.viewports;
 if (options.visualOnly) env.EVAL_SKIP_INTERACTIONS = '1';
+
+let playwrightCli;
+try {
+  playwrightCli = require.resolve('@playwright/test/cli');
+} catch {
+  console.error('Could not resolve @playwright/test/cli. Run npm ci before running browser tests.');
+  process.exit(1);
+}
 
 const result = spawnSync(process.execPath, [
   playwrightCli,

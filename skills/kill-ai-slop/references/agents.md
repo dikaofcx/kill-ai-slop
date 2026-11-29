@@ -20,18 +20,18 @@ Sebelum edit, pastikan proyek saat ini bersih dari perubahan yang bukan bagian t
 
 ## 3. Buat diagnosis ringkas
 
-Pilih hingga 3–7 temuan utama. Untuk tiap temuan, tulis:
+Pilih hingga 3–7 temuan utama dan bedakan `slop` dari pola yang layak dipertahankan (`keep`). Untuk tiap temuan, tulis:
 
 - **Bukti:** elemen, lokasi, state, atau perilaku yang benar-benar diamati.
 - **Dampak:** apa yang jadi sulit, tidak terbaca, tidak konsisten, atau kurang jelas bagi pengguna.
 - **Keyakinan:** tinggi/sedang/rendah; tandai bila masih dugaan.
 - **Perbaikan terkecil yang layak:** apa yang perlu berubah dan apa yang tidak perlu disentuh.
 
-Jangan melabeli pola sebagai “AI slop” hanya karena populer. Jika tidak ada masalah nyata, jangan mengarang temuan agar laporan terlihat produktif.
+Jangan melabeli pola sebagai “AI slop” hanya karena populer. Sertakan butir `keep` bila pola populer atau efek seperti glass/gradien memang bekerja dengan alasan yang jelas. Jika tidak ada masalah nyata, jangan mengarang temuan agar laporan terlihat produktif.
 
 ## 4. Tetapkan arah dan sistem
 
-Tulis satu kalimat arah visual yang terkait dengan produk dan tugas pengguna. Pilih hanya token yang dibutuhkan: peran tipografi, warna semantik, grid, skala spacing, radius, border/elevasi, ikon, dan motion. Reuse sistem yang sudah ada jika masih layak. Catat alasan, sumber referensi yang benar-benar dilihat, dan trade-off.
+Tulis catatan arah visual 5 baris yang terkait dengan produk dan tugas pengguna: (1) karakter produk (hindari kata hampa seperti *modern/clean/sleek*), (2) satu warna aksen dan alasannya, (3) di mana permukaan melayang/glass dipakai dan di mana tetap solid, (4) pilihan tipografi, serta (5) detail khas utama. Pilih hanya token yang dibutuhkan: peran tipografi, warna semantik, grid, skala spacing, radius (konsentris bila bersarang), border/elevasi, ikon, dan motion. Reuse sistem yang sudah ada jika masih layak. Catat alasan, sumber referensi yang benar-benar dilihat, dan trade-off.
 
 ## 5. Implementasikan dengan batas jelas
 

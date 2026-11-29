@@ -186,7 +186,7 @@ check('skill metadata, generated index, and evaluation cases are complete', () =
 });
 
 check('rule defaults are advisory and user config is valid', () => {
-  if (RULES.length !== 13 || new Set(RULES.map((rule) => rule.id)).size !== RULES.length) throw new Error('harus ada 13 rule dengan ID unik');
+  if (RULES.length !== 24 || new Set(RULES.map((rule) => rule.id)).size !== RULES.length) throw new Error('harus ada 24 rule dengan ID unik');
   if (RULES.some((rule) => rule.severity !== 'warn')) throw new Error('semua severity bawaan harus warning advisory');
   loadConfig(root);
 });

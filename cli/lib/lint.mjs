@@ -39,11 +39,11 @@ export function loadConfig(dir, explicitPath) {
   if (!Array.isArray(config.spacingScale) || !config.spacingScale.every((value) => Number.isFinite(value) && value >= 0)) {
     throw new Error(`${file}: "spacingScale" must be an array of finite non-negative numbers`);
   }
-  const numericBounds = [['shadowBlurMax', 0], ['radiusMinPx', 0], ['motionMinMs', 0], ['motionMaxMs', 0]];
+  const numericBounds = [['shadowBlurMax', 0], ['radiusMinPx', 0], ['minFontPx', 0], ['motionMinMs', 0], ['motionMaxMs', 0]];
   for (const [key, minimum] of numericBounds) {
     if (!Number.isFinite(config[key]) || config[key] < minimum) throw new Error(`${file}: "${key}" must be a finite number >= ${minimum}`);
   }
-  for (const key of ['radiusRepeat', 'centerRepeat']) {
+  for (const key of ['radiusRepeat', 'blurRepeat', 'calloutRepeat', 'badgeRepeat', 'centerRepeat']) {
     if (!Number.isInteger(config[key]) || config[key] < 1) throw new Error(`${file}: "${key}" must be a positive integer`);
   }
   if (config.motionMaxMs < config.motionMinMs) throw new Error(`${file}: "motionMaxMs" must be >= "motionMinMs"`);

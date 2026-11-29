@@ -1,4 +1,4 @@
-<!-- killslop-disable-file buzzword-copy lorem-ipsum -->
+<!-- killslop-disable-file buzzword-copy lorem-ipsum unverified-claim -->
 # Panduan Kill AI Slop
 
 Panduan ini mencakup penggunaan plugin, pemasangan skill, lint, konfigurasi, dan quality gates. Linter adalah pemeriksa pola teks, bukan penilaian desain.
@@ -23,14 +23,14 @@ Exit code: `0` berarti tidak ada threshold yang terlampaui; `1` berarti error ya
 
 ## Aturan lint
 
-Ke-13 rule bawaan berstatus **warning advisory**. Tidak ada rule heuristik yang otomatis menganggap keputusan desain sebagai salah. `--strict` atau severity eksplisit `"error"` pada konfigurasi dapat dipakai sebagai kebijakan proyek.
+Ke-24 rule bawaan berstatus **warning advisory**. Tidak ada rule heuristik yang otomatis menganggap keputusan desain sebagai salah. `--strict` atau severity eksplisit `"error"` pada konfigurasi dapat dipakai sebagai kebijakan proyek.
 
 | Rule | Sinyal yang dicari | Batas penting |
 |---|---|---|
 | `font-default` | Inter/Roboto sebagai font utama pada deklarasi CSS, fontFamily, Tailwind, Google Fonts, atau next/font | CSS variable global yang unik didukung di CSS/SCSS/LESS; font sebagai fallback diperbolehkan |
 | `gradient-purple-blue` | Gradien dengan stop ungu bersama biru/pink, termasuk beberapa bentuk Tailwind, warna OKLCH, dan CSS variable global yang unik | Heuristik teks; belum menilai konteks brand atau seluruh color syntax |
 | `emoji-icon` | Pictograph emoji di markup | Bendera dan simbol teks tertentu dikecualikan; bukan pemeriksaan makna ikon |
-| `buzzword-copy` | Frasa pemasaran yang dikenal dan beberapa filler umum | Phrase-based; copy baru tetap perlu review manusia |
+| `buzzword-copy` | Frasa pemasaran yang dikenal dan klise copy umum | Phrase-based; copy baru tetap perlu review manusia |
 | `lorem-ipsum` | Placeholder lorem ipsum umum | Tidak mendeteksi placeholder lain |
 | `card-grid-3` | Grid tiga kolom setara | Tidak menilai apakah kontennya memang setara |
 | `shadow-heavy` | Blur bayangan besar di CSS, JS, Tailwind, atau drop-shadow | Variabel dan shadow yang dikomposisi kompleks dapat terlewat |
@@ -40,8 +40,19 @@ Ke-13 rule bawaan berstatus **warning advisory**. Tidak ada rule heuristik yang 
 | `motion-duration` | Durasi transisi/animasi yang terlalu singkat atau panjang | Tidak membaca library animasi JavaScript atau menilai easing |
 | `pure-black-white` | Background hitam/putih murni dalam pola yang dikenal | Tidak memeriksa semua token atau state tema |
 | `icon-mix` | Import dari lebih dari satu keluarga ikon pada file yang dilint | Tidak menemukan ikon yang dimuat lewat font atau script eksternal |
+| `backdrop-blur` | Permukaan `backdrop-blur` / `backdrop-filter: blur(...)` berulang dalam satu file | CSS variable global yang unik didukung di CSS/SCSS/LESS; tidak menilai kontras layer di bawahnya secara visual |
+| `gradient-text` | `background-clip: text` yang dipasangkan dengan teks transparan di blok/atribut yang sama | Tidak mengukur kontras aktual di setiap stop gradien |
+| `decorative-pulse` | Animasi `animate-ping`, `animate-bounce`, atau `animate-pulse` di luar konteks skeleton/loading | Hanya mendeteksi pola nama/class umum; tidak mengetahui status live nyata |
+| `focus-outline-hidden` | `outline: none`/`0` atau `outline-none` tanpa pengganti fokus terlihat pada blok/atribut yang sama | Jika `:focus-visible` didefinisikan di blok terpisah, cek hasilnya secara langsung; tidak mengaudit urutan fokus penuh |
+| `placeholder-ui` | Link mati (`href="#"`, `href=""`, `javascript:void(0)`), URL gambar placeholder, atau persona/email dummy di markup | Hanya memindai ekstensi markup; tidak menilai rute SPA atau data dinamis |
+| `colored-glow` | Shadow atau drop-shadow berwarna non-netral di CSS, Tailwind, atau Compose `ambientColor`/`spotColor` | Shadow berwarna bisa disengaja untuk fokus atau status tertentu; hanya mengukur selisih kanal RGB statis |
+| `nested-cards` | `<Card>`/`<Panel>`/`.card` bersarang di markup atau `Card { ... Card` di Compose | Melacak kedalaman tag/kurung dalam satu file; komponen kustom lain tidak terdeteksi |
+| `left-border-callout` | Garis aksen `border-left` / `border-inline-start` / `border-l-4` tebal (`≥ 3px`) berulang dalam satu file | Batas default 2; callout tunggal atau border tipis tidak ditandai |
+| `badge-spam` | Pengulangan `Badge`, `Chip`, `Pill`, atau `AssistChip`/`FilterChip` dalam satu file | Batas default 4; tidak menilai apakah setiap chip dipakai sebagai filter aktif |
+| `unverified-claim` | Angka bukti sosial umum seperti `10,000+ users`, `99.9% uptime`, `4.9/5`, atau `Trusted by leading` | Tidak memverifikasi apakah angka memiliki sumber sah di halaman atau dokumen lain |
+| `micro-text` | Ukuran font di bawah ambang baca (default `11px` / `11.sp`) di CSS, Tailwind, atau Compose | Variabel/tema bertingkat atau skala dinamis di runtime tidak diukur |
 
-Ekstensi yang dipindai mencakup CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, dan text. Direktori dependency/build umum dilewati. File di atas 1 MB tidak dipindai. Symlink yang diberikan langsung sebagai target ditolak; symlink tidak diikuti ketika traversal.
+Ekstensi yang dipindai mencakup CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, text, serta Kotlin/Compose (`.kt`) dan Android XML (`.xml`) pada rule yang relevan. Direktori dependency/build umum dilewati. File di atas 1 MB tidak dipindai. Symlink yang diberikan langsung sebagai target ditolak; symlink tidak diikuti ketika traversal.
 
 Resolusi token hanya memakai deklarasi unik pada blok tingkat atas `:root`, `html`, atau `@theme`. Deklarasi scoped, kondisional, duplikat, siklik, atau dari file stylesheet lain dibiarkan tidak diketahui agar linter tidak menebak nilai yang aktif.
 
@@ -76,6 +87,10 @@ File `.killslop.json` dibaca dari direktori kerja. Alternatifnya berikan `--conf
   "shadowBlurMax": 30,
   "radiusMinPx": 16,
   "radiusRepeat": 3,
+  "blurRepeat": 3,
+  "calloutRepeat": 2,
+  "badgeRepeat": 4,
+  "minFontPx": 11,
   "centerRepeat": 4,
   "motionMinMs": 150,
   "motionMaxMs": 400
