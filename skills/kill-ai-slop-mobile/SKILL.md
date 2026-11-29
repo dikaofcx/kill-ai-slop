@@ -17,3 +17,7 @@ Gunakan saat breakpoint sempit, layar ponsel, atau alur sentuh menjadi fokus. Pe
 6. **Verifikasi reflow dan zoom.** Cek layout pada lebar yang relevan, teks yang diperbesar, fokus, orientasi bila produk mendukungnya, serta reduced motion.
 
 Jangan mengklaim “mobile responsive” hanya karena satu viewport berhasil dimuat. Laporkan ukuran, alur, state, dan masalah yang belum diperiksa.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
