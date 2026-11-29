@@ -39,6 +39,8 @@ npm run ci
 node cli/index.mjs list
 node cli/index.mjs lint src --format text
 node cli/index.mjs contrast "#0B0B0F" "#F7F6F3"
+node cli/index.mjs contrast --file palette.json --all-pairs --format json
+cat palette.json | node cli/index.mjs contrast --file - --purpose large --format csv
 ```
 
 Semua rule bawaan berstatus **warning advisory**. Kalau lint nemu sesuatu, cek konteksnya dulu—bukan kiamat, dan command tetap jalan. Mau menjadikannya quality gate? Pilih `--strict`, `--max-warnings N`, atau severity eksplisit di `.killslop.json`.
@@ -75,8 +77,8 @@ Installer ngecek konflik, nolak symlink di jalur target, dan nggak diam-diam nim
 
 - **Core:** [SKILL.md](SKILL.md), prosedur di [agents.md](agents.md), panduan pola di [skills.md](skills.md), dan prinsip visual di [soul.md](soul.md).
 - **Lima skill spesialis:** UI, copy, mobile, aksesibilitas, dan implementasi kode di [`skills/`](skills/).
-- **CLI:** lint, hook Claude Code, installer agent, daftar rule, dan pemeriksa kontras.
-- **Harness:** tes rule/CLI, fixture positif-negatif, repo checks, 22 skenario evaluasi manual, dan suite browser untuk screenshot responsif serta satu state interaksi.
+- **CLI:** lint, hook Claude Code, installer agent, daftar rule, dan batch pemeriksa kontras dengan output text/JSON/CSV, token palette, threshold pilihan, serta compositing alpha yang eksplisit.
+- **Harness:** tes rule/CLI, fixture positif-negatif, repo checks, 22 skenario evaluasi manual, dan suite browser untuk viewport pilihan, ukuran target, accessible name, fokus keyboard, reduced motion, dan state menu.
 - **Adapter:** Agents, Claude Code, Cline, Codex, Cursor, Kimi, Oh My Pi, dan Qoder.
 - **Referensi:** [sumber UI](skills/kill-ai-slop-ui/references/sources.md), [template token CSS](skills/kill-ai-slop-ui/references/tokens-template.css), logo, dan diagram.
 
@@ -97,7 +99,7 @@ Untuk aksesibilitas, target stabil yang dipakai adalah [WCAG 2.2](https://www.w3
 - **Kasus fungsi/tugas** memeriksa scope, state, keyboard, mobile, dan apakah perubahan mempertahankan hal yang harus tetap bekerja.
 - **Review manusia** menilai konteks visual, persepsi, dan pengalaman assistive technology yang tidak bisa diputuskan dari regex atau screenshot awal.
 
-`npm run check` memvalidasi struktur dan cakupan kategori di [evals/cases.json](evals/cases.json); ia **tidak** menjalankan model, axe, atau user test. Suite browser dapat dijalankan lewat `npm run test:browser`; ia menangkap screenshot pada 360/768/1440 px, memeriksa overflow horizontal, dan menguji satu pola menu. Baca [protokol evaluasi](evals/README.md) dan [panduan browser](evals/browser/README.md): screenshot perlu ditinjau manusia dan hasilnya bukan skor atau sertifikasi aksesibilitas. Pisahkan conformance/accessibility, task quality, performa, dan persepsi visual.
+`npm run check` memvalidasi struktur dan cakupan kategori di [evals/cases.json](evals/cases.json); ia **tidak** menjalankan model, axe, atau user test. Suite browser dapat dijalankan lewat `npm run test:browser`; defaultnya memeriksa 360/768/1440 px, sedangkan target-runner menerima `--viewports 320x800,390x844`. Fixture opt-in juga mengukur kandidat target di bawah 24 CSS px, nama kontrol, fokus setelah Tab, dan reduced motion. Bukti fixture ini bukan audit WCAG pada situs sembarang; screenshot perlu ditinjau manusia. Baca [protokol evaluasi](evals/README.md) dan [panduan browser](evals/browser/README.md), dan pisahkan conformance/accessibility, task quality, performa, serta persepsi visual.
 
 ## Hook dan plugin
 
@@ -148,3 +150,7 @@ node cli/index.mjs lint cli/test/fixtures/slop.html --format json
 CI menguji Ubuntu, Windows, dan macOS dengan Node 20.12 serta 22. Cek visual dan aksesibilitas tetap harus dilakukan di proyek target—linter nggak merender halaman, jadi jangan ngaku bisa menilai tampilan dari kode doang.
 
 Baca [GUIDE.md](GUIDE.md) untuk kontrak command, lalu [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), dan [ROADMAP.md](ROADMAP.md) untuk kontribusi dan rencana proyek.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

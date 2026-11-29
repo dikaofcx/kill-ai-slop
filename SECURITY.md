@@ -19,3 +19,7 @@ Jika kredensial terlanjur masuk ke commit, anggap kredensial itu terekspos: cabu
 ## Di luar cakupan
 
 False positive atau false negative pada heuristik lint bukan kerentanan keamanan. Laporkan sebagai issue biasa dengan contoh minimal dan konteks file; jangan menyertakan data rahasia.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

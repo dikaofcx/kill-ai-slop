@@ -17,3 +17,7 @@ Proyek ini untuk orang yang peduli pada kualitas kerja. Jaga diskusi tetap bergu
 ## Penegakan dan cakupan
 
 Maintainer dapat mengedit atau menghapus komentar, menutup issue, dan membatasi akun yang melanggar aturan ini. Untuk melapor, hubungi maintainer melalui kanal privat GitHub; jangan sertakan detail sensitif pada issue publik. Aturan ini berlaku untuk issue, pull request, dan diskusi repository.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

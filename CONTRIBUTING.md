@@ -33,3 +33,7 @@ git status --short
 ```
 
 Jelaskan hasil yang benar-benar diuji, batas yang belum diverifikasi, alasan perubahan, dan konteks produk yang mendasari keputusan. Jangan memasukkan token, kredensial, screenshot sensitif, atau data pengguna ke commit, fixture, issue, maupun dokumentasi.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
