@@ -11,3 +11,7 @@ Visual decisions should feel specific to the product because they have a reasonâ
 - Remove decoration only when evidence shows it distracts, obscures meaning, harms access, or adds no useful role.
 - Prefer specific evidence over taste claims. If meaning or impact is unclear, say so and request human review instead of making a confident visual verdict.
 - Protect brand, content, function, and accessibility. Explain major changes in terms of the user task.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

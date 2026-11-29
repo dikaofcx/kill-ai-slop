@@ -12,3 +12,5 @@ For UI, styling, or copy work, read the matching skill before starting:
 - Copy: skills/kill-ai-slop-copy/SKILL.md
 
 Prove the result with `killslop lint <paths>` and `killslop contrast <fg> <bg>` (from a clone: `node cli/index.mjs ...`). Do not claim a page is fixed without that output from this session. User instructions override these rules.
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

@@ -7,3 +7,7 @@ Ikuti urutan: kunci scope dan hal yang harus dipertahankan → catat bukti dan d
 Jangan mengarang fitur, metrik, testimonial, atau aset. Jangan menyebut visual QA atau tes lulus bila tidak benar-benar dilakukan. Gradien, kartu, radius, font populer, dan motion boleh bila punya alasan dan digunakan dengan sengaja.
 
 Baca skill utama `skills/kill-ai-slop/SKILL.md`; pilih skill spesialis dari `skills/index.json` hanya jika tugas membutuhkannya. Untuk alur lengkap, gunakan `agents.md` dan `skills.md`.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
