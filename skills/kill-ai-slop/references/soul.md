@@ -26,3 +26,7 @@ Jika produk memang milik Dika dan tidak ada brand guide atau palet yang harus di
 - Kontemporer tanpa bergantung pada satu tren.
 - Mudah dipindai tanpa menjadikan setiap konten sebagai kartu.
 - Menyenangkan jika sesuai produk, tetap jelas saat digunakan.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

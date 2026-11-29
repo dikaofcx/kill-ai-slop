@@ -70,3 +70,7 @@ Jangan tandai selesai bila:
 - ada klaim tanpa sumber atau tes diklaim padahal tidak dijalankan;
 - laporan tidak membedakan observasi dengan asumsi;
 - ada perubahan visual yang tidak dapat dihubungkan dengan temuan.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
