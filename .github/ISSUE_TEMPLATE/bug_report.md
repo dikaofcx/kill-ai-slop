@@ -16,3 +16,7 @@ labels: bug
 - Versi/commit:
 
 Jangan sertakan token, kredensial, data pelanggan, atau screenshot yang memuat informasi sensitif.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
