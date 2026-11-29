@@ -16,4 +16,4 @@
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

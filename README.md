@@ -2,6 +2,8 @@
 
 # Kill AI Slop
 
+![Version](https://img.shields.io/badge/version-0.1.2-blue)
+
 [Indonesia](README.md) · [English](README.en.md)
 
 [![CI](https://github.com/dikaofcx/kill-ai-slop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dikaofcx/kill-ai-slop/actions/workflows/ci.yml)
@@ -24,6 +26,14 @@ node cli/index.mjs init --agent claude --global
 Ganti `claude` dengan client yang kamu pakai. Hapus `--global` kalau pemasangannya cuma untuk repo ini. Cek hasil `--dry-run` dulu; lanjutkan hanya kalau folder targetnya benar.
 
 Kalau memang kepake, [kasih star di GitHub](https://github.com/dikaofcx/kill-ai-slop) biar orang lain lebih gampang nemuin. Ketemu false positive atau adapter rusak? [Buka issue](https://github.com/dikaofcx/kill-ai-slop/issues) dengan contoh singkat dan nama client-nya.
+
+Atau dukung proyek lewat Saweria: https://saweria.co/dikatech
+
+## Ikuti pembaruan
+
+- **RSS feed**: https://github.com/dikaofcx/kill-ai-slop/releases.atom  
+- **Twitter/X**: ikuti @dikaofcx  
+- **Newsletter**: daftar di https://dikaofcx.github.io/kill-ai-slop/newsletter (placeholder)
 
 ![Alur kerja Kill AI Slop: cek konteks, cari bukti, ubah seperlunya, tes, lalu review manusia](assets/quality-loop.png)
 
@@ -153,4 +163,4 @@ Baca [GUIDE.md](GUIDE.md) untuk kontrak command, lalu [CONTRIBUTING.md](CONTRIBU
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

@@ -315,7 +315,7 @@ const copy = {
     footerSecurity: 'Keamanan',
     footerDcode: 'Dcode — coding agent Rust lokal-first',
     footer404: 'Halaman 404',
-    footerRelease: 'Catatan perubahan v0.1.1'
+    footerRelease: 'Catatan perubahan v0.1.2'
   },
   en: {
     title: 'Kill AI Slop — Give coding agents a reason behind each UI choice',
@@ -633,7 +633,7 @@ const copy = {
     footerSecurity: 'Security',
     footerDcode: 'Dcode — local-first Rust coding agent',
     footer404: '404 page',
-    footerRelease: 'v0.1.1 release notes'
+    footerRelease: 'v0.1.2 release notes'
   }
 };
 

@@ -13,4 +13,4 @@ Then follow the `kill-ai-slop` skill: group the findings by section, choose desi
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

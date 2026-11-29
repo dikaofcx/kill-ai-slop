@@ -2,6 +2,8 @@
 
 # Kill AI Slop
 
+![Version](https://img.shields.io/badge/version-0.1.2-blue)
+
 [Indonesia](README.md) · [English](README.en.md)
 
 [![CI](https://github.com/dikaofcx/kill-ai-slop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dikaofcx/kill-ai-slop/actions/workflows/ci.yml)
@@ -152,4 +154,4 @@ Read [GUIDE.md](GUIDE.md) for command contracts, then [CONTRIBUTING.md](CONTRIBU
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

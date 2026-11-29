@@ -21,4 +21,4 @@ Jangan menilai kualitas kode dari jumlah baris atau mengklaim hasil visual tanpa
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

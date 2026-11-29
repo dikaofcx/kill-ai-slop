@@ -175,4 +175,4 @@ Edit empat sumber skill di root, lalu jalankan `npm run sync-skills`. Versi root
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

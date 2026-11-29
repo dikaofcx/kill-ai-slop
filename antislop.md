@@ -90,7 +90,7 @@ Belum diperiksa: <batas yang masih ada>
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
 
 ## Panduan praktis
 
@@ -170,7 +170,7 @@ Pilih aset yang lisensinya jelas dan sesuai produk. Sumber di atas adalah titik 
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
 
 ## Prinsip visual
 
@@ -205,7 +205,7 @@ Jika produk memang milik Dika dan tidak ada brand guide atau palet yang harus di
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
 
 ## Playbook agent
 
@@ -284,4 +284,4 @@ Jangan tandai selesai bila:
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

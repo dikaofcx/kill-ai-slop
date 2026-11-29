@@ -18,8 +18,8 @@ test('homepage language toggle updates page language, title, and pressed state',
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page).toHaveTitle(/Give coding agents a reason/);
   await expect(page.getByRole('button', { name: 'EN', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.footer-meta code').first()).toHaveText('0.1.1');
-  await expect(page.getByRole('link', { name: 'v0.1.1 release notes' })).toHaveAttribute('href', 'https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md');
+  await expect(page.locator('.footer-meta code').first()).toHaveText('0.1.2');
+  await expect(page.getByRole('link', { name: 'v0.1.2 release notes' })).toHaveAttribute('href', 'https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md');
 });
 
 test('install command controls and lint demo selector produce the selected examples', async ({ page }) => {

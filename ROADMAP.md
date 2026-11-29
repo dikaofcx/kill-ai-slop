@@ -9,11 +9,11 @@ Kandidat kerja, bukan janji. Prioritasnya mengikuti kebutuhan nyata dan temuan r
 - CLI untuk lint, pemasangan aman, audit, pemeriksa kontras, hook advisory, serta output GitHub Actions/SARIF.
 - Generator sumber, index skill, kasus evaluasi perilaku, smoke tests, dan CI lintas OS/Node.
 
-## Evidence toolkit — v0.1.1
+## Evidence toolkit — v0.1.2
 
 - Batch contrast palette dari file JSON atau stdin, token reference dan all-pairs, output text/JSON/CSV, threshold purpose/custom, serta compositing alpha yang dinyatakan eksplisit.
 - Browser harness dengan viewport pilihan dan fixture probes untuk target-size, accessible name, keyboard-visible focus, serta reduced motion. Hasil probe bukan audit WCAG atau penilaian situs target secara menyeluruh.
-- Sinkronisasi release docs dan metadata package/plugin ke `0.1.1`; repository update ini tidak menerbitkan paket, membuat public release, atau membuat tag.
+- Sinkronisasi release docs dan metadata package/plugin ke `0.1.2`; repository update ini tidak menerbitkan paket, membuat public release, atau membuat tag.
 
 ## Peningkatan terbaru
 
@@ -37,4 +37,4 @@ Kandidat kerja, bukan janji. Prioritasnya mengikuti kebutuhan nyata dan temuan r
 
 ---
 
-[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
