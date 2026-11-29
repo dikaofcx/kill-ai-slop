@@ -32,4 +32,8 @@ Jangan gabungkan semua dimensi menjadi satu “slop score” kecuali ada bobot d
 
 ## Pemeriksaan browser
 
-Suite Playwright opsional di [browser/README.md](browser/README.md) menangkap screenshot pada lebar 360, 768, dan 1440 CSS px, memeriksa overflow horizontal halaman, dan menguji satu pola menu keyboard/pointer pada fixture. Jalankan `npm run test:browser` setelah memasang browser Chromium. Suite ini tidak membandingkan screenshot terhadap baseline, tidak memindai seluruh aksesibilitas, dan tidak memberi skor kualitas; screenshot tetap perlu ditinjau manusia. Untuk proyek lain, arahkan `EVAL_BASE_URL` ke halaman lokal/staging yang memang dikuasai dan sesuaikan selector serta ekspektasi interaksi. Fixture CI hanya memverifikasi harness, bukan kualitas produk.
+Suite Playwright opsional di [browser/README.md](browser/README.md) menangkap screenshot pada default 360, 768, dan 1440 CSS px, memeriksa overflow horizontal, dan menguji interaksi menu keyboard/pointer. Runner menerima viewport kustom. Fixture yang opt-in menguji pengukuran target di bawah 24 CSS px, accessible name, fokus keyboard, serta reduced motion; probe ini hanya membuktikan logika harness pada fixture, bukan audit aksesibilitas situs target. Jalankan `npm run test:browser` setelah memasang Chromium. Suite ini tidak membandingkan screenshot terhadap baseline atau memberi skor kualitas; screenshot tetap perlu ditinjau manusia. Untuk proyek lain, arahkan `EVAL_BASE_URL` ke halaman lokal/staging yang memang dikuasai dan sesuaikan selector serta ekspektasi interaksi. Fixture CI hanya memverifikasi harness, bukan kualitas produk.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
