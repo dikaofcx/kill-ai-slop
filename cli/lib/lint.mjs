@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEFAULTS, RULES, RULE_IDS, SUPPORTED_EXTS, iconImports } from './rules.mjs';
+import { createCssVarResolver } from './css-vars.mjs';
 
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.svelte-kit', 'coverage', 'vendor', '.cache']);
 const MAX_BYTES = 1_000_000;
@@ -166,7 +167,8 @@ export function lintText(text, ext, config, file = '<input>') {
   const sup = suppressions(text);
   if (sup.file.all) return { findings: [], icons: [] };
   const pos = posFn(text);
-  const ctx = { text, ext, config, pos };
+  const resolveCssVars = ['css', 'scss', 'less'].includes(ext) ? createCssVarResolver(text) : (value) => value;
+  const ctx = { text, ext, config, pos, resolveCssVars };
   const findings = [];
   for (const rule of RULES) {
     const severity = config.rules[rule.id] ?? rule.severity;

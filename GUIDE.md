@@ -26,21 +26,23 @@ Ke-13 rule bawaan berstatus **warning advisory**. Tidak ada rule heuristik yang 
 
 | Rule | Sinyal yang dicari | Batas penting |
 |---|---|---|
-| `font-default` | Inter/Roboto sebagai font utama pada deklarasi CSS, fontFamily, Tailwind, Google Fonts, atau next/font | Tidak membaca CSS variable yang belum di-resolve; font sebagai fallback diperbolehkan |
-| `gradient-purple-blue` | Gradien dengan stop ungu bersama biru/pink, termasuk beberapa bentuk Tailwind dan warna OKLCH | Heuristik teks; belum menilai konteks brand atau seluruh color syntax |
+| `font-default` | Inter/Roboto sebagai font utama pada deklarasi CSS, fontFamily, Tailwind, Google Fonts, atau next/font | CSS variable global yang unik didukung di CSS/SCSS/LESS; font sebagai fallback diperbolehkan |
+| `gradient-purple-blue` | Gradien dengan stop ungu bersama biru/pink, termasuk beberapa bentuk Tailwind, warna OKLCH, dan CSS variable global yang unik | Heuristik teks; belum menilai konteks brand atau seluruh color syntax |
 | `emoji-icon` | Pictograph emoji di markup | Bendera dan simbol teks tertentu dikecualikan; bukan pemeriksaan makna ikon |
 | `buzzword-copy` | Frasa pemasaran yang dikenal dan beberapa filler umum | Phrase-based; copy baru tetap perlu review manusia |
 | `lorem-ipsum` | Placeholder lorem ipsum umum | Tidak mendeteksi placeholder lain |
 | `card-grid-3` | Grid tiga kolom setara | Tidak menilai apakah kontennya memang setara |
 | `shadow-heavy` | Blur bayangan besar di CSS, JS, Tailwind, atau drop-shadow | Variabel dan shadow yang dikomposisi kompleks dapat terlewat |
 | `radius-blanket` | Radius besar yang berulang dalam satu file | Tidak mengukur konsistensi antarfile atau alasan produk |
-| `spacing-off-scale` | Padding, margin, gap, dan Tailwind di luar skala proyek | `calc`, `clamp`, variable, `em`, dan konteks runtime tidak di-resolve |
+| `spacing-off-scale` | Padding, margin, gap, dan Tailwind di luar skala proyek | CSS variable global yang unik didukung di CSS/SCSS/LESS; `calc`, `clamp`, `em`, dan konteks runtime belum di-resolve |
 | `center-all` | Banyak teks yang di-center dalam satu file | Tidak mengetahui panjang teks atau konteks editorial |
 | `motion-duration` | Durasi transisi/animasi yang terlalu singkat atau panjang | Tidak membaca library animasi JavaScript atau menilai easing |
 | `pure-black-white` | Background hitam/putih murni dalam pola yang dikenal | Tidak memeriksa semua token atau state tema |
 | `icon-mix` | Import dari lebih dari satu keluarga ikon pada file yang dilint | Tidak menemukan ikon yang dimuat lewat font atau script eksternal |
 
 Ekstensi yang dipindai mencakup CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, dan text. Direktori dependency/build umum dilewati. File di atas 1 MB tidak dipindai. Symlink yang diberikan langsung sebagai target ditolak; symlink tidak diikuti ketika traversal.
+
+Resolusi token hanya memakai deklarasi unik pada blok tingkat atas `:root`, `html`, atau `@theme`. Deklarasi scoped, kondisional, duplikat, siklik, atau dari file stylesheet lain dibiarkan tidak diketahui agar linter tidak menebak nilai yang aktif.
 
 ## Output dan ambang
 

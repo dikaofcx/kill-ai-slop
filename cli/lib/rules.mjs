@@ -82,7 +82,7 @@ const fontDefault = {
   severity: 'warn',
   exts: STYLE,
   summary: 'Inter or Roboto as the primary typeface (review signal).',
-  check({ text, pos }) {
+  check({ text, pos, resolveCssVars }) {
     const out = [];
     const hit = (idx, name) =>
       out.push({ ...pos(idx), message: `${name} as the primary font. Review readability, brand fit, loading, and licensing; this pattern alone is not a defect.` });
@@ -90,7 +90,7 @@ const fontDefault = {
     const isDefault = (n) => /^(inter|roboto)$/i.test(n);
 
     for (const m of text.matchAll(/(?<![\w-])font-family\s*:\s*([^;}\n]+)/gi)) {
-      const n = first(m[1]);
+      const n = first(resolveCssVars(m[1]));
       if (isDefault(n)) hit(m.index, n);
     }
     for (const m of text.matchAll(/\bfontFamily\s*:\s*(['"`])([^'"`]+)\1/g)) {
@@ -119,7 +119,7 @@ const gradientPurpleBlue = {
   severity: 'warn',
   exts: STYLE,
   summary: 'Purple gradient with additional color (review signal).',
-  check({ text, pos }) {
+  check({ text, pos, resolveCssVars }) {
     const out = [];
     const msg = 'Purple gradient with additional color. Review contrast, brand role, and hierarchy; this pairing alone is not a defect.';
 
@@ -127,7 +127,7 @@ const gradientPurpleBlue = {
       const open = m.index + m[0].length - 1;
       const close = balanced(text, open);
       if (close === -1) continue;
-      const body = text.slice(open + 1, close);
+      const body = resolveCssVars(text.slice(open + 1, close));
       const cats = [];
       for (const t of body.match(/#[0-9a-fA-F]{3,8}\b|(?:oklch|rgba?|hsla?)\([^)]*\)|\b[a-zA-Z]+\b/g) ?? []) {
         if (/^[a-zA-Z]+$/.test(t) && !isKnownColorName(t)) continue;
@@ -343,7 +343,7 @@ const spacingOffScale = {
   severity: 'warn',
   exts: STYLE,
   summary: 'Spacing values outside the configured scale (review signal).',
-  check({ text, pos, config }) {
+  check({ text, pos, config, resolveCssVars }) {
     const scale = new Set(config.spacingScale);
     const bad = []; // { idx, label }
     const check = (idx, px, label) => {
@@ -351,7 +351,7 @@ const spacingOffScale = {
     };
 
     for (const m of text.matchAll(SPACING_PROP)) {
-      const rest = text.slice(m.index + m[0].length).split(/[;}\n]/)[0];
+      const rest = resolveCssVars(text.slice(m.index + m[0].length)).split(/[;}\n]/)[0];
       const value = stripColors(rest.replace(/(?:calc|clamp|min|max)\([^)]*\)/g, ' '));
       for (const t of value.matchAll(/(?<![\w.-])(-?\d*\.?\d+)(px|rem)\b/g)) {
         check(m.index, toPx(t[1], t[2]), `${t[1]}${t[2]}`);
@@ -362,7 +362,8 @@ const spacingOffScale = {
     for (const m of text.matchAll(TW)) {
       const raw = m[2];
       if (raw.startsWith('[')) {
-        const t = /^\[(\d*\.?\d+)(px|rem)\]$/.exec(raw);
+        const t = /^\[(\d*\.?\d+)(px|rem)\]$/.exec(raw)
+          ?? /^(\d*\.?\d+)(px|rem)$/.exec(resolveCssVars(raw.slice(1, -1).replace(/_/g, ' ')).trim());
         if (t) check(m.index, toPx(t[1], t[2]), m[0]);
       } else {
         check(m.index, parseFloat(raw) * 4, m[0]);
