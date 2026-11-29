@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { installSkills } from './lib/install.mjs';
 import { RULES, SUPPORTED_EXTS } from './lib/rules.mjs';
 import { lintFiles, lintText, loadConfig, readTextFile, summarize, toPosix, walk } from './lib/lint.mjs';
-import { contrastRatio, parseColor } from './lib/color.mjs';
+import { ContrastUsageError, runContrast } from './lib/contrast-command.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.basename(here) === 'cli' ? path.dirname(here) : here;
@@ -23,7 +23,8 @@ Usage:
   node cli/index.mjs hook                 Claude Code PostToolUse advisory
   node cli/index.mjs init --agent <name|all> [--global] [--force] [--dry-run]
   node cli/index.mjs rules                List heuristic rules
-  node cli/index.mjs contrast <fg> <bg>   WCAG contrast ratio
+  node cli/index.mjs contrast <fg> <bg> [--purpose normal|large|graphical]
+  node cli/index.mjs contrast --file <palette.json|-> [--all-pairs] [--format text|json|csv]
   node cli/index.mjs --version
 
 Agents for init: claude, codex, cursor, cline, qoder, opencode, gemini, antigravity
@@ -324,16 +325,15 @@ function cmdRules() {
   return 0;
 }
 
-function cmdContrast(argv) {
-  if (argv.length !== 2) throw new UsageError('usage: contrast <foreground> <background>');
-  const [foreground, background] = argv.map((color) => parseColor(color));
-  if (!foreground || !background) throw new UsageError('colors must be valid hex, rgb(), hsl() or a supported basic color name');
-  if (foreground.a !== 1 || background.a !== 1) throw new UsageError('translucent colors must be composited before calculating contrast');
-  const ratio = contrastRatio(foreground, background);
-  const shown = Math.floor(ratio * 100) / 100;
-  console.log(`${shown.toFixed(2)}:1  normal text AA (4.5) ${ratio >= 4.5 ? 'pass' : 'FAIL'}  large text AA (3) ${ratio >= 3 ? 'pass' : 'FAIL'}  AAA (7) ${ratio >= 7 ? 'pass' : 'FAIL'}`);
-  console.log('Contrast is only one check; inspect every relevant state and WCAG exception as applicable.');
-  return ratio >= 4.5 ? 0 : 1;
+async function cmdContrast(argv) {
+  try {
+    const result = await runContrast(argv);
+    console.log(result.output);
+    return result.code;
+  } catch (error) {
+    if (error instanceof ContrastUsageError) throw new UsageError(error.message);
+    throw error;
+  }
 }
 
 async function main(argv) {
