@@ -290,6 +290,7 @@ const copy = {
     faqThemeTitle: 'Apakah ada tema terang, Lighthouse, atau halaman 404?',
     faqThemeBody: 'Situs saat ini memakai palet gelap tanpa toggle tema. Belum ada hasil Lighthouse yang diterbitkan; halaman 404 terpisah disediakan sebagai rute GitHub Pages.',
     closingInstall: 'Coba dry-run',
+    closingDcode: 'Jelajahi Dcode',
     footerVersion: 'Versi metadata package',
     footerAuthor: 'Author di metadata',
     footerLimit: 'Tanggal pembaruan konten dan hasil benchmark belum dipublikasikan. Situs menggunakan palet gelap; toggle tema belum tersedia.',
@@ -299,6 +300,7 @@ const copy = {
     footerContributing: 'Kontribusi',
     footerCode: 'Code of Conduct',
     footerSecurity: 'Keamanan',
+    footerDcode: 'Dcode — coding agent Rust lokal-first',
     footer404: 'Halaman 404',
     footerRelease: 'Catatan perubahan v0.1.1'
   },
@@ -593,6 +595,7 @@ const copy = {
     faqThemeTitle: 'Are light mode, Lighthouse results, or a 404 page available?',
     faqThemeBody: 'The site currently uses a dark palette with no theme toggle. No Lighthouse result is published; a separate 404 page is provided for GitHub Pages.',
     closingInstall: 'Try a dry run',
+    closingDcode: 'Explore Dcode',
     footerVersion: 'Package metadata version',
     footerAuthor: 'Author in metadata',
     footerLimit: 'No content-update date or benchmark result is published. The site uses a dark palette; no theme toggle is available.',
@@ -602,6 +605,7 @@ const copy = {
     footerContributing: 'Contributing',
     footerCode: 'Code of Conduct',
     footerSecurity: 'Security',
+    footerDcode: 'Dcode — local-first Rust coding agent',
     footer404: '404 page',
     footerRelease: 'v0.1.1 release notes'
   }
