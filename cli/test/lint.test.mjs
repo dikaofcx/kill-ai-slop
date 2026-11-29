@@ -98,6 +98,39 @@ test('spacing-off-scale: CSS, rem and Tailwind', () => {
   assert.ok(!has('.a { border: 1px solid; width: 13px; top: 5px }', 'spacing-off-scale'));
 });
 
+test('global CSS variables resolve for font, gradient, and spacing without shifting locations', () => {
+  const text = `:root {
+  --font-body: "Inter", sans-serif;
+  --violet: #7c3aed;
+  --blue: #3b82f6;
+  --space-base: 13px;
+  --space-card: var(--space-base);
+}
+body { font-family: var(--font-body); }
+.hero { background: linear-gradient(90deg, var(--violet), var(--blue)); }
+.card { padding: var(--space-card); }
+`;
+  const findings = lintText(text, 'css', DEFAULTS).findings;
+  assert.deepEqual(findings.map((finding) => finding.rule).sort(), [
+    'font-default', 'gradient-purple-blue', 'spacing-off-scale',
+  ]);
+  const font = findings.find((finding) => finding.rule === 'font-default');
+  assert.equal(font.line, 8);
+  assert.equal(font.col, 8);
+});
+
+test('CSS variable resolution supports @theme and leaves scoped, conditional, duplicate, and cyclic values unresolved', () => {
+  assert.ok(has('@theme { --font-body: Roboto, sans-serif; }\nbody { font-family: var(--font-body); }', 'font-default'));
+  const ignored = [
+    '.card { --space: 13px; padding: var(--space); }',
+    '.card { padding: var(--missing-space, 13px); }',
+    '@media (min-width: 40rem) { :root { --space: 13px; } } .card { padding: var(--space); }',
+    ':root { --space: 13px; } .theme { --space: 8px; } .card { padding: var(--space); }',
+    ':root { --space-a: var(--space-b); --space-b: var(--space-a); } .card { padding: var(--space-a); }',
+  ];
+  for (const text of ignored) assert.ok(!has(text, 'spacing-off-scale'), text);
+});
+
 test('center-all counts repeats', () => {
   assert.ok(has('<i class="text-center"></i>'.repeat(4), 'center-all', 'html'));
   assert.ok(!has('<i class="text-center"></i>'.repeat(3), 'center-all', 'html'));
