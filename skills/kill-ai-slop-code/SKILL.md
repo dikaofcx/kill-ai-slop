@@ -18,3 +18,7 @@ Gunakan ketika tugas mencakup perubahan kode untuk mengatasi masalah UI yang tel
 7. **Lapor akurat.** Sebutkan file/area yang berubah, alasan, perintah tes dan statusnya, serta pemeriksaan manual yang belum dilakukan.
 
 Jangan menilai kualitas kode dari jumlah baris atau mengklaim hasil visual tanpa melihat hasil terender.
+
+---
+
+[Release notes (v0.1.1)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
