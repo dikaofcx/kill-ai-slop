@@ -8,7 +8,7 @@
     {
       "name": "kill-ai-slop",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Workflow UI inti dengan skill khusus untuk visual, copy, mobile, aksesibilitas, dan kode."
     }
   ]
