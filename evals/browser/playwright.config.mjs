@@ -9,7 +9,7 @@ const targetUrl = process.env.EVAL_BASE_URL;
 
 export default defineConfig({
   testDir: directory,
-  testMatch: '*.spec.mjs',
+  testMatch: process.env.EVAL_SITE_CHECKS === '1' ? 'site.spec.mjs' : '*.spec.mjs',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
