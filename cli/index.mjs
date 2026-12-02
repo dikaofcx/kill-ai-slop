@@ -9,7 +9,7 @@ const cliDir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.basename(cliDir) === 'cli' ? path.dirname(cliDir) : cliDir;
 const skillsRoot = path.join(root, 'skills');
 const [command, ...args] = process.argv.slice(2);
-const advancedCommands = new Set(['lint', 'hook', 'init', 'rules', 'contrast', '--version', '-v']);
+const advancedCommands = new Set(['lint', 'humanize', 'hook', 'init', 'rules', 'contrast', '--version', '-v']);
 class UsageError extends Error {}
 
 function parseArgs(tokens, valueOptions, booleanOptions = []) {
@@ -44,6 +44,8 @@ Perintah:
       Buat template audit berbasis bukti; file yang sudah ada tidak ditimpa.
   lint [paths...] [--format text|json|github|sarif] [--strict] [--max-warnings N] [--config file]
       Cari sinyal pola melalui heuristik teks; default hanya memberi peringatan.
+  humanize [paths...] | --text "<teks>" | --file <path|-> [--format text|json|markdown] [--lang auto|en|id] [--strict] [--max-findings N]
+      Audit copy & prosa (klise chatbot, kalimat pembuka hampa, klaim tanpa sumber, ritme kalimat) tanpa mengubah fakta.
   contrast <fg> <bg> [opsi] | contrast --file <json|-> [opsi]
       Periksa pasangan warna atau palette JSON; output text, JSON, atau CSV.
       Opsi: --all-pairs --purpose normal|large|graphical --min-ratio <angka>
@@ -58,6 +60,8 @@ Contoh:
   node cli/index.mjs list
   node cli/index.mjs install --target ./.agents/skills --dry-run
   node cli/index.mjs lint src --format github --max-warnings 10
+  node cli/index.mjs humanize README.md --format markdown
+  node cli/index.mjs humanize --text "In today's fast-paced world, delve into seamless synergy."
   node cli/index.mjs contrast --file palette.json --all-pairs --format json
   cat palette.json | node cli/index.mjs contrast --file - --purpose large
   node cli/index.mjs audit --title "Checkout" --surface "mobile web" --output ./checkout-audit.md

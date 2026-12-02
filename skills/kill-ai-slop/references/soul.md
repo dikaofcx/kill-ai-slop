@@ -14,6 +14,8 @@ Tujuan Kill AI Slop bukan membuat setiap antarmuka tampak unik. Tujuannya memast
 8. **Belajar dari referensi, bukan menyalin.** Ambil prinsip yang relevan, lalu terjemahkan ke konteks produk. Hindari meniru kombinasi layout, copy, aset, dan identitas.
 9. **Perubahan harus bisa dijelaskan.** Setiap perubahan utama punya dampak pengguna yang spesifik; jika tidak, jangan tambahkan.
 10. **Jujur pada verifikasi.** Bedakan hasil yang benar-benar diuji dari yang hanya terlihat masuk akal di kode.
+11. **Suara manusia yang spesifik.** Tulis dokumen, UI copy, dan changelog dengan kata kerja langsung serta ritme kalimat alami—hindari bahasa asisten AI, basa-basi pembuka, dan klaim tanpa bukti.
+12. **Semantik mendahului efek.** Gunakan kontrol HTML/Compose native (`<button>`, `<a>`, unit viewport dinamis `dvh`/`svh`) agar fungsi dan aksesibilitas bertahan tanpa skrip atau override rapuh.
 
 ## Default visual untuk produk Dika
 
@@ -29,4 +31,4 @@ Jika produk memang milik Dika dan tidak ada brand guide atau palet yang harus di
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

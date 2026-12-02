@@ -15,9 +15,16 @@ Kandidat kerja, bukan janji. Prioritasnya mengikuti kebutuhan nyata dan temuan r
 - Browser harness dengan viewport pilihan dan fixture probes untuk target-size, accessible name, keyboard-visible focus, serta reduced motion. Hasil probe bukan audit WCAG atau penilaian situs target secara menyeluruh.
 - Sinkronisasi release docs dan metadata package/plugin ke `0.1.2`; repository update ini tidak menerbitkan paket, membuat public release, atau membuat tag.
 
-## Peningkatan terbaru
+## Humanizer dan review perilaku — v0.2.0
 
-- Linter kini menyelesaikan custom properties yang unik pada blok tingkat atas `:root`, `html`, atau `@theme` untuk rule font, gradien, dan spacing di CSS/SCSS/LESS. Nilai scoped, kondisional, duplikat, siklik, atau lintas file tetap dibiarkan tidak diketahui.
+- Perintah `humanize` untuk meninjau prosa dan copy UI: klise chatbot, pembuka hampa, klaim tanpa sumber, CTA ambigu, urgensi palsu, serta ritme kalimat yang monoton. Output text/JSON/Markdown; input file, teks langsung, atau stdin.
+- Delapan rule advisory baru—`humanizer-cliche`, `generic-cta`, `dark-pattern-urgency`, `clickable-div`, `transition-all`, `viewport-height-lock`, `z-index-escalation`, dan `important-override`—beserta opsi config `zIndexMax` dan `importantRepeat`. Total rule menjadi 32.
+- Referensi pola humanizer di skill copy, 25 kasus regresi manual, dan sinkronisasi dokumentasi/situs/versi ke `0.2.0`. Humanizer hanya memberi sinyal review; tidak mengubah file otomatis dan bukan detektor asal-usul AI.
+- Repository update ini tidak menerbitkan paket, membuat public release, atau membuat tag.
+
+## Peningkatan sebelumnya
+
+- Linter menyelesaikan custom properties yang unik pada blok tingkat atas `:root`, `html`, atau `@theme` untuk rule font, gradien, dan spacing di CSS/SCSS/LESS. Nilai scoped, kondisional, duplikat, siklik, atau lintas file tetap dibiarkan tidak diketahui.
 
 ## Berikutnya, bila ada kebutuhan nyata
 
@@ -37,4 +44,4 @@ Kandidat kerja, bukan janji. Prioritasnya mengikuti kebutuhan nyata dan temuan r
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

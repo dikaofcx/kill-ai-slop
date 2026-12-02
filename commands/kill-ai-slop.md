@@ -7,10 +7,11 @@ Run the killslop linter on `$ARGUMENTS` (use `.` if empty):
 
 ```
 node "${CLAUDE_PLUGIN_ROOT}/cli/index.mjs" lint $ARGUMENTS
+node "${CLAUDE_PLUGIN_ROOT}/cli/index.mjs" humanize $ARGUMENTS
 ```
 
-Then follow the `kill-ai-slop` skill: group the findings by section, choose design tokens once, fix each finding without changing content structure, re-run the linter until errors are gone, and report each change with a one-line reason.
+Then follow the `kill-ai-slop` skill: group the findings by section, choose design tokens once, fix each finding without changing content structure or inventing claims, re-run the linter and humanizer until resolved, and report each change with a one-line reason.
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

@@ -33,7 +33,7 @@ Setiap layar perlu menangani state nyata, bukan hanya happy path:
 
 - **Loading:** skeleton sesuai bentuk konten (shimmer halus atau statis saat reduced motion), hindari tembok spinner bergetar.
 - **Empty:** satu kalimat jelas dan satu aksi selanjutnya; tanpa maskot rekaan.
-<!-- killslop-disable-next-line buzzword-copy -- contoh frasa error yang dihindari -->
+<!-- killslop-disable-next-line buzzword-copy rhetorical-formula -- contoh frasa error yang dihindari -->
 - **Error & offline:** jelaskan apa yang terjadi, apa yang bisa dicoba, dan sediakan aksi pemulihan tanpa nada menyalahkan atau candaan ("Oops!").
 - **Skala font 200% & teks panjang:** pastikan teks tidak terpotong atau bertumpuk saat ukuran font sistem digandakan.
 

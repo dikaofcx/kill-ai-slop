@@ -1,7 +1,7 @@
 {
   "name": "kill-ai-slop",
   "displayName": "Kill AI Slop",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Kumpulan skill audit dan implementasi UI berbasis bukti dengan harness verifikasi.",
   "author": {
     "name": "dikaofcx"
@@ -11,6 +11,7 @@
   "keywords": [
     "ai-slop",
     "design-lint",
+    "humanizer",
     "agent-skills",
     "ui",
     "copywriting",

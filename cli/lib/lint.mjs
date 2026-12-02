@@ -3,7 +3,7 @@ import path from 'node:path';
 import { DEFAULTS, RULES, RULE_IDS, SUPPORTED_EXTS, iconImports } from './rules.mjs';
 import { createCssVarResolver } from './css-vars.mjs';
 
-const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.svelte-kit', 'coverage', 'vendor', '.cache']);
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', '.svelte-kit', 'coverage', 'vendor', '.cache', 'test-results', 'playwright-report']);
 const MAX_BYTES = 1_000_000;
 const MAX_CONFIG_BYTES = 65_536;
 const SEVERITIES = new Set(['off', 'warn', 'error']);
@@ -39,11 +39,11 @@ export function loadConfig(dir, explicitPath) {
   if (!Array.isArray(config.spacingScale) || !config.spacingScale.every((value) => Number.isFinite(value) && value >= 0)) {
     throw new Error(`${file}: "spacingScale" must be an array of finite non-negative numbers`);
   }
-  const numericBounds = [['shadowBlurMax', 0], ['radiusMinPx', 0], ['minFontPx', 0], ['motionMinMs', 0], ['motionMaxMs', 0]];
+  const numericBounds = [['shadowBlurMax', 0], ['radiusMinPx', 0], ['minFontPx', 0], ['motionMinMs', 0], ['motionMaxMs', 0], ['zIndexMax', 1]];
   for (const [key, minimum] of numericBounds) {
     if (!Number.isFinite(config[key]) || config[key] < minimum) throw new Error(`${file}: "${key}" must be a finite number >= ${minimum}`);
   }
-  for (const key of ['radiusRepeat', 'blurRepeat', 'calloutRepeat', 'badgeRepeat', 'centerRepeat']) {
+  for (const key of ['radiusRepeat', 'blurRepeat', 'calloutRepeat', 'badgeRepeat', 'centerRepeat', 'importantRepeat']) {
     if (!Number.isInteger(config[key]) || config[key] < 1) throw new Error(`${file}: "${key}" must be a positive integer`);
   }
   if (config.motionMaxMs < config.motionMinMs) throw new Error(`${file}: "motionMaxMs" must be >= "motionMinMs"`);
@@ -125,9 +125,10 @@ export function readTextFile(abs) {
   }
 }
 
-function suppressions(text) {
+export function suppressions(text, extraIds = []) {
   const file = { all: false, ids: new Set() };
   const byLine = new Map(); // line -> { all, ids }
+  const knownIds = new Set([...RULE_IDS, ...extraIds]);
   const add = (line, ids) => {
     const cur = byLine.get(line) ?? { all: false, ids: new Set() };
     if (ids.length) ids.forEach((i) => cur.ids.add(i)); else cur.all = true;
@@ -137,20 +138,20 @@ function suppressions(text) {
     const m = /killslop-disable-(file|next-line|line)\b/.exec(line);
     if (!m) return;
     const tail = line.slice(m.index + m[0].length).split(/-->|\*\//)[0];
-    const ids = (tail.match(/[a-z][a-z0-9]*(?:-[a-z0-9]+)*/g) ?? []).filter((t) => RULE_IDS.includes(t));
+    const ids = (tail.match(/[a-z][a-z0-9]*(?:-[a-z0-9]+)*/g) ?? []).filter((t) => knownIds.has(t));
     if (m[1] === 'file') { if (ids.length) ids.forEach((x) => file.ids.add(x)); else file.all = true; }
     else add(m[1] === 'line' ? i + 1 : i + 2, ids);
   });
   return { file, byLine };
 }
 
-const isSuppressed = (sup, rule, line) => {
+export const isSuppressed = (sup, rule, line) => {
   if (sup.file.all || sup.file.ids.has(rule)) return true;
   const l = sup.byLine.get(line);
   return Boolean(l && (l.all || l.ids.has(rule)));
 };
 
-function posFn(text) {
+export function posFn(text) {
   const starts = [0];
   for (let i = 0; i < text.length; i++) if (text[i] === '\n') starts.push(i + 1);
   return (idx) => {

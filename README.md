@@ -2,7 +2,7 @@
 
 # Kill AI Slop
 
-![Version](https://img.shields.io/badge/version-0.1.2-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 
 [Indonesia](README.md) · [English](README.en.md)
 
@@ -48,6 +48,7 @@ npm ci
 npm run ci
 node cli/index.mjs list
 node cli/index.mjs lint src --format text
+node cli/index.mjs humanize README.md --format markdown
 node cli/index.mjs contrast "#0B0B0F" "#F7F6F3"
 node cli/index.mjs contrast --file palette.json --all-pairs --format json
 cat palette.json | node cli/index.mjs contrast --file - --purpose large --format csv
@@ -61,6 +62,19 @@ node cli/index.mjs lint src --strict
 ```
 
 Output JSON, anotasi GitHub Actions, SARIF untuk code-scanning, suppression, konfigurasi, dan batas heuristik dibahas di [GUIDE.md](GUIDE.md).
+
+## Humanizer copy dan prosa
+
+`humanize` menandai framing chatbot, pembuka hampa, klaim tanpa sumber, CTA ambigu, urgensi palsu, dan ritme kalimat yang monoton. Ia juga melaporkan starter kalimat berulang dan panjang kalimat yang terlalu seragam. Hasilnya bahan review, bukan detektor AI, skor kualitas, atau penulisan ulang otomatis.
+
+```sh
+node cli/index.mjs humanize README.md
+node cli/index.mjs humanize docs/ --format markdown
+node cli/index.mjs humanize --text "In today's fast-paced world, delve into seamless synergy."
+cat draft.md | node cli/index.mjs humanize --file - --lang id
+```
+
+Jangan mengganti klaim yang tidak bersumber dengan angka atau testimoni rekaan. Hapus, tandai, atau cari bukti nyata sebelum menerbitkan. Kategori, ritme, suppression, dan batas lengkapnya ada di [GUIDE.md](GUIDE.md#humanizer-copy-dan-prosa).
 
 ## Pasang skill
 
@@ -87,8 +101,8 @@ Installer ngecek konflik, nolak symlink di jalur target, dan nggak diam-diam nim
 
 - **Core:** [SKILL.md](SKILL.md), prosedur di [agents.md](agents.md), panduan pola di [skills.md](skills.md), dan prinsip visual di [soul.md](soul.md).
 - **Lima skill spesialis:** UI, copy, mobile, aksesibilitas, dan implementasi kode di [`skills/`](skills/).
-- **CLI:** lint, hook Claude Code, installer agent, daftar rule, dan batch pemeriksa kontras dengan output text/JSON/CSV, token palette, threshold pilihan, serta compositing alpha yang eksplisit.
-- **Harness:** tes rule/CLI, fixture positif-negatif, repo checks, 22 skenario evaluasi manual, dan suite browser untuk viewport pilihan, ukuran target, accessible name, fokus keyboard, reduced motion, dan state menu.
+- **CLI:** lint, humanizer copy, hook Claude Code, installer agent, daftar rule, dan batch pemeriksa kontras dengan output text/JSON/CSV, token palette, threshold pilihan, serta compositing alpha yang eksplisit.
+- **Harness:** tes rule/CLI, fixture positif-negatif, repo checks, 25 skenario evaluasi manual, dan suite browser untuk viewport pilihan, ukuran target, accessible name, fokus keyboard, reduced motion, dan state menu.
 - **Adapter:** Agents, Claude Code, Cline, Codex, Cursor, Kimi, Oh My Pi, dan Qoder.
 - **Referensi:** [sumber UI](skills/kill-ai-slop-ui/references/sources.md), [template token CSS](skills/kill-ai-slop-ui/references/tokens-template.css), logo, dan diagram.
 
@@ -163,4 +177,4 @@ Baca [GUIDE.md](GUIDE.md) untuk kontrak command, lalu [CONTRIBUTING.md](CONTRIBU
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

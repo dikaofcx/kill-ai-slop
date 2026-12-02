@@ -20,7 +20,7 @@ Gunakan bersama core `kill-ai-slop` saat pekerjaan utamanya menyangkut keputusan
 
 - Satu fokus utama per area; elemen pendukung tidak bersaing.
 - Pilih alignment, kepadatan, dan bentuk berdasarkan konten serta tindakan, bukan kebiasaan template.
-- Warna, shadow, radius, gradient, ilustrasi, dan animasi tidak dilarang. Setiap pilihan harus punya peran yang dapat dijelaskan.
+- Warna, shadow, radius, gradient, ilustrasi, dan animasi tidak dilarang. Setiap pilihan harus punya peran yang dapat dijelaskan (hindari border gradien, glow neon, dan badge urgensi palsu yang tidak mewakili status nyata).
 - Gunakan bukti produk yang tersedia; jangan menciptakan metrik, testimoni, screenshot, atau fitur.
 - Jangan menambah library UI/font/icon jika sistem yang ada dapat menyelesaikan masalah dengan baik.
 
@@ -48,4 +48,4 @@ Laporkan arah, keputusan token yang berubah, area yang disentuh, bagian yang dip
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

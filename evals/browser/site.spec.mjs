@@ -18,8 +18,10 @@ test('homepage language toggle updates page language, title, and pressed state',
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page).toHaveTitle(/Give coding agents a reason/);
   await expect(page.getByRole('button', { name: 'EN', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.footer-meta code').first()).toHaveText('0.1.2');
-  await expect(page.getByRole('link', { name: 'v0.1.2 release notes' })).toHaveAttribute('href', 'https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md');
+  await expect(page.locator('.footer-meta code').first()).toHaveText('0.2.0');
+  await expect(page.getByRole('link', { name: 'v0.2.0 release notes' })).toHaveAttribute('href', 'https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md');
+  await expect(page.locator('#cli')).toContainText('humanize');
+  await expect(page.locator('.rule-grid li')).toHaveCount(32);
 });
 
 test('install command controls and lint demo selector produce the selected examples', async ({ page }) => {
@@ -66,7 +68,7 @@ test('homepage and 404 page fit narrow viewports and expose release navigation',
     const missing = await page.goto(notFoundPath, { waitUntil: 'domcontentloaded' });
     expect(missing?.ok(), `404 route failed at ${width}px`).toBeTruthy();
     await expect(page.getByRole('heading', { name: '404' })).toBeVisible();
-    await expect(page.getByRole('link', { name: /v0\.1\.1 release notes/i })).toHaveAttribute('href', 'https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md');
+    await expect(page.getByRole('link', { name: /v0\.2\.0 release notes/i })).toHaveAttribute('href', 'https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md');
     const notFoundWidths = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - document.documentElement.clientWidth);
     expect(notFoundWidths, `404 page overflows by ${notFoundWidths}px at ${width}px`).toBeLessThanOrEqual(1);
   }

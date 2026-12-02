@@ -24,6 +24,10 @@ Gunakan daftar ini sebagai pemicu inspeksi, bukan aturan otomatis. Pola populer 
 | Shadow glow berwarna atau `Card` di dalam `Card` | Elevasi neon atau kotak bersarang membuat hierarki berat | Pakai shadow netral rendah dan ratakan kartu dengan divider/spacing |
 | Garis aksen border kiri berulang dan spam badge/pill | Setiap blok diberi stripe warna atau pill dekoratif | Gunakan border utuh/spacing dan sisakan badge untuk status atau filter |
 | Micro-text `< 11px` atau klaim angka tanpa sumber (`10,000+`, `99.9%`) | Label terlalu kecil dibaca atau bukti sosial rekaan | Naikkan ke skala terbaca dan hapus atau verifikasi sumber angka |
+| Prosa asisten/essay AI, `—` bertumpuk, dan panjang kalimat monoton | Kalimat terasa generik, berputar-putar, dan menyembunyikan informasi | Potong basa-basi, pakai verba konkret, dan variasi panjang kalimat lewat `humanize` |
+| Tautan/tombol generik (`Learn more`, `Submit`) atau `<div onClick>` | Aksi tidak jelas bagi pembaca cepat maupun navigasi keyboard/screen reader | Tulis `[Kata kerja] + [Objek]` dan pakai `<button>` atau `<a>` semantik <!-- killslop-disable-line vague-cta -- contoh label generik --> |
+| `transition: all`, kunci `100vh`, `z-index` melambung, `!important` berulang | Layout mobile terpotong toolbar/IME atau CSS sulit dirawat | Ganti ke `100dvh`/`100svh`, properti transisi spesifik, dan token lapis |
+| Scarcity / countdown palsu atau penolakan bernada menyalahkan | Menciptakan tekanan artifisial tanpa batas kuota atau jadwal nyata | Tampilkan batas hanya jika live dan pakai tombol batal netral |
 
 ## Checklist review
 
@@ -34,9 +38,9 @@ Gunakan daftar ini sebagai pemicu inspeksi, bukan aturan otomatis. Pola populer 
 5. **Aset:** gambar, ikon, dan ilustrasi berasal dari produk atau sumber yang jelas; bukan pengganti bukti nyata.
 6. **Aksesibilitas:** periksa kontras, fokus keyboard, label, urutan baca, target kontrol, zoom, dan reduced motion.
 7. **Responsif:** cek layar sempit dan lebar yang relevan; jangan sekadar mengecilkan desktop.
-8. **Konsistensi:** aturan komponen berlaku pada state normal, hover/focus, error, kosong, dan loading yang ada.
-9. **Pengurangan:** hapus dekorasi hanya bila tidak membantu fungsi, orientasi, atau identitas.
-10. **Verifikasi:** catat viewport, state, dan pemeriksaan yang benar-benar dilakukan.
+8. **Konsistensi & suara manusia:** aturan komponen berlaku pada semua state interaksi, dan tulisan produk bebas dari nada chatbot, pengisi hampa, serta kalimat bermetrik rekaan.
+9. **Pengurangan:** hapus dekorasi dan basa-basi prose bila tidak membantu fungsi, orientasi, atau identitas.
+10. **Verifikasi:** catat viewport, state, command (`lint`, `humanize`, `contrast`), dan pemeriksaan yang benar-benar dilakukan.
 
 ### Acuan aksesibilitas
 
@@ -74,4 +78,4 @@ Pilih aset yang lisensinya jelas dan sesuai produk. Sumber di atas adalah titik 
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

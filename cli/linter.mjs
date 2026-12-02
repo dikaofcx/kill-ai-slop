@@ -8,6 +8,7 @@ import { installSkills } from './lib/install.mjs';
 import { RULES, SUPPORTED_EXTS } from './lib/rules.mjs';
 import { lintFiles, lintText, loadConfig, readTextFile, summarize, toPosix, walk } from './lib/lint.mjs';
 import { ContrastUsageError, runContrast } from './lib/contrast-command.mjs';
+import { HumanizeUsageError, runHumanize } from './lib/humanize.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.basename(here) === 'cli' ? path.dirname(here) : here;
@@ -20,6 +21,9 @@ const HELP = `Kill AI Slop linter ${pkg.version}
 Usage:
   node cli/index.mjs lint [paths...] [--format text|json|github|sarif] [--strict]
                            [--max-warnings N] [--config file]
+  node cli/index.mjs humanize [paths...] [--text "..."] [--file <path|->]
+                              [--format text|json|markdown] [--lang auto|en|id]
+                              [--strict] [--max-findings N] [--config file]
   node cli/index.mjs hook                 Claude Code PostToolUse advisory
   node cli/index.mjs init --agent <name|all> [--global] [--force] [--dry-run]
   node cli/index.mjs rules                List heuristic rules
@@ -336,10 +340,22 @@ async function cmdContrast(argv) {
   }
 }
 
+async function cmdHumanize(argv) {
+  try {
+    const result = await runHumanize(argv);
+    console.log(result.output);
+    return result.code;
+  } catch (error) {
+    if (error instanceof HumanizeUsageError) throw new UsageError(error.message);
+    throw error;
+  }
+}
+
 async function main(argv) {
   const [command, ...rest] = argv;
   switch (command) {
     case 'lint': return cmdLint(rest);
+    case 'humanize': return cmdHumanize(rest);
     case 'hook': return cmdHook();
     case 'init': return cmdInit(rest);
     case 'rules': return cmdRules();

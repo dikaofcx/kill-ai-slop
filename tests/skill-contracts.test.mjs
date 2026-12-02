@@ -26,6 +26,8 @@ const skillContracts = [
       ['contrast values are not rounded into a pass', /nilai jangan dibulatkan untuk menyatakan lolos/i],
       ['target-size minimum and exceptions remain explicit', /24×24 CSS px[\s\S]{0,100}pengecualian/i],
       ['contrast tools are calculators, not auditors', /kalkulator, bukan auditor otomatis/i],
+      ['semantic controls remain required', /<button>`\/`<a>` semantik bukan `<div onClick>`/i],
+      ['descriptive labels remain required', /hindari tautan\/tombol generik seperti `"Click here"` atau `"Learn more"`/i],
     ],
   },
   {
@@ -45,6 +47,8 @@ const skillContracts = [
       ['commercial and consent meaning is protected', /jangan mengubah harga, syarat, janji produk, status, consent, atau pesan risiko tanpa sumber dan izin yang sesuai/i],
       ['headline length remains optional guidance', /headline sekitar 6–10 kata dapat menjadi titik awal, bukan batas karakter universal/i],
       ['numbers are not forced without evidence', /jangan memaksa angka bila tidak ada data/i],
+      ['humanizer patterns stay linked to the copy workflow', /\[panduan pola humanizer\]\(references\/humanizer-patterns\.md\)/i],
+      ['humanizer edits never invent facts', /jangan mengarang angka, tenggat, atau testimonial/i],
     ],
   },
   {
@@ -53,6 +57,7 @@ const skillContracts = [
       ['missing viewport configuration requires narrow and wide samples', /jika tidak tersedia, pilih ukuran sempit dan ukuran lebar yang mewakili; laporkan nilainya/i],
       ['one viewport cannot establish responsiveness', /jangan mengklaim [“"]?mobile responsive[”"]? hanya karena satu viewport/i],
       ['target-size minimum and exceptions remain explicit', /24×24 CSS px dengan pengecualian yang berlaku/i],
+      ['dynamic viewport units are required for full-height layouts', /`min-height: 100dvh` atau `100svh`/i],
       ['report states and checks that remain untested', /laporkan ukuran, alur, state, dan masalah yang belum diperiksa/i],
     ],
   },

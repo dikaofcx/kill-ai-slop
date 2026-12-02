@@ -1,7 +1,7 @@
 {
   "name": "kill-ai-slop",
-  "version": "0.1.2",
-  "description": "Skill audit dan implementasi UI berbasis bukti dengan harness verifikasi.",
+  "version": "0.2.0",
+  "description": "Skill audit UI dan humanizer copy berbasis bukti dengan harness verifikasi.",
   "author": {
     "name": "dikaofcx"
   },
@@ -11,6 +11,7 @@
   "keywords": [
     "ai-slop",
     "design-lint",
+    "humanizer",
     "agent-skills",
     "ui",
     "copywriting",
@@ -20,8 +21,8 @@
   "rules": "./rules/",
   "interface": {
     "displayName": "Kill AI Slop",
-    "shortDescription": "Skill UI berbasis bukti.",
-    "longDescription": "Workflow inti dan skill khusus untuk arah visual, copy, mobile, aksesibilitas, dan kode. Perubahan visual memerlukan bukti, implementasi terbatas, dan verifikasi yang jujur.",
+    "shortDescription": "Skill UI dan humanizer copy berbasis bukti.",
+    "longDescription": "Workflow inti dan skill khusus untuk arah visual, copy, mobile, aksesibilitas, serta kode, plus perintah humanize untuk klise prosa dan klaim tanpa sumber. Perubahan visual memerlukan bukti, implementasi terbatas, dan verifikasi yang jujur.",
     "developerName": "dikaofcx",
     "category": "Productivity",
     "brandColor": "#2563EB",

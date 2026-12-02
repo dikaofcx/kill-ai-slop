@@ -1561,8 +1561,7 @@
 
   .rule-grid {
     display: grid;
-    /* killslop-disable-next-line card-grid-3 -- 24 rules form an even 8x3 hairline matrix on desktop */
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
     margin-top: var(--space-4);
     border: 1px solid #38414b;

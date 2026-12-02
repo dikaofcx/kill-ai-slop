@@ -2,7 +2,7 @@
 
 # Kill AI Slop
 
-![Version](https://img.shields.io/badge/version-0.1.2-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 
 [Indonesia](README.md) · [English](README.en.md)
 
@@ -39,6 +39,7 @@ npm ci
 npm run ci
 node cli/index.mjs list
 node cli/index.mjs lint src --format text
+node cli/index.mjs humanize README.en.md --format markdown
 node cli/index.mjs contrast "#0B0B0F" "#F7F6F3"
 node cli/index.mjs contrast --file palette.json --all-pairs --format json
 cat palette.json | node cli/index.mjs contrast --file - --purpose large --format csv
@@ -52,6 +53,19 @@ node cli/index.mjs lint src --strict
 ```
 
 See [GUIDE.md](GUIDE.md) for JSON and SARIF output, GitHub Actions annotations, suppressions, configuration, and heuristic limits.
+
+## Humanize product copy and prose
+
+`humanize` flags leaked chatbot framing, hollow openers, unsourced claims, vague CTAs, artificial urgency, and monotonous sentence rhythm. It also reports repeated sentence starters and unusually uniform sentence lengths. The output is review material, not an AI detector, quality score, or automatic rewrite.
+
+```sh
+node cli/index.mjs humanize README.en.md
+node cli/index.mjs humanize docs/ --format markdown
+node cli/index.mjs humanize --text "In today's fast-paced world, delve into seamless synergy."
+cat draft.md | node cli/index.mjs humanize --file - --lang en
+```
+
+Never replace an unsourced claim with invented numbers or testimonials. Remove it, flag it, or find real evidence before publishing. Categories, rhythm diagnostics, suppressions, and limits are documented in [GUIDE.md](GUIDE.md#humanizer-copy-dan-prosa).
 
 ## Install a skill
 
@@ -78,8 +92,8 @@ The installer checks for conflicts, rejects symlinks in the target path, and wil
 
 - **Core:** [SKILL.md](SKILL.md), procedures in [agents.md](agents.md), pattern guidance in [skills.md](skills.md), and visual principles in [soul.md](soul.md).
 - **Five specialist skills:** UI, copy, mobile, accessibility, and code implementation under [`skills/`](skills/).
-- **CLI:** linting, a Claude Code hook, agent installation, rule listing, and batch contrast checks with text/JSON/CSV output, palette tokens, selectable thresholds, and explicit alpha compositing.
-- **Harness:** CLI/rule tests, positive and negative fixtures, repository checks, 22 manual behavior scenarios, and browser checks for chosen viewports, target size, accessible names, keyboard focus, reduced motion, and menu behavior.
+- **CLI:** linting, copy humanization, a Claude Code hook, agent installation, rule listing, and batch contrast checks with text/JSON/CSV output, palette tokens, selectable thresholds, and explicit alpha compositing.
+- **Harness:** CLI/rule tests, positive and negative fixtures, repository checks, 25 manual behavior scenarios, and browser checks for chosen viewports, target size, accessible names, keyboard focus, reduced motion, and menu behavior.
 - **Adapters:** Agents, Claude Code, Cline, Codex, Cursor, Kimi, Oh My Pi, and Qoder.
 - **References:** [UI sources](skills/kill-ai-slop-ui/references/sources.md), [CSS token template](skills/kill-ai-slop-ui/references/tokens-template.css), logo, and diagrams.
 
@@ -154,4 +168,4 @@ Read [GUIDE.md](GUIDE.md) for command contracts, then [CONTRIBUTING.md](CONTRIBU
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

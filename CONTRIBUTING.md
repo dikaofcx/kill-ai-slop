@@ -36,4 +36,4 @@ Jelaskan hasil yang benar-benar diuji, batas yang belum diverifikasi, alasan per
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

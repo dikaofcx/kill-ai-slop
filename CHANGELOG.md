@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.2.0 — humanizer and stricter UI review
+
+This update ships a prose humanizer, eight text/UI review rules, and the matching guidance. All new checks remain advisory by default:
+
+- `kill-ai-slop humanize [paths...]` reviews product copy, README files, changelogs, and UI strings for leaked chatbot framing, hollow openers, significance inflation, generic vocabulary, rhetorical formulas, unsourced proof claims, vague CTAs, artificial urgency, and stacked em-dashes. It also reports descriptive rhythm signals: uniform sentence length and repeated sentence starters.
+- Humanizer input can come from files, `--text`, or stdin (`--file -`); output is text, JSON, or Markdown. `--lang auto|en|id`, `--strict`, `--max-findings N`, and existing suppression comments are supported. The report is a review aid, not an AI-authorship score or a promise that edited copy is good.
+- Eight new advisory lint rules: `humanizer-cliche`, `generic-cta`, `dark-pattern-urgency`, `clickable-div`, `transition-all`, `viewport-height-lock`, `z-index-escalation`, and `important-override`. The built-in rule count grows from 24 to 32.
+- `zIndexMax` and `importantRepeat` can be configured in `.killslop.json`. Every rule still defaults to `warn`; projects opt into gates through explicit severity, `--strict`, or `--max-warnings`.
+- The copy skill now includes a humanizer pattern reference covering 12 recurring problems, microcopy templates, before/after examples, and a four-point post-edit check.
+- Evaluation coverage grows to 25 manual behavior cases, including humanizer rewriting without invented facts, semantic action controls with descriptive CTAs, and mobile urgency/viewport constraints. These cases are not executed by `npm run check`; it validates structure, IDs, tags, and skill mapping only.
+- CLI help, repository guides, rule tables, site content, and adapter metadata are synchronized to `0.2.0`. The humanizer does not rewrite files automatically and there is still no `--fix` mode.
+
+This is a repository/version update only. It does not publish the package or a public release, create a Git tag, or claim that every adapter has been tested against every client version.
+
 ## v0.1.2 — repository update
 
 This update adds review evidence, not automatic design verdicts:

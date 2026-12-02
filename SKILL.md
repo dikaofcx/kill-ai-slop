@@ -38,6 +38,10 @@ Pola berikut adalah pemicu audit, bukan bukti otomatis bahwa desain salah. Pilih
 | Link mati (`href="#"`), aset placeholder, atau persona fiktif | Sambungkan rute/kontrol nyata dan aset produk terverifikasi | Alur tugas nyata sebelum rilis |
 | Shadow glow berwarna / kartu bersarang / stripe border kiri | Gunakan elevasi netral, divider, atau satu container terkelompok | Hierarki lapisan, kontras, dan keterbacaan |
 | Spam badge/pill, micro-text `< 11px`, atau klaim angka tanpa sumber | Sisakan badge untuk status aktif, naikkan ukuran baca, verifikasi data | Keterbacaan mobile, bobot visual, dan akurasi klaim |
+| Prosa chatbot / melebih-lebihkan makna / tanda `—` menumpuk | Gunakan suara produk lugas dengan fakta bertanggal dan kalimat bervariasi | Kejelasan bacaan dan kredibilitas tanpa nada template |
+| CTA ambigu berdiri sendiri atau `<div onClick>` non-semantik | Ganti dengan `[Kata kerja] + [Objek]` dan `<button>` / `<a>` semantik | Daftar tautan screen reader, Enter/Space, dan kejelasan aksi |
+| `transition: all`, kunci `100vh`, `z-index: 9999`, atau spam `!important` | Gunakan properti transisi eksplisit, `100dvh`/`100svh`, dan skala token lapis | Performa render, keyboard mobile, dan pemeliharaan CSS |
+| Urgensi atau *confirm-shaming* tanpa bukti | Cantumkan stok/tenggat nyata atau hapus tekanan; beri opsi tolak netral | Kepercayaan pengguna dan integritas alur konversi |
 
 ## Alur wajib
 
@@ -59,7 +63,8 @@ Pola berikut adalah pemicu audit, bukan bukti otomatis bahwa desain salah. Pilih
 ## Gunakan harness sebagai sinyal
 
 - Dari clone repo, jalankan `node cli/index.mjs lint <paths>` untuk melihat pola yang mungkin perlu ditinjau. Semua rule bawaan bersifat warning advisory; gunakan `--strict` atau severity eksplisit pada `.killslop.json` hanya jika proyek memilih threshold tersebut.
-- Jangan mengubah UI hanya untuk menghilangkan temuan regex. Periksa konteks produk, brand, kode dan hasil terender, lalu perbaiki hanya masalah yang benar-benar ada.
+- Jalankan `node cli/index.mjs humanize <paths>` (atau `--text` / `--file -`) saat mengaudit copy, README, changelog, atau dokumentasi untuk mendeteksi nada chatbot, pembuka hampa, klaim tanpa sumber, serta ritme kalimat yang seragam.
+- Jangan mengubah UI atau copy hanya untuk menghilangkan temuan regex. Periksa konteks produk, brand, kode dan hasil terender, lalu perbaiki hanya masalah yang benar-benar ada tanpa mengarang angka baru.
 - Hook Claude Code `PostToolUse` mengembalikan temuan sebagai konteks tambahan dan selalu non-blocking. Ia bukan instruksi untuk mengubah setiap pola secara otomatis.
 - `node cli/index.mjs contrast` menerima satu pasangan atau palette JSON dari file/stdin; hasil dapat berupa text, JSON, atau CSV. Untuk warna transparan, foreground dikompositkan pada background yang dinyatakan dan background transparan memerlukan canvas opaque eksplisit. Rasio tetap bukan audit WCAG; periksa state dan pengecualian.
 
@@ -89,4 +94,4 @@ Belum diperiksa: <batas yang masih ada>
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

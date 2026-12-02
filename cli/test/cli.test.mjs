@@ -115,6 +115,8 @@ test('config file supports severity and ignores; invalid config exits 2', () => 
     JSON.stringify({ calloutRepeat: 0 }),
     JSON.stringify({ badgeRepeat: 0 }),
     JSON.stringify({ minFontPx: -1 }),
+    JSON.stringify({ zIndexMax: 0 }),
+    JSON.stringify({ importantRepeat: 0 }),
     '[]',
     '{ not json',
   ]) {
@@ -193,6 +195,14 @@ test('rules command lists every advisory rule', () => {
   assert.match(result.stdout, /badge-spam\s+warn/);
   assert.match(result.stdout, /unverified-claim\s+warn/);
   assert.match(result.stdout, /micro-text\s+warn/);
+  assert.match(result.stdout, /humanizer-cliche\s+warn/);
+  assert.match(result.stdout, /generic-cta\s+warn/);
+  assert.match(result.stdout, /dark-pattern-urgency\s+warn/);
+  assert.match(result.stdout, /clickable-div\s+warn/);
+  assert.match(result.stdout, /transition-all\s+warn/);
+  assert.match(result.stdout, /viewport-height-lock\s+warn/);
+  assert.match(result.stdout, /z-index-escalation\s+warn/);
+  assert.match(result.stdout, /important-override\s+warn/);
   assert.match(result.stdout, /All defaults are advisory/);
 });
 

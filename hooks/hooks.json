@@ -1,5 +1,5 @@
 {
-  "description": "Run the killslop linter on every file Claude writes or edits and return findings to Claude.",
+  "description": "Run killslop advisory checks, including humanizer copy signals, on every file Claude writes or edits and return findings to Claude.",
   "hooks": {
     "PostToolUse": [
       {

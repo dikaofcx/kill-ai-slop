@@ -1,6 +1,6 @@
 {
   "name": "kill-ai-slop",
-  "description": "Skill UI berbasis bukti untuk audit, implementasi, dan verifikasi.",
+  "description": "Skill UI dan humanizer copy berbasis bukti untuk audit, implementasi, dan verifikasi.",
   "owner": {
     "name": "dikaofcx"
   },
@@ -8,8 +8,8 @@
     {
       "name": "kill-ai-slop",
       "source": "./",
-      "version": "0.1.2",
-      "description": "Workflow UI inti dengan skill khusus untuk visual, copy, mobile, aksesibilitas, dan kode."
+      "version": "0.2.0",
+      "description": "Workflow UI inti dengan skill khusus untuk visual, copy, mobile, aksesibilitas, dan kode, plus humanizer prosa."
     }
   ]
 }

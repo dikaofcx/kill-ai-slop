@@ -59,7 +59,8 @@ export function renderAuditTemplate({ title, surface, stack = 'Belum dicatat', v
 |  |  |  |
 
 - **Perintah tes yang dijalankan dan hasil:**
-- **Keyboard/focus, kontras (termasuk skenario backdrop terburuk bila translucent), reflow, target, reduced motion/transparency:**
+- **Keyboard/focus, kontras (termasuk skenario backdrop terburuk bila translucent), semantik kontrol (bukan clickable \`<div>\`), reflow (\`100dvh\`/viewport), target, reduced motion/transparency:**
+- **Humanizer copy (klise/chatbot framing, CTA verb+objek, klaim bersumber, error recovery):**
 - **Overflow, clipping, console/build error:**
 - **Yang belum diuji:**
 

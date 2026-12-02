@@ -2,11 +2,11 @@
 name: kill-ai-slop-copy
 description: Audit atau tulis ulang copy UI, landing page, onboarding, notifikasi, dan pesan produk agar jelas, spesifik, sesuai suara brand, serta tidak berisi buzzword atau klaim tanpa bukti.
 ---
-<!-- killslop-disable-file buzzword-copy unverified-claim -- tabel contoh frasa lemah dan klaim rekaan untuk audit copy -->
+<!-- killslop-disable-file buzzword-copy unverified-claim humanizer-cliche dark-pattern-urgency -- tabel contoh frasa lemah, klise humanizer, urgensi, dan klaim rekaan untuk audit copy -->
 
 # Kill AI Slop — Copy
 
-Gunakan ketika pekerjaan utamanya adalah kata-kata produk. Jangan merombak layout atau identitas visual kecuali diminta. Untuk konteks UI penuh, kombinasikan dengan core `kill-ai-slop`.
+Gunakan ketika pekerjaan utamanya adalah kata-kata produk atau audit prosa (humanizer). Jangan merombak layout atau identitas visual kecuali diminta. Untuk konteks UI penuh, kombinasikan dengan core `kill-ai-slop`, dan baca [panduan pola humanizer](references/humanizer-patterns.md) bila mengedit landing page, README, changelog, atau microcopy UI.
 
 ## Prosedur
 
@@ -36,6 +36,9 @@ Gunakan ketika pekerjaan utamanya adalah kata-kata produk. Jangan merombak layou
 | “Fast. Simple. Secure.” (triplet retoris) | Fakta apa yang mendukung ketiga klaim itu? | Ganti dengan satu perilaku produk yang terukur atau dapat diamati. |
 | “Oops! Something went wrong!” | Apa yang gagal dan apa langkah berikutnya? | Sebutkan kejadian spesifik dan satu tindakan pemulihan tanpa candaan. |
 | “10,000+ users · 99.9% uptime · 4.9★” | Dari mana angka, periode, dan sampelnya? | Cantumkan sumber dan tanggal yang sah, atau hapus angka rekaan. |
+| “Certainly! Here is… / In today's fast-paced world / stands as a testament” | Mengapa nada chat asisten atau pujian bombastis masih ada di teks produk? | Hapus pembuka hampa, nyatakan subjek langsung, dan gunakan kata kerja konkret. |
+| “Click here / Learn more / Submit” | Tindakan dan objek apa yang akan dibuka atau dikirim pengguna? | Gunakan label `[Kata kerja] + [Objek]` seperti *"Baca panduan CLI"*. |
+| “Only 2 spots left / No thanks, I hate saving time” | Apakah kuota/tenggat tersebut nyata dan dapat dibuktikan saat ini? | Tampilkan batas hanya bila real-time dan buat tombol penolakan tetap netral. |
 
 Struktur awal yang dapat disesuaikan: headline menyatakan hasil untuk audiens tertentu; subhead menjelaskan cara atau bukti; tombol memakai kata kerja dan objek; empty state menyebut apa yang akan muncul dan satu langkah selanjutnya; error menyampaikan apa yang terjadi dan cara pulih. Ini panduan, bukan pola wajib.
 
@@ -46,10 +49,10 @@ Headline sekitar 6–10 kata dapat menjadi titik awal, bukan batas karakter univ
 ## Tes copy
 
 - Apakah pengguna tahu apa yang terjadi dan apa langkah selanjutnya?
-- Apakah manfaat atau batasnya konkret dan dapat didukung?
-- Apakah label tombol tetap akurat setelah klik?
-- Apakah kata yang sama dipakai konsisten untuk konsep yang sama?
-- Apakah teks tetap jelas tanpa superlatif atau urgensi palsu?
+- Manfaat atau batasnya konkret dan dapat didukung?
+- Label tombol tetap akurat setelah klik?
+- Kata yang sama dipakai konsisten untuk konsep yang sama?
+- Teks tetap jelas tanpa superlatif atau urgensi palsu?
 - Ganti nama produk dengan kompetitor: apakah kalimat masih terdengar sama generiknya?
 - Hapus kata sifat: apakah informasi penting tetap utuh?
 - Temukan siapa, tindakan, hasil, dan bukti; jangan memaksa angka bila tidak ada data.
@@ -57,8 +60,15 @@ Headline sekitar 6–10 kata dapat menjadi titik awal, bukan batas karakter univ
 
 Hindari pengisi seperti “Seamless”, “Revolutionary”, “Unlock your potential”, atau padanannya bila tidak membawa informasi spesifik. Jangan menghapus suara brand yang khas hanya demi terdengar netral.
 
-Hindari pembuka pengisi seperti “In today's fast-paced world”, headline pertanyaan retoris, dan tiga abstraksi berurutan hanya bila semuanya tidak menambah informasi. Linter memeriksa frasa yang dikenal; hasil bersih bukan bukti bahwa copy sudah baik.
+Hindari pembuka pengisi seperti “In today's fast-paced world”, headline pertanyaan retoris, dan tiga abstraksi berurutan hanya bila semuanya tidak menambah informasi. Linter dan `node cli/index.mjs humanize <paths>` memeriksa frasa klise, weasel claim, urgensi palsu, starter kalimat berulang, serta panjang kalimat yang seragam; hasil bersih bukan bukti bahwa copy sudah baik—selalu baca ulang dalam konteks produk.
+
+## Humanizer pasca-edit (cek cepat 4 poin)
+
+1. **Potong basa-basi dan nada chatbot:** hapus kalimat pembuka/penutup hampa (*"Perlu dicatat bahwa…"*, *"Tentu! Berikut…"*, *"Semoga membantu"*).
+2. **Ubah ritme mekanis:** jika 5+ kalimat berturut-turut dimulai kata yang sama atau panjangnya seragam, pecah dengan satu kalimat ringkas yang langsung menyatakan hasil.
+3. **Kurangi tanda pisah panjang (`—`) beruntun:** hindari dua atau lebih klausa `—` bertumpuk dalam satu kalimat; ubah menjadi kalimat terpisah bila lebih mudah dipindai.
+4. **Lindungi fakta:** jangan mengarang angka, tenggat, atau testimonial demi membuat kalimat terdengar spesifik—pakai `[placeholder]` bertanda jelas jika data produk belum tersedia.
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

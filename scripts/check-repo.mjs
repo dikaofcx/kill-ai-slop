@@ -21,8 +21,8 @@ const required = [
   '.kimi-plugin/plugin.json', '.omp-plugin/marketplace.json', '.qoder-plugin/plugin.json',
   'assets/logo.png', 'assets/banner.png', 'assets/quality-loop.png', 'assets/harness-layers.png', 'assets/README.md', 'hooks/hooks.json', 'commands/kill-ai-slop.md',
   'cli/package.json', 'cli/index.mjs', 'cli/linter.mjs', 'cli/linter-uploaded.mjs',
-  'cli/lib/audit-template.mjs', 'cli/lib/color.mjs', 'cli/lib/contrast-command.mjs', 'cli/lib/install.mjs', 'cli/lib/lint.mjs', 'cli/lib/rules.mjs',
-  'cli/scripts/sync-assets.mjs', 'cli/test/cli.test.mjs', 'cli/test/contrast.test.mjs', 'cli/test/lint.test.mjs',
+  'cli/lib/audit-template.mjs', 'cli/lib/color.mjs', 'cli/lib/contrast-command.mjs', 'cli/lib/humanize.mjs', 'cli/lib/install.mjs', 'cli/lib/lint.mjs', 'cli/lib/rules.mjs',
+  'cli/scripts/sync-assets.mjs', 'cli/test/cli.test.mjs', 'cli/test/contrast.test.mjs', 'cli/test/humanize.test.mjs', 'cli/test/lint.test.mjs',
   'cli/test/fixtures/clean.html', 'cli/test/fixtures/slop.html',
   'rules/kill-ai-slop.md', 'rules/kill-ai-slop.mdc', 'rules/killslop.md', 'rules/killslop.mdc', 'rules/soul.md',
   'scripts/check-repo.mjs', 'scripts/skill-index.mjs', 'scripts/sync-skills.mjs', 'scripts/sync-version.mjs',
@@ -33,6 +33,7 @@ const required = [
   'skills/kill-ai-slop/SKILL.md', 'skills/kill-ai-slop/references/skills.md',
   'skills/kill-ai-slop/references/soul.md', 'skills/kill-ai-slop/references/agents.md',
   'skills/kill-ai-slop-ui/references/sources.md', 'skills/kill-ai-slop-ui/references/tokens-template.css',
+  'skills/kill-ai-slop-copy/references/humanizer-patterns.md',
 ];
 
 function readJson(relative) {
@@ -186,7 +187,7 @@ check('skill metadata, generated index, and evaluation cases are complete', () =
 });
 
 check('rule defaults are advisory and user config is valid', () => {
-  if (RULES.length !== 24 || new Set(RULES.map((rule) => rule.id)).size !== RULES.length) throw new Error('harus ada 24 rule dengan ID unik');
+  if (RULES.length !== 32 || new Set(RULES.map((rule) => rule.id)).size !== RULES.length) throw new Error('harus ada 32 rule dengan ID unik');
   if (RULES.some((rule) => rule.severity !== 'warn')) throw new Error('semua severity bawaan harus warning advisory');
   loadConfig(root);
 });
@@ -265,6 +266,12 @@ check('repository passes its own advisory linter', () => {
   const result = spawnSync(process.execPath, [path.join(root, 'cli/index.mjs'), 'lint', '.', '--format', 'github'], { cwd: root, encoding: 'utf8' });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`self-lint gagal (exit ${result.status}):\n${result.stdout}${result.stderr}`);
+});
+
+check('repository documentation passes its own humanizer audit', () => {
+  const result = spawnSync(process.execPath, [path.join(root, 'cli/index.mjs'), 'humanize', '.', '--format', 'text', '--strict'], { cwd: root, encoding: 'utf8' });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`self-humanize gagal (exit ${result.status}):\n${result.stdout}${result.stderr}`);
 });
 
 let failed = 0;

@@ -46,7 +46,8 @@ Pilih pemeriksaan sesuai perubahan:
 - build/test/lint proyek yang tersedia;
 - viewport sempit dan lebar yang relevan, termasuk zoom/reflow jika menyentuh layout;
 - state utama: normal, hover/focus, disabled, empty, error, loading bila ada;
-- keyboard, urutan fokus, label, kontras, target interaksi, dan reduced motion;
+- keyboard, urutan fokus, elemen kontrol semantik (`<button>`/`<a>`), label, kontras, target interaksi, unit viewport mobile (`100dvh`/`svh`), dan reduced motion;
+- jika menyentuh tulisan produk/README/copy UI, jalankan `node cli/index.mjs humanize` untuk meninjau nada chatbot, basa-basi pembuka, CTA ambigu, klaim tanpa sumber, dan ritme kalimat;
 - overflow, teks terpotong, console error, dan layout shift yang tampak.
 
 Rekam perintah atau cara pemeriksaan dan hasil singkatnya. Bila browser/screenshot tidak tersedia, jangan mengklaim visual QA telah selesai.
@@ -73,4 +74,4 @@ Jangan tandai selesai bila:
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

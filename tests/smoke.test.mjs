@@ -33,6 +33,7 @@ test('install is idempotent and copies every skill', async () => {
     const second = await installSkills({ sourceRoot, target });
     assert.ok(second.plan.every((item) => item.action === 'unchanged'));
     assert.ok(await fs.stat(path.join(target, 'kill-ai-slop', 'SKILL.md')));
+    assert.ok(await fs.stat(path.join(target, 'kill-ai-slop-copy', 'references', 'humanizer-patterns.md')));
   });
 });
 

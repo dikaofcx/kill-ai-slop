@@ -1,7 +1,7 @@
 <!-- killslop-disable-file buzzword-copy lorem-ipsum unverified-claim -->
 # Panduan Kill AI Slop
 
-Panduan ini mencakup penggunaan plugin, pemasangan skill, lint, konfigurasi, dan quality gates. Linter adalah pemeriksa pola teks, bukan penilaian desain.
+Panduan ini mencakup penggunaan plugin, pemasangan skill, lint, humanizer copy, konfigurasi, dan quality gates. Linter dan humanizer adalah pemeriksa pola teks, bukan penilaian desain atau detektor asal-usul AI.
 
 ## Perintah
 
@@ -9,6 +9,7 @@ Dari clone repo, gunakan `node cli/index.mjs`:
 
 ```sh
 node cli/index.mjs lint [paths...] [--format text|json|github|sarif] [--strict] [--max-warnings N] [--config file]
+node cli/index.mjs humanize [paths...] [--text "..."] [--file <path|->] [--format text|json|markdown] [--lang auto|en|id] [--strict] [--max-findings N] [--config file]
 node cli/index.mjs hook
 node cli/index.mjs init --agent <name|all> [--global] [--replace] [--dry-run]
 node cli/index.mjs rules
@@ -23,7 +24,7 @@ Exit code: `0` berarti tidak ada threshold yang terlampaui; `1` berarti error ya
 
 ## Aturan lint
 
-Ke-24 rule bawaan berstatus **warning advisory**. Tidak ada rule heuristik yang otomatis menganggap keputusan desain sebagai salah. `--strict` atau severity eksplisit `"error"` pada konfigurasi dapat dipakai sebagai kebijakan proyek.
+Ke-32 rule bawaan berstatus **warning advisory**. Tidak ada rule heuristik yang otomatis menganggap keputusan desain sebagai salah. `--strict` atau severity eksplisit `"error"` pada konfigurasi dapat dipakai sebagai kebijakan proyek.
 
 | Rule | Sinyal yang dicari | Batas penting |
 |---|---|---|
@@ -49,8 +50,16 @@ Ke-24 rule bawaan berstatus **warning advisory**. Tidak ada rule heuristik yang 
 | `nested-cards` | `<Card>`/`<Panel>`/`.card` bersarang di markup atau `Card { ... Card` di Compose | Melacak kedalaman tag/kurung dalam satu file; komponen kustom lain tidak terdeteksi |
 | `left-border-callout` | Garis aksen `border-left` / `border-inline-start` / `border-l-4` tebal (`≥ 3px`) berulang dalam satu file | Batas default 2; callout tunggal atau border tipis tidak ditandai |
 | `badge-spam` | Pengulangan `Badge`, `Chip`, `Pill`, atau `AssistChip`/`FilterChip` dalam satu file | Batas default 4; tidak menilai apakah setiap chip dipakai sebagai filter aktif |
-| `unverified-claim` | Angka bukti sosial umum seperti `10,000+ users`, `99.9% uptime`, `4.9/5`, atau `Trusted by leading` | Tidak memverifikasi apakah angka memiliki sumber sah di halaman atau dokumen lain |
+| `unverified-claim` | Angka bukti sosial umum seperti `10,000+ users`, `99.9% uptime`, `4.9/5`, atau `Trusted by leading` | Tidak memverifikasi apakah angka memiliki sumber sah di halaman atau dokumen lain <!-- killslop-disable-line weasel-attribution -- contoh angka rekaan --> |
 | `micro-text` | Ukuran font di bawah ambang baca (default `11px` / `11.sp`) di CSS, Tailwind, atau Compose | Variabel/tema bertingkat atau skala dinamis di runtime tidak diukur |
+| `humanizer-cliche` | Framing chatbot, pembuka hampa, klaim significance berlebihan, atau `—` bertumpuk di teks/markup | Berbasis frasa dan baris; bukan detektor AI, dan contoh yang dikutip dalam dokumentasi tetap dapat ditandai |
+| `generic-cta` | Label `<a>`/`<button>` atau tombol Compose yang berdiri sendiri tanpa objek konkret (`Learn more`, `Submit`, `Klik di sini`) | Tidak menilai CTA yang diberi `aria-label`/`aria-labelledby`, atau label pendek yang jelas dari konteks visual di sekitarnya <!-- killslop-disable-line vague-cta -- contoh label generik --> |
+| `dark-pattern-urgency` | Scarcity, countdown, atau *confirm-shaming* yang dikenal di copy | Tidak memverifikasi kuota/tenggat nyata dan tidak mendeteksi semua variasi manipulatif |
+| `clickable-div` | Container `onClick`/`@click` tanpa `role` atau handler keyboard | Tidak membuktikan elemen non-semantik lain aman; fokus pada `div`, `span`, `section`, `article`, `li`, dan `p` |
+| `transition-all` | `transition: all` atau `transition-all` di CSS/Tailwind | Tidak menilai apakah properti eksplisit yang dipilih benar; cek reduced motion secara manual |
+| `viewport-height-lock` | `100vh`/`h-screen` tanpa fallback `100dvh`/`100svh` pada blok atau class list yang sama | Tidak merender browser mobile; toolbar dinamis dan keyboard virtual tetap perlu diuji |
+| `z-index-escalation` | Nilai `z-index`/`zIndex`/`z-[...]` pada atau di atas `zIndexMax` (default `100`) | Tidak memahami stacking context nyata atau urutan layer komponen |
+| `important-override` | `!important` berulang dalam satu file (default `importantRepeat: 3`), kecuali blok `prefers-reduced-motion` | Tidak menilai kebutuhan override antarpustaka atau cascade di file lain |
 
 Ekstensi yang dipindai mencakup CSS/SCSS/LESS, HTML, JS/TS/JSX/TSX, Vue, Svelte, Astro, Markdown/MDX, text, serta Kotlin/Compose (`.kt`) dan Android XML (`.xml`) pada rule yang relevan. Direktori dependency/build umum dilewati. File di atas 1 MB tidak dipindai. Symlink yang diberikan langsung sebagai target ditolak; symlink tidak diikuti ketika traversal.
 
@@ -93,7 +102,9 @@ File `.killslop.json` dibaca dari direktori kerja. Alternatifnya berikan `--conf
   "minFontPx": 11,
   "centerRepeat": 4,
   "motionMinMs": 150,
-  "motionMaxMs": 400
+  "motionMaxMs": 400,
+  "zIndexMax": 100,
+  "importantRepeat": 3
 }
 ```
 
@@ -111,6 +122,35 @@ body { font-family: Inter, sans-serif; }
 ```
 
 `killslop-disable-line`, `killslop-disable-next-line`, dan `killslop-disable-file` menerima satu atau beberapa rule ID. Tanpa ID, semua temuan pada cakupan itu disembunyikan.
+
+## Humanizer copy dan prosa
+
+`humanize` meninjau tulisan produk—README, changelog, landing page, dokumentasi, dan microcopy UI—untuk pola yang membuat teks terasa seperti template. Ia tidak menulis ulang file dan tidak menilai siapa penulisnya.
+
+```sh
+node cli/index.mjs humanize README.md
+node cli/index.mjs humanize docs/ --format markdown
+node cli/index.mjs humanize --text "In today's fast-paced world, delve into seamless synergy."
+cat catatan.md | node cli/index.mjs humanize --file - --lang id
+node cli/index.mjs humanize copy/ --strict --max-findings 5
+```
+
+Sinyal yang diperiksa:
+
+- framing asisten chat yang bocor (`Certainly! Here is…`, `Semoga membantu`); <!-- killslop-disable-line chatbot-leftover -- contoh pola buruk -->
+- pembuka hampa dan klaim significance berlebihan (`In today's fast-paced world`, `stands as a testament`); <!-- killslop-disable-line throat-clearing inflated-significance -- contoh pola buruk -->
+- kosakata abstrak (`delve`, `seamless`, `leverage`, `holistic`, `elevate`); <!-- killslop-disable-line ai-vocabulary -- contoh pola buruk -->
+- rumus retorika dan slogan staccato (`Not just X — it's Y`, `Fast. Simple. Secure.`); <!-- killslop-disable-line rhetorical-formula -- contoh pola buruk -->
+- atribusi samar dan metrik tanpa sumber (`Experts say`, `10,000+ users`, `99.9% uptime`); <!-- killslop-disable-line weasel-attribution -- contoh pola buruk -->
+- CTA ambigu (`Click here`, `Learn more`, `Submit`); <!-- killslop-disable-line vague-cta -- contoh pola buruk -->
+- urgensi palsu dan *confirm-shaming* (`Only 2 spots left`, `No thanks, I hate saving time`); <!-- killslop-disable-line dark-pattern-copy -- contoh pola buruk -->
+- tanda pisah panjang (`—`) yang bertumpuk.
+
+Humanizer juga melaporkan dua diagnostik ritme yang bersifat deskriptif: panjang kalimat yang seragam (minimal 6 kalimat, rata-rata ≥ 9 kata, simpangan baku < 2.5) dan 3+ kalimat berurutan yang dimulai kata yang sama. Ini bukan aturan lulus/gagal; variasi ritme tetap perlu dibaca dalam konteks.
+
+Input dapat berupa path file/direktori, `--text`, atau stdin dengan `--file -`. Ekstensi yang dibaca: Markdown/MDX, text, HTML, JSX/TSX, Vue, Svelte, Astro, XML, dan Kotlin. Blok code fence, inline code, URL, dan tag HTML diabaikan saat menghitung ritme; file di atas 1 MB dilewati. `--format text|json|markdown` mengubah presentasi, `--lang auto|en|id` memilih bahasa saran, dan `--strict` atau `--max-findings N` menjadikan temuan sebagai gate bila proyek memang memilihnya. Suppression `killslop-disable-*` menerima `humanizer` atau nama kategori seperti `weasel-attribution`.
+
+Batas penting: `humanize` adalah pemeriksa leksikal dan ritme, bukan detektor AI, bukan penilai kualitas akhir, dan tidak memverifikasi klaim. Contoh klise yang sengaja dikutip di dokumentasi bisa ikut ditandai. Setelah edit, tetap cek fakta, angka, tanggal, consent, dan istilah produk—hapus klaim yang tidak bersumber, jangan menggantinya dengan data rekaan.
 
 ## Pemeriksa kontras
 
@@ -160,9 +200,11 @@ npm run check
 npm test
 npm --prefix cli test
 node cli/index.mjs lint cli/test/fixtures/slop.html --format json
+node cli/index.mjs humanize cli/test/fixtures/slop.html --format json
+node cli/index.mjs humanize . --strict
 ```
 
-`npm run ci` menjalankan sinkronisasi generated files, repository checker, dan tes. CI mencakup Linux, macOS, Windows, serta Node 20.12 dan 22. `npm test` menjalankan smoke tests dan suite CLI/rule.
+`npm run ci` menjalankan sinkronisasi generated files, repository checker, dan tes. Repository checker menjalankan self-lint advisory serta audit humanizer `--strict` pada dokumentasi repo; proyek lain tetap memilih gate-nya sendiri. CI mencakup Linux, macOS, Windows, serta Node 20.12 dan 22. `npm test` menjalankan smoke tests dan suite CLI/rule.
 
 Untuk menambah rule:
 
@@ -175,4 +217,4 @@ Edit empat sumber skill di root, lalu jalankan `npm run sync-skills`. Versi root
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

@@ -15,6 +15,8 @@ export const DEFAULTS = {
   centerRepeat: 4,
   motionMinMs: 150,
   motionMaxMs: 400,
+  zIndexMax: 100,
+  importantRepeat: 3,
   rules: {},
   ignore: [],
 };
@@ -79,6 +81,65 @@ function toPx(num, unit) {
 }
 
 const fmt = (n) => String(Math.round(n * 100) / 100);
+
+function scanOpeningTags(text, tagSet) {
+  const tags = [];
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] !== '<' || text[i + 1] === '/') continue;
+    const nameMatch = /^([A-Za-z][A-Za-z0-9-]*)(?=[\s/>])/.exec(text.slice(i + 1));
+    if (!nameMatch) continue;
+    const tagName = nameMatch[1];
+    if (!tagSet.has(tagName.toLowerCase())) continue;
+    let quote = '';
+    let braceDepth = 0;
+    let end = -1;
+    for (let j = i + 1 + tagName.length; j < text.length; j += 1) {
+      const ch = text[j];
+      if (quote) {
+        if (ch === '\\') { j += 1; continue; }
+        if (ch === quote) quote = '';
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
+      if (ch === '{') { braceDepth += 1; continue; }
+      if (ch === '}' && braceDepth > 0) { braceDepth -= 1; continue; }
+      if (ch === '>' && braceDepth === 0) { end = j; break; }
+    }
+    if (end !== -1) {
+      tags.push({
+        index: i,
+        end,
+        tagName,
+        attrs: text.slice(i + 1 + tagName.length, end),
+        selfClosing: text[end - 1] === '/',
+      });
+      i = end;
+    }
+  }
+  return tags;
+}
+
+function maskReducedMotionMedia(text) {
+  let out = '';
+  let idx = 0;
+  const re = /@media\b[^{};]*prefers-reduced-motion\b[^{]*\{/gi;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const open = m.index + m[0].length - 1;
+    let depth = 0;
+    let close = -1;
+    for (let i = open; i < text.length; i += 1) {
+      if (text[i] === '{') depth += 1;
+      else if (text[i] === '}' && --depth === 0) { close = i; break; }
+    }
+    if (close === -1) break;
+    out += text.slice(idx, open + 1);
+    out += text.slice(open + 1, close).replace(/[^\n]/g, ' ');
+    idx = close;
+    re.lastIndex = close + 1;
+  }
+  return out + text.slice(idx);
+}
 
 // ---------- rules ----------
 
@@ -867,6 +928,239 @@ const microText = {
   },
 };
 
+const humanizerClichePatterns = [
+  [/\b(?:as an ai(?: language model)?|i['’]d be happy to|i am happy to|certainly!\s+here(?:'s| is)|sure!\s+here(?:'s| is)|hope this helps|let me know if you need anything else|feel free to reach out|don['’]t hesitate to contact)\b/i, 'Remove leaked chatbot framing and speak directly in the product voice.'],
+  [/\b(?:sebagai model bahasa ai|tentu!\s*berikut adalah|dengan senang hati saya|semoga penjelasan ini membantu|jangan ragu untuk menghubungi)\b/i, 'Hapus gaya balasan asisten dan tulis langsung instruksi produk yang konkret.'],
+  [/\b(?:stands as a testament|serves as a testament|serves as a reminder|pivotal moment|watershed moment|enduring legacy|indelible mark|a rich tapestry of|ever-evolving (?:landscape|world)|paradigm shift)\b/i, 'Replace significance inflation with verifiable facts, dates, and product behavior.'],
+  [/\b(?:berdiri sebagai bukti nyata|momen penting yang menentukan|warisan yang tak lekang|lanskap digital yang terus|pergeseran paradigma)\b/i, 'Ganti melebih-lebihkan makna dengan fakta, tanggal, atau perilaku nyata.'],
+  [/\b(?:without further ado|it is worth noting that)\b|\b(?:needless to say|first and foremost|in conclusion)\b,/i, 'Trim essay throat-clearing and open with the concrete subject.'],
+  [/\b(?:di era digital saat ini|di dunia yang serba cepat|tak dapat dipungkiri bahwa|tanpa basa-basi lagi|perlu dicatat bahwa)\b/i, 'Pangkas kalimat pembuka basa-basi dan langsung ke pokok informasi.'],
+  [/(?:—[^\n]*){3,}/, 'Split stacked em-dashes into direct sentences for human readability.'],
+];
+
+const humanizerCliche = {
+  id: 'humanizer-cliche',
+  severity: 'warn',
+  exts: [...COPY, ...COMPOSE],
+  summary: 'AI essay/chatbot clichés, hollow openers, or stacked em-dashes (review signal).',
+  check({ text, pos }) {
+    const out = [];
+    let lineStart = 0;
+    for (const line of text.split('\n')) {
+      for (const [re, hint] of humanizerClichePatterns) {
+        const m = re.exec(line);
+        if (m) {
+          out.push({
+            ...pos(lineStart + m.index),
+            message: `Humanizer signal "${m[0].trim().slice(0, 48)}". ${hint} Treat this heuristic as a review prompt, not an authorship verdict.`,
+          });
+          break;
+        }
+      }
+      lineStart += line.length + 1;
+    }
+    return out;
+  },
+};
+
+const GENERIC_CTA_LABEL = /^(?:click here|here|learn more|read more|see more|more info|get started|submit|klik di sini|baca selengkapnya|pelajari lebih lanjut|mulai sekarang|kirim)(?:\s*(?:\.\.\.|…|→))?$/i;
+
+const genericCta = {
+  id: 'generic-cta',
+  severity: 'warn',
+  exts: [...MARKUP, ...COMPOSE],
+  summary: 'Generic standalone link or button label without a concrete object (review signal).',
+  check({ text, ext, pos }) {
+    const out = [];
+    const msg = (label) =>
+      `Generic CTA label "${label}". Name the action and destination/object for accessibility and human clarity; keep short labels only when surrounding context makes the action unambiguous.`;
+    if (ext === 'kt') {
+      for (const m of text.matchAll(/\b(?:Text|Outlined|Elevated|FilledTonal)?Button\s*\([^)]*\)\s*\{[^{}]*\bText\(\s*"([^"\n]+)"/g)) {
+        const label = m[1].trim();
+        if (GENERIC_CTA_LABEL.test(label)) out.push({ ...pos(m.index), message: msg(label) });
+      }
+      return out;
+    }
+    for (const tag of scanOpeningTags(text, new Set(['a', 'button']))) {
+      if (tag.selfClosing || /\baria-(?:label|labelledby|hidden)\s*=/i.test(tag.attrs)) continue;
+      const closeRe = new RegExp(`<\\/${tag.tagName}\\s*>`, 'i');
+      const closeMatch = closeRe.exec(text.slice(tag.end + 1));
+      if (!closeMatch) continue;
+      const innerRaw = text.slice(tag.end + 1, tag.end + 1 + closeMatch.index);
+      const innerText = innerRaw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (GENERIC_CTA_LABEL.test(innerText)) {
+        out.push({ ...pos(tag.index), message: msg(innerText) });
+      }
+    }
+    return out;
+  },
+};
+
+const urgencyPatterns = [
+  /\bonly\s+\d+\s+(?:left|remaining|spots?|seats?|items?|slots?)\b/i,
+  /\bhurry[!,.]?\s+(?:limited|only|offer|before)\b/i,
+  /\blimited[- ]time\s+(?:offer|deal|discount|access)\b/i,
+  /\boffer\s+(?:ends|expires)\s+(?:in|soon|tonight|today)\b/i,
+  /\bact\s+now\s+before\b/i,
+  /\bno,?\s+thanks?,?\s+i\s+(?:don['’]t\s+want|hate|prefer\s+(?:staying|losing|paying\s+more))\b/i,
+  /\b(?:hanya\s+tersisa\s+\d+|slot\s+terbatas|promo\s+(?:segera\s+)?berakhir\s+(?:dalam|hari ini)|buruan\s+sebelum\s+kehabisan|tidak,?\s+saya\s+(?:lebih\s+suka\s+bayar\s+mahal|tidak\s+mau\s+berkembang))\b/i,
+];
+
+const darkPatternUrgency = {
+  id: 'dark-pattern-urgency',
+  severity: 'warn',
+  exts: [...COPY, ...COMPOSE],
+  summary: 'Artificial scarcity, countdown urgency, or confirm-shaming copy (review signal).',
+  check({ text, pos }) {
+    const out = [];
+    let lineStart = 0;
+    for (const line of text.split('\n')) {
+      for (const re of urgencyPatterns) {
+        const m = re.exec(line);
+        if (m) {
+          out.push({
+            ...pos(lineStart + m.index),
+            message: `Urgency or confirm-shaming pattern "${m[0].trim()}". Verify that inventory or deadline limits are real and keep decline actions neutral.`,
+          });
+          break;
+        }
+      }
+      lineStart += line.length + 1;
+    }
+    return out;
+  },
+};
+
+const clickableDiv = {
+  id: 'clickable-div',
+  severity: 'warn',
+  exts: MARKUP,
+  summary: 'Clickable non-semantic container missing role and keyboard handler (review signal).',
+  check({ text, pos }) {
+    const out = [];
+    for (const tag of scanOpeningTags(text, new Set(['div', 'span', 'section', 'article', 'li', 'p']))) {
+      if (!/(?:^|\s)(?:on[cC]lick|@click|on:click)\s*=/.test(tag.attrs)) continue;
+      const hasRole = /\brole\s*=/.test(tag.attrs);
+      const hasKeyHandler = /\b(?:on[kK]ey(?:[dD]own|[uU]p|[pP]ress)|@keydown|@keyup|on:keydown)\s*=/.test(tag.attrs);
+      if (!hasRole && !hasKeyHandler) {
+        out.push({
+          ...pos(tag.index),
+          message: `<${tag.tagName}> uses a click handler without role or keyboard handling. Prefer semantic <button> or <a>, or verify keyboard activation and accessible role.`,
+        });
+      }
+    }
+    return out;
+  },
+};
+
+const transitionAll = {
+  id: 'transition-all',
+  severity: 'warn',
+  exts: STYLE,
+  summary: 'Transitions targeting "all" properties instead of explicit properties (review signal).',
+  check({ text, pos }) {
+    const out = [];
+    const msg = 'Transition targets "all" properties. Consider naming specific properties (opacity, transform, color) to avoid layout/paint surprises and check prefers-reduced-motion.';
+    for (const m of text.matchAll(/(?<![\w-])transition(?:-property)?\s*:\s*([^;}\n]+)/gi)) {
+      if (/\ball\b/i.test(m[1])) out.push({ ...pos(m.index), message: msg });
+    }
+    for (const m of text.matchAll(/\btransition(?:Property)?\s*:\s*(['"`])([^'"`]+)\1/g)) {
+      if (/\ball\b/i.test(m[2])) out.push({ ...pos(m.index), message: msg });
+    }
+    for (const attr of text.matchAll(/\bclass(?:Name)?\s*=\s*(['"`])([\s\S]*?)\1/g)) {
+      const bodyOffset = attr.index + attr[0].indexOf(attr[2]);
+      for (const tok of attr[2].matchAll(/\S+/g)) {
+        if (/^(?:[a-z0-9-]+:)*transition-all(?![\w-])$/.test(tok[0])) {
+          out.push({ ...pos(bodyOffset + tok.index), message: msg });
+        }
+      }
+    }
+    return out;
+  },
+};
+
+const viewportHeightLock = {
+  id: 'viewport-height-lock',
+  severity: 'warn',
+  exts: STYLE,
+  summary: 'Fixed 100vh lock without dvh/svh dynamic viewport fallback (review signal).',
+  check({ text, pos, resolveCssVars }) {
+    const out = [];
+    const msg = 'Fixed 100vh height lock without 100dvh/100svh in the same rule or class list. Check mobile browser toolbars, virtual keyboard overlap, and content clipping.';
+    for (const block of text.matchAll(/\{([^{}]*)\}/g)) {
+      const body = block[1];
+      const vh = /(?<![\w-])(?:min-height|height|minHeight|height)\s*:\s*(['"`]?)([^;},\n]*100vh[^;},\n]*)\1/i.exec(body);
+      if (!vh) continue;
+      const resolvedBody = resolveCssVars(body);
+      if (/\b100[ds]vh\b/i.test(resolvedBody)) continue;
+      out.push({ ...pos(block.index + 1 + vh.index), message: msg });
+    }
+    for (const attr of text.matchAll(/\bclass(?:Name)?\s*=\s*(['"`])([\s\S]*?)\1/g)) {
+      const tokens = [...attr[2].matchAll(/\S+/g)];
+      const bodyOffset = attr.index + attr[0].indexOf(attr[2]);
+      const lockTok = tokens.find((t) => /^(?:[a-z0-9-]+:)*(?:min-)?h-(?:screen|\[100vh\])$/.test(t[0]));
+      if (!lockTok) continue;
+      const hasDynamicFallback = tokens.some((t) => /^(?:[a-z0-9-]+:)*(?:min-)?h-(?:dvh|svh|\[100[ds]vh\])$/.test(t[0]));
+      if (!hasDynamicFallback) out.push({ ...pos(bodyOffset + lockTok.index), message: msg });
+    }
+    return out;
+  },
+};
+
+const zIndexEscalation = {
+  id: 'z-index-escalation',
+  severity: 'warn',
+  exts: STYLE,
+  summary: 'Escalated z-index value outside a modest stacking scale (review signal).',
+  check({ text, pos, config }) {
+    const out = [];
+    const max = config.zIndexMax;
+    const report = (idx, val) =>
+      out.push({ ...pos(idx), message: `High z-index (${val}; review threshold ${max}). Review stacking-context isolation or shared layer tokens instead of arbitrary integer escalation.` });
+    for (const m of text.matchAll(/(?<![\w-])z-index\s*:\s*(\d+)(?![\w-])/gi)) {
+      const n = parseInt(m[1], 10);
+      if (n >= max) report(m.index, n);
+    }
+    for (const m of text.matchAll(/\bzIndex\s*:\s*(\d+)\b/g)) {
+      const n = parseInt(m[1], 10);
+      if (n >= max) report(m.index, n);
+    }
+    for (const m of text.matchAll(/(?<![A-Za-z0-9_-])(?:[a-z0-9-]+:)*z-(?:\[(\d+)\]|(\d+))(?![\w-])/g)) {
+      const n = parseInt(m[1] ?? m[2], 10);
+      if (n >= max) report(m.index, `z-${m[1] ? `[${m[1]}]` : m[2]}`);
+    }
+    return out;
+  },
+};
+
+const importantOverride = {
+  id: 'important-override',
+  severity: 'warn',
+  exts: STYLE,
+  summary: 'Repeated !important overrides in a single file (review signal).',
+  check({ text, pos, config }) {
+    const hits = [];
+    const stripped = maskReducedMotionMedia(text);
+    for (const m of stripped.matchAll(/!\s*important\b/gi)) {
+      hits.push(m.index);
+    }
+    for (const attr of stripped.matchAll(/\bclass(?:Name)?\s*=\s*(['"`])([\s\S]*?)\1/g)) {
+      const bodyOffset = attr.index + attr[0].indexOf(attr[2]);
+      for (const tok of attr[2].matchAll(/\S+/g)) {
+        if (/^(?:[a-z0-9-]+:)*![a-z][a-z0-9_-]*(?:\[[^\]]+\])?$/.test(tok[0])) {
+          hits.push(bodyOffset + tok.index);
+        }
+      }
+    }
+    if (hits.length < config.importantRepeat) return [];
+    hits.sort((a, b) => a - b);
+    return [{
+      ...pos(hits[0]),
+      message: `${hits.length} !important overrides in one file (threshold ${config.importantRepeat}, excluding prefers-reduced-motion resets). Review cascade and specificity before adding overrides.`,
+    }];
+  },
+};
+
 export function iconFamily(mod) {
   const rules = [
     [/^(?:lucide(?:-[a-z]+)*|@lucide\/.+)$/, () => 'lucide'],
@@ -903,6 +1197,8 @@ export const RULES = [
   motionDuration, pureBlackWhite, iconMix, backdropBlur, gradientText,
   decorativePulse, focusOutlineHidden, placeholderUi, coloredGlow,
   nestedCards, leftBorderCallout, badgeSpam, unverifiedClaim, microText,
+  humanizerCliche, genericCta, darkPatternUrgency, clickableDiv,
+  transitionAll, viewportHeightLock, zIndexEscalation, importantOverride,
 ];
 
 export const RULE_IDS = RULES.map((r) => r.id);

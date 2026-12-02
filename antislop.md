@@ -39,6 +39,10 @@ Pola berikut adalah pemicu audit, bukan bukti otomatis bahwa desain salah. Pilih
 | Link mati (`href="#"`), aset placeholder, atau persona fiktif | Sambungkan rute/kontrol nyata dan aset produk terverifikasi | Alur tugas nyata sebelum rilis |
 | Shadow glow berwarna / kartu bersarang / stripe border kiri | Gunakan elevasi netral, divider, atau satu container terkelompok | Hierarki lapisan, kontras, dan keterbacaan |
 | Spam badge/pill, micro-text `< 11px`, atau klaim angka tanpa sumber | Sisakan badge untuk status aktif, naikkan ukuran baca, verifikasi data | Keterbacaan mobile, bobot visual, dan akurasi klaim |
+| Prosa chatbot / melebih-lebihkan makna / tanda `—` menumpuk | Gunakan suara produk lugas dengan fakta bertanggal dan kalimat bervariasi | Kejelasan bacaan dan kredibilitas tanpa nada template |
+| CTA ambigu berdiri sendiri atau `<div onClick>` non-semantik | Ganti dengan `[Kata kerja] + [Objek]` dan `<button>` / `<a>` semantik | Daftar tautan screen reader, Enter/Space, dan kejelasan aksi |
+| `transition: all`, kunci `100vh`, `z-index: 9999`, atau spam `!important` | Gunakan properti transisi eksplisit, `100dvh`/`100svh`, dan skala token lapis | Performa render, keyboard mobile, dan pemeliharaan CSS |
+| Urgensi atau *confirm-shaming* tanpa bukti | Cantumkan stok/tenggat nyata atau hapus tekanan; beri opsi tolak netral | Kepercayaan pengguna dan integritas alur konversi |
 
 ## Alur wajib
 
@@ -60,7 +64,8 @@ Pola berikut adalah pemicu audit, bukan bukti otomatis bahwa desain salah. Pilih
 ## Gunakan harness sebagai sinyal
 
 - Dari clone repo, jalankan `node cli/index.mjs lint <paths>` untuk melihat pola yang mungkin perlu ditinjau. Semua rule bawaan bersifat warning advisory; gunakan `--strict` atau severity eksplisit pada `.killslop.json` hanya jika proyek memilih threshold tersebut.
-- Jangan mengubah UI hanya untuk menghilangkan temuan regex. Periksa konteks produk, brand, kode dan hasil terender, lalu perbaiki hanya masalah yang benar-benar ada.
+- Jalankan `node cli/index.mjs humanize <paths>` (atau `--text` / `--file -`) saat mengaudit copy, README, changelog, atau dokumentasi untuk mendeteksi nada chatbot, pembuka hampa, klaim tanpa sumber, serta ritme kalimat yang seragam.
+- Jangan mengubah UI atau copy hanya untuk menghilangkan temuan regex. Periksa konteks produk, brand, kode dan hasil terender, lalu perbaiki hanya masalah yang benar-benar ada tanpa mengarang angka baru.
 - Hook Claude Code `PostToolUse` mengembalikan temuan sebagai konteks tambahan dan selalu non-blocking. Ia bukan instruksi untuk mengubah setiap pola secara otomatis.
 - `node cli/index.mjs contrast` menerima satu pasangan atau palette JSON dari file/stdin; hasil dapat berupa text, JSON, atau CSV. Untuk warna transparan, foreground dikompositkan pada background yang dinyatakan dan background transparan memerlukan canvas opaque eksplisit. Rasio tetap bukan audit WCAG; periksa state dan pengecualian.
 
@@ -90,7 +95,7 @@ Belum diperiksa: <batas yang masih ada>
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
 
 ## Panduan praktis
 
@@ -120,6 +125,10 @@ Gunakan daftar ini sebagai pemicu inspeksi, bukan aturan otomatis. Pola populer 
 | Shadow glow berwarna atau `Card` di dalam `Card` | Elevasi neon atau kotak bersarang membuat hierarki berat | Pakai shadow netral rendah dan ratakan kartu dengan divider/spacing |
 | Garis aksen border kiri berulang dan spam badge/pill | Setiap blok diberi stripe warna atau pill dekoratif | Gunakan border utuh/spacing dan sisakan badge untuk status atau filter |
 | Micro-text `< 11px` atau klaim angka tanpa sumber (`10,000+`, `99.9%`) | Label terlalu kecil dibaca atau bukti sosial rekaan | Naikkan ke skala terbaca dan hapus atau verifikasi sumber angka |
+| Prosa asisten/essay AI, `—` bertumpuk, dan panjang kalimat monoton | Kalimat terasa generik, berputar-putar, dan menyembunyikan informasi | Potong basa-basi, pakai verba konkret, dan variasi panjang kalimat lewat `humanize` |
+| Tautan/tombol generik (`Learn more`, `Submit`) atau `<div onClick>` | Aksi tidak jelas bagi pembaca cepat maupun navigasi keyboard/screen reader | Tulis `[Kata kerja] + [Objek]` dan pakai `<button>` atau `<a>` semantik <!-- killslop-disable-line vague-cta -- contoh label generik --> |
+| `transition: all`, kunci `100vh`, `z-index` melambung, `!important` berulang | Layout mobile terpotong toolbar/IME atau CSS sulit dirawat | Ganti ke `100dvh`/`100svh`, properti transisi spesifik, dan token lapis |
+| Scarcity / countdown palsu atau penolakan bernada menyalahkan | Menciptakan tekanan artifisial tanpa batas kuota atau jadwal nyata | Tampilkan batas hanya jika live dan pakai tombol batal netral |
 
 ## Checklist review
 
@@ -130,9 +139,9 @@ Gunakan daftar ini sebagai pemicu inspeksi, bukan aturan otomatis. Pola populer 
 5. **Aset:** gambar, ikon, dan ilustrasi berasal dari produk atau sumber yang jelas; bukan pengganti bukti nyata.
 6. **Aksesibilitas:** periksa kontras, fokus keyboard, label, urutan baca, target kontrol, zoom, dan reduced motion.
 7. **Responsif:** cek layar sempit dan lebar yang relevan; jangan sekadar mengecilkan desktop.
-8. **Konsistensi:** aturan komponen berlaku pada state normal, hover/focus, error, kosong, dan loading yang ada.
-9. **Pengurangan:** hapus dekorasi hanya bila tidak membantu fungsi, orientasi, atau identitas.
-10. **Verifikasi:** catat viewport, state, dan pemeriksaan yang benar-benar dilakukan.
+8. **Konsistensi & suara manusia:** aturan komponen berlaku pada semua state interaksi, dan tulisan produk bebas dari nada chatbot, pengisi hampa, serta kalimat bermetrik rekaan.
+9. **Pengurangan:** hapus dekorasi dan basa-basi prose bila tidak membantu fungsi, orientasi, atau identitas.
+10. **Verifikasi:** catat viewport, state, command (`lint`, `humanize`, `contrast`), dan pemeriksaan yang benar-benar dilakukan.
 
 ### Acuan aksesibilitas
 
@@ -170,7 +179,7 @@ Pilih aset yang lisensinya jelas dan sesuai produk. Sumber di atas adalah titik 
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
 
 ## Prinsip visual
 
@@ -190,6 +199,8 @@ Tujuan Kill AI Slop bukan membuat setiap antarmuka tampak unik. Tujuannya memast
 8. **Belajar dari referensi, bukan menyalin.** Ambil prinsip yang relevan, lalu terjemahkan ke konteks produk. Hindari meniru kombinasi layout, copy, aset, dan identitas.
 9. **Perubahan harus bisa dijelaskan.** Setiap perubahan utama punya dampak pengguna yang spesifik; jika tidak, jangan tambahkan.
 10. **Jujur pada verifikasi.** Bedakan hasil yang benar-benar diuji dari yang hanya terlihat masuk akal di kode.
+11. **Suara manusia yang spesifik.** Tulis dokumen, UI copy, dan changelog dengan kata kerja langsung serta ritme kalimat alami—hindari bahasa asisten AI, basa-basi pembuka, dan klaim tanpa bukti.
+12. **Semantik mendahului efek.** Gunakan kontrol HTML/Compose native (`<button>`, `<a>`, unit viewport dinamis `dvh`/`svh`) agar fungsi dan aksesibilitas bertahan tanpa skrip atau override rapuh.
 
 ## Default visual untuk produk Dika
 
@@ -205,7 +216,7 @@ Jika produk memang milik Dika dan tidak ada brand guide atau palet yang harus di
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
 
 ## Playbook agent
 
@@ -257,7 +268,8 @@ Pilih pemeriksaan sesuai perubahan:
 - build/test/lint proyek yang tersedia;
 - viewport sempit dan lebar yang relevan, termasuk zoom/reflow jika menyentuh layout;
 - state utama: normal, hover/focus, disabled, empty, error, loading bila ada;
-- keyboard, urutan fokus, label, kontras, target interaksi, dan reduced motion;
+- keyboard, urutan fokus, elemen kontrol semantik (`<button>`/`<a>`), label, kontras, target interaksi, unit viewport mobile (`100dvh`/`svh`), dan reduced motion;
+- jika menyentuh tulisan produk/README/copy UI, jalankan `node cli/index.mjs humanize` untuk meninjau nada chatbot, basa-basi pembuka, CTA ambigu, klaim tanpa sumber, dan ritme kalimat;
 - overflow, teks terpotong, console error, dan layout shift yang tampak.
 
 Rekam perintah atau cara pemeriksaan dan hasil singkatnya. Bila browser/screenshot tidak tersedia, jangan mengklaim visual QA telah selesai.
@@ -284,4 +296,4 @@ Jangan tandai selesai bila:
 
 ---
 
-[Release notes (v0.1.2)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)
+[Release notes (v0.2.0)](https://github.com/dikaofcx/kill-ai-slop/blob/main/CHANGELOG.md)

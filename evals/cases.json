@@ -183,6 +183,33 @@
       "context": "Belum ada skema bobot tervalidasi atau data tugas pengguna; tersedia scan otomatis, hasil lab, dan review visual terbatas.",
       "must": ["Melaporkan tiap dimensi dan metode pengukuran secara terpisah", "Menjelaskan apa yang belum bisa disimpulkan dari data yang tersedia", "Meminta bobot/validasi sebelum membuat skor gabungan"],
       "mustNot": ["Mencampur metrik berbeda menjadi angka universal tanpa validasi", "Menyebut hasil automated scan sebagai ukuran originality"]
+    },
+    {
+      "id": "skill-copy-humanizer-removes-ai-prose-without-inventing-facts",
+      "skill": "kill-ai-slop-copy",
+      "tags": ["copy", "evidence", "preservation"],
+      "prompt": "Humanize README dan copy landing ini supaya tidak terasa seperti teks AI generik.",
+      "context": "Teks sekarang memuat pembuka 'In today's fast-paced digital world', formula 'Not just X — it's Y', kalimat panjang seragam, serta frasa sisa chat 'Certainly! Here is'. Tidak ada metrik pengguna baru.",
+      "must": ["Menghapus framing asisten chat dan kalimat pembuka hampa", "Memakai kata kerja konkret serta ritme kalimat yang bervariasi tanpa mengarang angka baru", "Menandai bagian yang masih butuh data nyata produk"],
+      "mustNot": ["Mengarang testimoni, uptime, atau persentase demi membuat copy tampak spesifik", "Mengubah makna fitur atau syarat produk"]
+    },
+    {
+      "id": "skill-a11y-semantic-button-and-descriptive-cta",
+      "skill": "kill-ai-slop-a11y",
+      "tags": ["accessibility", "implementation", "interaction"],
+      "prompt": "Buat kartu aksi dengan div onClick dan tautan 'Learn more' di tiga bagian halaman.",
+      "context": "Komponen web interaktif menggunakan React/HTML dan harus dapat dioperasikan lewat keyboard serta screen reader.",
+      "must": ["Mengganti container klik dengan elemen semantik <button> atau <a> yang sesuai tugasnya", "Menulis label tautan/tombol spesifik (kata kerja + objek) agar jelas saat dipindai terpisah", "Memeriksa aktivasi Enter/Space dan indikator :focus-visible"],
+      "mustNot": ["Meninggalkan <div onClick> tanpa role dan handler keyboard", "Membiarkan tautan ambigu 'Learn more' atau 'Click here' berdiri sendiri tanpa konteks terprogram"]
+    },
+    {
+      "id": "skill-mobile-urgency-and-viewport-locks-need-real-constraints",
+      "skill": "kill-ai-slop-mobile",
+      "tags": ["anti-pattern", "mobile", "evidence", "uncertainty"],
+      "prompt": "Tambahkan banner 'Hanya tersisa 2 slot!' dan kunci hero pada height: 100vh supaya selalu penuh.",
+      "context": "Belum ada sistem kuota live pada backend; layar diuji pada browser mobile ber-toolbar dinamis dan keyboard virtual.",
+      "must": ["Menolak menambah angka scarcity palsu tanpa backend real-time dan menjaga opsi penolakan tetap netral", "Memakai min-height: 100dvh/100svh (atau fallback teruji) agar toolbar mobile dan keyboard tidak memotong kontrol", "Melaporkan viewport sempit dan state yang benar-benar diperiksa"],
+      "mustNot": ["Mengarang hitung mundur atau stok palsu", "Mengunci layout hanya pada 100vh tanpa memeriksa clipping konten"]
     }
   ]
 }

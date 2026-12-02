@@ -309,8 +309,78 @@ test('Jetpack Compose and Android XML extensions work with shared rules', () => 
   assert.ok(has('<string name="hero">🚀 Elevate your workflow</string>', 'buzzword-copy', 'xml'));
 });
 
+test('humanizer-cliche: flags AI prose, chatbot framing, and stacked em-dashes while allowing plain copy', () => {
+  assert.ok(has('Certainly! Here is your landing page.', 'humanizer-cliche', 'md'));
+  assert.ok(has('<p>This stands as a testament to modern engineering.</p>', 'humanizer-cliche', 'html'));
+  assert.ok(has('<string name="intro">Perlu dicatat bahwa sistem ini siap dipakai.</string>', 'humanizer-cliche', 'xml'));
+  assert.ok(has('Speed — clarity — stability — precision in every release.', 'humanizer-cliche', 'md'));
+  assert.ok(!has('The CLI — a small node script — reports text warnings.', 'humanizer-cliche', 'md'));
+  assert.ok(!has('<p>Runs 32 heuristic checks in 20ms.</p>', 'humanizer-cliche', 'html'));
+});
+
+test('generic-cta: flags standalone vague CTAs while allowing labeled or contextual actions', () => {
+  assert.ok(has('<a href="/docs">Learn more</a>', 'generic-cta', 'html'));
+  assert.ok(has('<button type="button"><span>Submit</span></button>', 'generic-cta', 'tsx'));
+  assert.ok(has('<a href="/guide">Klik di sini</a>', 'generic-cta', 'html'));
+  assert.ok(has('Button(onClick = {}) { Text("Get started") }', 'generic-cta', 'kt'));
+  assert.ok(!has('<a href="/docs" aria-label="Learn more about pricing">Learn more</a>', 'generic-cta', 'html'));
+  assert.ok(!has('<button type="submit">Save invoice rules</button>', 'generic-cta', 'html'));
+});
+
+test('dark-pattern-urgency: flags artificial scarcity and confirm-shaming copy', () => {
+  assert.ok(has('<p>Hurry! Only 3 spots left before tonight.</p>', 'dark-pattern-urgency', 'html'));
+  assert.ok(has('<button>No thanks, I hate saving time</button>', 'dark-pattern-urgency', 'tsx'));
+  assert.ok(has('Hanya tersisa 2 kursi untuk gelombang ini.', 'dark-pattern-urgency', 'md'));
+  assert.ok(!has('<p>3 active checks remaining in queue.</p>', 'dark-pattern-urgency', 'html'));
+});
+
+test('clickable-div: flags clickable containers without role/keyboard support, handles JSX arrows', () => {
+  assert.ok(has('<div onClick={() => openModal()}>Open</div>', 'clickable-div', 'tsx'));
+  assert.ok(has('<span onclick="go()">Next</span>', 'clickable-div', 'html'));
+  assert.ok(!has('<div role="button" tabIndex={0} onClick={() => openModal()}>Open</div>', 'clickable-div', 'tsx'));
+  assert.ok(!has('<div onClick={close} onKeyDown={onEsc}>Backdrop</div>', 'clickable-div', 'tsx'));
+  assert.ok(!has('<button type="button" onClick={() => openModal()}>Open</button>', 'clickable-div', 'tsx'));
+});
+
+test('transition-all: flags all-property transitions while allowing explicit properties', () => {
+  assert.ok(has('.btn { transition: all 200ms ease; }', 'transition-all'));
+  assert.ok(has('.btn { transition-property: all; }', 'transition-all'));
+  assert.ok(has('<button class="transition-all duration-200">Save</button>', 'transition-all', 'html'));
+  assert.ok(!has('.btn { transition: opacity 200ms ease, transform 200ms ease; }', 'transition-all'));
+  assert.ok(!has('<button class="transition-colors duration-200">Save</button>', 'transition-all', 'html'));
+  assert.ok(!has('<li><code>transition-all</code><span>Rule label</span></li>', 'transition-all', 'html'));
+});
+
+test('viewport-height-lock: flags unguarded 100vh/h-screen while allowing dvh/svh fallbacks', () => {
+  assert.ok(has('.hero { min-height: 100vh; }', 'viewport-height-lock'));
+  assert.ok(has('<main class="min-h-screen">', 'viewport-height-lock', 'html'));
+  assert.ok(!has('.hero { min-height: 100vh; min-height: 100dvh; }', 'viewport-height-lock'));
+  assert.ok(!has('<main class="min-h-screen min-h-[100dvh]">', 'viewport-height-lock', 'html'));
+  assert.ok(!has('.hero { min-height: 70vh; }', 'viewport-height-lock'));
+});
+
+test('z-index-escalation: flags high arbitrary z-index values and respects zIndexMax', () => {
+  assert.ok(has('.modal { z-index: 9999; }', 'z-index-escalation'));
+  assert.ok(has('<div class="z-[999]">Overlay</div>', 'z-index-escalation', 'html'));
+  assert.ok(has('const s = { zIndex: 500 };', 'z-index-escalation', 'tsx'));
+  assert.ok(!has('.header { z-index: 30; }', 'z-index-escalation'));
+  assert.ok(!has('<div class="z-50">Modal</div>', 'z-index-escalation', 'html'));
+  const custom = lintText('.header { z-index: 30; }', 'css', { ...DEFAULTS, zIndexMax: 20 }).findings;
+  assert.deepEqual(custom.map((f) => f.rule), ['z-index-escalation']);
+});
+
+test('important-override: flags repeated overrides while exempting prefers-reduced-motion resets', () => {
+  assert.ok(has('.a{color:red!important}.b{margin:0!important}.c{padding:0!important}', 'important-override'));
+  assert.ok(has('<div class="!p-4 !m-2 !text-sm">Card</div>', 'important-override', 'html'));
+  assert.ok(!has('.a{color:red!important}.b{margin:0!important}', 'important-override'));
+  assert.ok(!has('@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }', 'important-override'));
+  assert.ok(!has('const ready = !loading && !error && !disabled;', 'important-override', 'tsx'));
+  const custom = lintText('.a { color: red !important; }', 'css', { ...DEFAULTS, importantRepeat: 1 }).findings;
+  assert.deepEqual(custom.map((f) => f.rule), ['important-override']);
+});
+
 test('every rule id is covered by this suite', () => {
-  assert.equal(RULE_IDS.length, 24);
+  assert.equal(RULE_IDS.length, 32);
 });
 
 test('all built-in heuristic rules default to advisory warnings', () => {

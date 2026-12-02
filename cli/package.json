@@ -1,8 +1,8 @@
 {
   "name": "kill-ai-slop-cli",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
-  "description": "Zero-dependency lint, hook, installer, and contrast utilities for Kill AI Slop.",
+  "description": "Zero-dependency lint, humanize, hook, installer, and contrast utilities for Kill AI Slop.",
   "type": "module",
   "bin": {
     "killslop": "./index.mjs"
@@ -19,6 +19,8 @@
     "ai-slop",
     "design-lint",
     "agent-skills",
+    "humanizer",
+    "copy-review",
     "ui",
     "accessibility"
   ],
